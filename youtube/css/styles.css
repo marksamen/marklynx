@@ -4965,3 +4965,8 @@ body.suggest-modal-open{overflow:hidden}
     display:flex; flex-direction:column; align-items:flex-start; width:100%; min-width:0;
   }
 }
+
+/* PRIORITY1-BUGFIX PROD REV01 — English language label, portrait below 900px. */
+@media (width < 900px) and (orientation:portrait) {
+  html[lang="en"] #siteLanguageControl label { font-size:12px !important; }
+}
