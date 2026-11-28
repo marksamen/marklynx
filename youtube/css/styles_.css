@@ -4969,3 +4969,8 @@ body.suggest-modal-open{overflow:hidden}
 
 /* TEST diagnostic fingerprint only */
 :root { --ml-tp-test-revision: REV22; }
+
+/* PRIORITY1-BUGFIX TEST REV05 — English language label, portrait below 900px. */
+@media (width < 900px) and (orientation:portrait) {
+  html[lang="en"] #siteLanguageControl label { font-size:12px !important; }
+}
