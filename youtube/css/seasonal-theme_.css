@@ -1053,13 +1053,13 @@ html[data-seasonal-theme="halloween"][data-theme] :is(#recentUploadsSection .rec
   html[data-seasonal-theme="halloween"][data-theme] :is(#recentUploadsSection .recent-uploads-head,.game-guides-section .game-guides-head) {
     --ml-hw-height:43px; --ml-hw-art-width:min(23%,150px); padding:3px min(21%,135px);
   }
-  html[data-seasonal-theme="halloween"][data-theme] :is(#recentUploadsSection .recent-uploads-head,.game-guides-section .game-guides-head) h2 {font-size:clamp(15px,4.8vw,21px);}
+  html[data-seasonal-theme="halloween"][data-theme] :is(#recentUploadsSection .recent-uploads-head,.game-guides-section .game-guides-head) h2 {font-size:clamp(15px,4vw,21px);font-weight:700;}
 }
 @media (orientation:landscape) and (max-height:500px) {
   html[data-seasonal-theme="halloween"][data-theme] :is(#recentUploadsSection .recent-uploads-head,.game-guides-section .game-guides-head) {
     --ml-hw-height:37px; --ml-hw-art-width:min(22%,135px); padding:2px min(21%,120px);
   }
-  html[data-seasonal-theme="halloween"][data-theme] :is(#recentUploadsSection .recent-uploads-head,.game-guides-section .game-guides-head) h2 {font-size:clamp(17px,3vw,21px);}
+  html[data-seasonal-theme="halloween"][data-theme] :is(#recentUploadsSection .recent-uploads-head,.game-guides-section .game-guides-head) h2 {font-size:clamp(15px,4vw,21px);font-weight:700;}
 }
 
 
