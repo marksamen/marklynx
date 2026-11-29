@@ -214,7 +214,7 @@ saveButton.addEventListener("click",async()=>{
       throw new Error(result.error || `Supabase PROD returned HTTP ${response.status}.`);
     }
 
-    // REV40: tell the parent Admin immediately that the Developer / Publisher
+    // Tell the parent Admin immediately that the Developer / Publisher
     // data set changed. The parent already owns the proven live-refresh path;
     // this prevents a newly added company from requiring F5 before Game Edit
     // can resolve/display it. No relationship/backend behavior is changed here.
