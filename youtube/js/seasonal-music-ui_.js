@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV02 — desktop preview; synthetic QA audio only. */
+/* SEASONAL-MUSIC-PLAYER TEST REV03 — desktop and mobile preview; synthetic QA audio only. */
 (function(){
   'use strict';
   if(!window.mlSeasonalMusicPlayer || document.getElementById('mlMusicPanel'))return;
@@ -11,7 +11,7 @@
   document.body.appendChild(panel);
   var get=function(id){return document.getElementById(id);};
   var tracks=['a','b','c'].map(function(id){return {id:id,title:'QA tone '+id.toUpperCase(),file:'tone-'+id+'_.mp3'};});
-  var enabled=false, active=false, mount=null, last=null;
+  var enabled=false, active=false, mount=null, last=null, layout=null;
   var engine=window.mlSeasonalMusicPlayer.create({github:{base:'audio/music-test/github/',tracks:tracks}},render);
   function render(s){
     last=s;
@@ -26,10 +26,22 @@
   function collapse(value){panel.dataset.collapsed=String(value);get('mlMusicBody').hidden=value;var b=get('mlMusicCollapse');b.textContent=value?'+':'−';b.setAttribute('aria-expanded',String(!value));b.setAttribute('aria-label',value?'Expand music player':'Minimize music player');}
   function sync(){
     var nextMount=document.querySelector('.site-preferences-inner');
-    var next=!!nextMount&&desktop.matches&&root.getAttribute('data-seasonal-theme')==='christmas';
-    if(mount&&(!next||mount!==nextMount)){mount.classList.remove('ml-music-desktop');launch.remove();mount=null;}
-    if(next&&!mount){mount=nextMount;mount.classList.add('ml-music-desktop');mount.appendChild(launch);}
+    var next=!!nextMount&&root.getAttribute('data-seasonal-theme')==='christmas';
+    var nextLayout=next?(desktop.matches?'desktop':'mobile'):null;
+    if(mount&&(!next||mount!==nextMount||layout!==nextLayout)){
+      mount.classList.remove('ml-music-desktop');launch.remove();mount=null;
+    }
+    if(next&&!mount){
+      mount=nextMount;layout=nextLayout;
+      launch.dataset.layout=layout;panel.dataset.layout=layout;
+      launch.textContent=layout==='desktop'?'♫ Christmas Music (TEST)':'♫ Music (TEST)';
+      if(layout==='desktop'){mount.classList.add('ml-music-desktop');mount.appendChild(launch);}
+      else document.body.appendChild(launch);
+    }
+    if(!next){layout=null;delete panel.dataset.layout;delete launch.dataset.layout;}
     if(next!==enabled){enabled=next;active=false;collapse(false);engine.setProvider(next?'github':'off');}
+    // A viewport/orientation change moves the same controls without resetting the audio.
+
   }
   launch.addEventListener('click',function(){if(!enabled)return;active=true;collapse(false);engine.play();get('mlMusicPlay').focus({preventScroll:true});});
   get('mlMusicPlay').addEventListener('click',function(){if(!enabled||!active)return;if(last&&(last.state==='playing'||last.state==='loading'))engine.pause();else engine.play();});
@@ -43,6 +55,6 @@
   if(desktop.addEventListener)desktop.addEventListener('change',sync);else desktop.addListener(sync);
   window.addEventListener('pagehide',function(){active=false;engine.stop();});
   // TEST diagnostic only; read-only state, no exposed player controls.
-  window.mlSeasonalMusicUIDiagnostics=function(){return {revision:'SEASONAL-MUSIC-PLAYER TEST REV02',enabled:enabled,active:active,collapsed:panel.dataset.collapsed==='true',engine:engine.snapshot()};};
+  window.mlSeasonalMusicUIDiagnostics=function(){return {revision:'SEASONAL-MUSIC-PLAYER TEST REV03',layout:layout,enabled:enabled,active:active,collapsed:panel.dataset.collapsed==='true',engine:engine.snapshot()};};
   sync();
 })();
