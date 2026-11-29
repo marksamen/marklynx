@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV06 — gain-controlled playback engine. */
+/* SEASONAL-MUSIC-PLAYER TEST REV07 — gain-controlled playback engine; isolated external music host. */
 (function () {
   'use strict';
   // No requests or audio are created until the caller explicitly starts playback.
@@ -39,9 +39,10 @@
         if (base.protocol !== 'https:' && !(base.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].indexOf(base.hostname)>=0)) throw Error('HTTPS required');
         if (base.username || base.password || base.search || base.hash || !base.pathname.endsWith('/')) throw Error('Invalid base URL');
         var ids = new Set();
+        var dedicatedTestHost = base.href === 'https://marklynxmusic.github.io/christmas-test/';
         tracks = source.tracks.map(function (t) {
-          if (!t || typeof t.id !== 'string' || !t.id || ids.has(t.id) || typeof t.title !== 'string' || !t.title || typeof t.file !== 'string' || !/^[a-zA-Z0-9_-]+_\.mp3$/.test(t.file)) throw Error('Invalid TEST track');
-          ids.add(t.id); return {id:t.id, title:t.title, url:new URL(t.file,base).href};
+          if (!t || typeof t.id !== 'string' || !t.id || ids.has(t.id) || typeof t.title !== 'string' || !t.title || typeof t.file !== 'string' || !(dedicatedTestHost ? /^[a-zA-Z0-9_,() .&\'!-]+\.mp3$/.test(t.file) : /^[a-zA-Z0-9_-]+_\.mp3$/.test(t.file))) throw Error('Invalid TEST track');
+          ids.add(t.id); return {id:t.id, title:t.title, url:new URL(encodeURIComponent(t.file),base).href};
         });
         provider = name; emit(); return true;
       } catch (e) { tracks = []; error = e.message; state = 'error'; emit(); return false; }
@@ -103,5 +104,5 @@
     function destroy() {stop();if(context&&context.state!=='closed'){try{Promise.resolve(context.close()).catch(function(){});}catch(e){}}context=null;disposed=true;provider='off';tracks=[];remaining=[];history=[];position=-1;emit();}
     return Object.freeze({setProvider:setProvider,play:play,pause:pause,stop:stop,next:next,previous:previous,setVolume:setVolume,snapshot:snapshot,destroy:destroy});
   }
-  window.mlSeasonalMusicPlayer=Object.freeze({create:create,revision:'SEASONAL-MUSIC-PLAYER TEST REV06'});
+  window.mlSeasonalMusicPlayer=Object.freeze({create:create,revision:'SEASONAL-MUSIC-PLAYER TEST REV07'});
 })();
