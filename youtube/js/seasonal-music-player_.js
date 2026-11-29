@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV01 — isolated basic playback engine. */
+/* SEASONAL-MUSIC-PLAYER TEST REV06 — gain-controlled playback engine. */
 (function () {
   'use strict';
   // No requests or audio are created until the caller explicitly starts playback.
@@ -7,6 +7,7 @@
     var provider = 'off', tracks = [], remaining = [], history = [], position = -1;
     var media = null, token = 0, attempt = 0, state = 'stopped', error = '', volume = 0.10;
     var lastId = null, disposed = false;
+    var context = null, sourceNode = null, gainNode = null;
     notify = typeof notify === 'function' ? notify : function () {};
     function snapshot() {
       var track = history[position];
@@ -17,6 +18,8 @@
     function emit() { try { notify(snapshot()); } catch (e) { /* UI cannot break playback. */ } }
     function release() {
       token++;
+      if (sourceNode) { sourceNode.disconnect(); sourceNode = null; }
+      if (gainNode) { gainNode.disconnect(); gainNode = null; }
       if (media) {
         var old = media; media = null;
         old.pause(); old.removeAttribute('src'); old.load();
@@ -55,14 +58,29 @@
     function begin(m, t) {
       var run=++attempt; state='loading'; error=''; emit();
       try {
+        // Resume within the same user gesture as play; never use a direct-audio fallback.
+        var ready=context.state==='running'?Promise.resolve():context.resume();
         var promise=m.play();
-        Promise.resolve(promise).then(function(){if(token===t && media===m && attempt===run && state==='loading'){state='playing';emit();}}).catch(function(e){if(token===t && media===m && attempt===run && state==='loading')fail(e.name==='NotAllowedError'?'Press Play to allow audio.':'Unable to play this track.');});
+        Promise.all([ready,Promise.resolve(promise)]).then(function(){if(token===t && media===m && attempt===run && state==='loading'){if(context.state!=='running'){fail('Audio output unavailable. Press Play to retry.');return;}state='playing';emit();}}).catch(function(e){if(token===t && media===m && attempt===run && state==='loading')fail(e.name==='NotAllowedError'?'Press Play to allow audio.':'Unable to play this track.');});
       } catch(e) { if(token===t && media===m)fail('Unable to play this track.'); }
     }
     function load(track) {
       if (!track || provider==='off' || disposed) return;
       release(); var t=token, m=new Audio(); media=m; m.preload='none';
-      m.volume=volume; m.loop=false;
+      m.loop=false;
+      // Cross-origin music hosts must explicitly allow anonymous CORS for Web Audio.
+      m.crossOrigin='anonymous';
+      try {
+        if (!context || context.state==='closed') {
+          var AudioContextClass=window.AudioContext||window.webkitAudioContext;
+          if (!AudioContextClass) throw Error('Web Audio unavailable');
+          context=new AudioContextClass();
+        }
+        // Set attenuation BEFORE attaching the source to the destination.
+        gainNode=context.createGain(); gainNode.gain.value=volume;
+        sourceNode=context.createMediaElementSource(m);
+        sourceNode.connect(gainNode); gainNode.connect(context.destination);
+      } catch(e) { fail('Volume control unavailable. Audio not started.'); return; }
       m.addEventListener('ended',function(){if(token===t && media===m && state==='playing')next();});
       m.addEventListener('error',function(){if(token===t && media===m)fail('Track unavailable. Retry or select another source.');});
       m.src=track.url; begin(m,t);
@@ -81,9 +99,9 @@
       load(history[position]);
     }
     function previous() {if(disposed || provider==='off' || position<0)return;if(position>0)position--;load(history[position]);}
-    function setVolume(value) { if(typeof value!=='number'||!Number.isFinite(value))return false;volume=Math.max(0,Math.min(1,value));if(media)media.volume=volume;emit();return true; }
-    function destroy() {stop();disposed=true;provider='off';tracks=[];remaining=[];history=[];position=-1;emit();}
+    function setVolume(value) { if(typeof value!=='number'||!Number.isFinite(value))return false;volume=Math.max(0,Math.min(1,value));if(gainNode)gainNode.gain.value=volume;emit();return true; }
+    function destroy() {stop();if(context&&context.state!=='closed'){try{Promise.resolve(context.close()).catch(function(){});}catch(e){}}context=null;disposed=true;provider='off';tracks=[];remaining=[];history=[];position=-1;emit();}
     return Object.freeze({setProvider:setProvider,play:play,pause:pause,stop:stop,next:next,previous:previous,setVolume:setVolume,snapshot:snapshot,destroy:destroy});
   }
-  window.mlSeasonalMusicPlayer=Object.freeze({create:create,revision:'SEASONAL-MUSIC-PLAYER TEST REV01'});
+  window.mlSeasonalMusicPlayer=Object.freeze({create:create,revision:'SEASONAL-MUSIC-PLAYER TEST REV06'});
 })();
