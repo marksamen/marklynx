@@ -1,4 +1,5 @@
 import { initSeasonalConfiguration } from "./admin-seasonal-configuration.js";
+import { initMusicAdmin } from "./admin-music.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
 import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, updateDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
@@ -64,6 +65,7 @@ window.addEventListener("genres-modal-closed",()=>{
 
 initDataSourceControl({auth,SUPABASE_PROD_URL,SUPABASE_PROD_PUBLISHABLE_KEY});
 initSeasonalConfiguration({auth,url:SUPABASE_PROD_URL});
+initMusicAdmin({auth,url:SUPABASE_PROD_URL});
 initGameManagement({auth,verifyProdDatabaseIdentity});
 initRecentRefresh({auth});
 initVideoCountRefresh({auth});
