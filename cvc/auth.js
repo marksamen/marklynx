@@ -13,7 +13,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// REV15: expose the current Firebase ID token to the CVC archive layer.
+// Expose the current Firebase ID token to the CVC archive layer.
 window.getCvcIdToken = async function () {
   const user = auth.currentUser;
   if (!user) {
