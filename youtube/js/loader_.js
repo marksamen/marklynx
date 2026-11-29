@@ -58,8 +58,8 @@
   (async () => {
     try {
       // Main owns the stable page structure and contains the Recent Uploads mount.
-      await loadHtml('sections/main_.html?v=TROPHY-POINTS-TEST-REV09-20261125', 'mainModuleMount');
-      await loadHtml('sections/developer_.html?v=developer-provided-REV12', 'developerModuleMount');
+      await loadHtml('sections/main_.html?v=1933edb4', 'mainModuleMount');
+      await loadHtml('sections/developer_.html?v=9021d9c8', 'developerModuleMount');
       await loadHtml('sections/recent_.html?v=20260921-prod-promotion-01', 'recentModuleMount');
       await loadHtml('sections/footer_.html?v=20260921-prod-promotion-01', 'footerModuleMount');
 
@@ -172,8 +172,8 @@
         throw new Error(`Unknown website data source: ${selectedDataSource || '(blank)'}`);
       }
 
-      // TP REV04: read-only diagnostic before existing TEST visibility filtering.
-      console.info('[TP TEST REV04] ' + JSON.stringify({
+      // Trophy Points: read-only diagnostic before existing TEST visibility filtering.
+      console.info('[Trophy Points TEST] ' + JSON.stringify({
         source: activeDataSource,
         total: window.RAW.length,
         nullTP: window.RAW.filter(game => game.tp === null).length,
@@ -269,7 +269,7 @@
         }
       }
 
-      // Quality Badge Management REV20: load the small TEST badge definition map once.
+      // Quality Badge Management: load the small TEST badge definition map once.
       // This is independent of the game data source and does not touch Recent Uploads.
       window.QUALITY_BADGES = {};
       try {
@@ -331,12 +331,12 @@
       if (!Number.isFinite(totalVideos) || totalVideos < 0) throw new Error('stats.json: invalid totalVideos');
       window.SITE_TOTAL_VIDEOS = totalVideos;
 
-      await loadScript('js/youtube_.js?v=PLAYBACK-RESUME-REV16-BOUNDARY-FIX-20261007F');
-      await loadScript('js/site_.js?v=TROPHY-POINTS-TEST-REV11-20261125');
-      await loadScript('js/mobile-filter-popup_.js?v=TROPHY-POINTS-TEST-REV10-20261125');
-      await loadScript('js/developer_.js?v=TROPHY-POINTS-TEST-REV12-20261125');
-      await loadScript('js/recent_.js?v=20260924-test-content-integrity-REV02');
-      await loadScript('js/suggest_game_.js?v=REV07-suggest-authoritative-submission');
+      await loadScript('js/youtube_.js?v=5bbd84f2');
+      await loadScript('js/site_.js?v=e509feb7');
+      await loadScript('js/mobile-filter-popup_.js?v=bf5c6b32');
+      await loadScript('js/developer_.js?v=c85f7971');
+      await loadScript('js/recent_.js?v=af1957b5');
+      await loadScript('js/suggest_game_.js?v=495335e6');
     } catch (error) {
       console.error('Modular site startup failed:', error);
       const empty = document.getElementById('emptyState');

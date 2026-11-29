@@ -1,4 +1,4 @@
-/* TEST ONLY - diagnostic overlay, no layout changes. SEASONAL-MUSIC-PLAYER TEST REV10 (Christmas REV62 diagnostics preserved) */
+/* TEST-only diagnostic overlay. */
 (function () {
   'use strict';
   if (document.getElementById('ml-recent-diag')) return;
@@ -8,7 +8,7 @@
   panel.style.cssText = 'position:fixed!important;bottom:8px!important;right:8px!important;left:auto!important;top:auto!important;z-index:2147483647!important;width:290px!important;max-width:calc(100vw - 16px)!important;max-height:65vh!important;overflow:auto!important;padding:10px!important;background:rgba(0,0,0,.93)!important;color:#fff!important;border:2px solid #ffcc00!important;border-radius:8px!important;font:12px/1.35 monospace!important;white-space:pre-wrap!important;box-sizing:border-box!important;box-shadow:0 2px 14px #0009!important';
   var head = document.createElement('div');
   head.style.cssText='display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:bold';
-  var label=document.createElement('span'); label.textContent='SEASONAL-MUSIC-PLAYER TEST REV10 · '+(matchMedia('(orientation: portrait)').matches?'PORTRAIT':'LANDSCAPE');
+  var label=document.createElement('span'); label.textContent='YouTube TEST · '+(matchMedia('(orientation: portrait)').matches?'PORTRAIT':'LANDSCAPE');
   var btn=document.createElement('button'); btn.type='button';btn.textContent='Hide';
   btn.style.cssText='color:#000;background:#ffcc00;border:0;padding:3px 8px;cursor:pointer';
   head.appendChild(label);
@@ -19,35 +19,35 @@
   panel.appendChild(head);panel.appendChild(body);
   var minimized=false;
   btn.addEventListener('click',function(){minimized=!minimized;body.hidden=minimized;btn.textContent=minimized?'Show':'Hide';});
-  // REV51: compact, read-only mobile filter trace. Copy action is user initiated.
+  // Compact, read-only mobile filter trace. Copy action is user initiated.
   var ids=['typeFilter','diffFilter','platformFilter','qualityFilter','featuresFilter','sortSelect'];
   var trace=[];var previous='';
   var copyBtn=document.createElement('button');
   copyBtn.type='button';copyBtn.textContent='Copy';copyBtn.style.cssText=btn.style.cssText;
   head.insertBefore(copyBtn,btn);
   function capture(reason){
-    var root=document.documentElement; label.textContent='SEASONAL-MUSIC-PLAYER TEST REV10 · '+(matchMedia('(orientation: portrait)').matches?'PORTRAIT':'LANDSCAPE');
-    var lines=['SEASONAL-MUSIC-PLAYER REV10 GRID OVERLAYS ('+reason+') t='+Math.round(performance.now())+'ms',
+    var root=document.documentElement; label.textContent='YouTube TEST · '+(matchMedia('(orientation: portrait)').matches?'PORTRAIT':'LANDSCAPE');
+    var lines=['YouTube TEST GRID OVERLAYS ('+reason+') t='+Math.round(performance.now())+'ms',
       'viewport='+innerWidth+'x'+innerHeight+' '+(matchMedia('(orientation:portrait)').matches?'P':'L')+
       ' seasonal='+root.getAttribute('data-seasonal-theme')+' theme='+root.getAttribute('data-theme')];
 
-    lines.push('CHRISTMAS SCRIPT REV62; CSS fingerprint='+getComputedStyle(root).getPropertyValue('--ml-christmas-test-revision').trim());
-    lines.push('SANTA REV58: '+(typeof window.mlChristmasSantaDiagnostics==='function'?JSON.stringify(window.mlChristmasSantaDiagnostics()):'scheduler not loaded'));
-    lines.push('TRAIN REV58: '+(typeof window.mlChristmasTrainDiagnostics==='function'?JSON.stringify(window.mlChristmasTrainDiagnostics()):'not loaded'));
-    lines.push('COORDINATOR REV51: '+(typeof window.mlChristmasCoordinatorDiagnostics==='function'?JSON.stringify(window.mlChristmasCoordinatorDiagnostics()):'not loaded'));
-    lines.push('FOOTPRINTS REV58: '+(typeof window.mlChristmasFootprintsDiagnostics==='function'?JSON.stringify(window.mlChristmasFootprintsDiagnostics()):'not loaded'));
-    lines.push('GINGERBREAD REV54: '+(typeof window.mlChristmasGingerbreadDiagnostics==='function'?JSON.stringify(window.mlChristmasGingerbreadDiagnostics()):'not loaded'));
-    lines.push('CELEBRATION REV58: '+(typeof window.mlChristmasCelebrationDiagnostics==='function'?JSON.stringify(window.mlChristmasCelebrationDiagnostics()):'not loaded'));
-    lines.push('FIREWORKS REV59: '+(typeof window.mlChristmasFireworksDiagnostics==='function'?JSON.stringify(window.mlChristmasFireworksDiagnostics()):'not loaded'));
-    lines.push('CONFETTI REV60B: '+(typeof window.mlChristmasConfettiDiagnostics==='function'?JSON.stringify(window.mlChristmasConfettiDiagnostics()):'not loaded'));
-    lines.push('TOAST REV61: '+(typeof window.mlChristmasToastDiagnostics==='function'?JSON.stringify(window.mlChristmasToastDiagnostics()):'not loaded'));
+    lines.push('CHRISTMAS CSS fingerprint='+getComputedStyle(root).getPropertyValue('--ml-christmas-test-revision').trim());
+    lines.push('SANTA: '+(typeof window.mlChristmasSantaDiagnostics==='function'?JSON.stringify(window.mlChristmasSantaDiagnostics()):'scheduler not loaded'));
+    lines.push('TRAIN: '+(typeof window.mlChristmasTrainDiagnostics==='function'?JSON.stringify(window.mlChristmasTrainDiagnostics()):'not loaded'));
+    lines.push('COORDINATOR: '+(typeof window.mlChristmasCoordinatorDiagnostics==='function'?JSON.stringify(window.mlChristmasCoordinatorDiagnostics()):'not loaded'));
+    lines.push('FOOTPRINTS: '+(typeof window.mlChristmasFootprintsDiagnostics==='function'?JSON.stringify(window.mlChristmasFootprintsDiagnostics()):'not loaded'));
+    lines.push('GINGERBREAD: '+(typeof window.mlChristmasGingerbreadDiagnostics==='function'?JSON.stringify(window.mlChristmasGingerbreadDiagnostics()):'not loaded'));
+    lines.push('CELEBRATION: '+(typeof window.mlChristmasCelebrationDiagnostics==='function'?JSON.stringify(window.mlChristmasCelebrationDiagnostics()):'not loaded'));
+    lines.push('FIREWORKS: '+(typeof window.mlChristmasFireworksDiagnostics==='function'?JSON.stringify(window.mlChristmasFireworksDiagnostics()):'not loaded'));
+    lines.push('CONFETTI: '+(typeof window.mlChristmasConfettiDiagnostics==='function'?JSON.stringify(window.mlChristmasConfettiDiagnostics()):'not loaded'));
+    lines.push('TOAST: '+(typeof window.mlChristmasToastDiagnostics==='function'?JSON.stringify(window.mlChristmasToastDiagnostics()):'not loaded'));
     lines.push('MUSIC UI: '+(typeof window.mlSeasonalMusicUIDiagnostics==='function'?JSON.stringify(window.mlSeasonalMusicUIDiagnostics()):'not loaded'));
     lines.push('CHRISTMAS AUDIO: '+(typeof window.mlChristmasSoundDiagnostics==='function'?JSON.stringify(window.mlChristmasSoundDiagnostics()):'not loaded'));
-    lines.push('Preserved TP CSS fingerprint='+getComputedStyle(root).getPropertyValue('--ml-tp-test-revision').trim());
+    lines.push('TP CSS fingerprint='+getComputedStyle(root).getPropertyValue('--ml-tp-test-revision').trim());
     lines.push('stylesheet='+Array.from(document.querySelectorAll('link[rel=stylesheet]')).filter(function(l){return l.href.indexOf('/styles_.css?')!==-1;}).map(function(l){return l.href+' loaded='+!!l.sheet;}).join(' '));
     ['(orientation:landscape)','(max-width:900px)','(max-height:500px)','(hover:none)','(pointer:coarse)'].forEach(function(q){lines.push(q+'='+matchMedia(q).matches);});
     function describe(el){if(!el)return 'none';var c=getComputedStyle(el),r=el.getBoundingClientRect();return el.className+' display='+c.display+' marginTop='+c.marginTop+' marginBottom='+c.marginBottom+' rowGap='+c.rowGap+' columnGap='+c.columnGap+' order='+c.order+' rect='+[r.x,r.y,r.width,r.height].map(function(n){return n.toFixed(1);}).join(',');}
-    lines.push('HTML revision='+((document.querySelector('meta[name="ml-test-revision"]')||{}).content||'missing')+' URL='+location.href);
+    lines.push('HTML fingerprint='+((document.querySelector('meta[name="ml-test-revision"]')||{}).content||'missing')+' URL='+location.href);
     function visible(el){if(!el)return false;var c=getComputedStyle(el),r=el.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&r.width>0&&r.height>0;}
     function preceding(el){var p=el.previousElementSibling;while(p&&!visible(p))p=p.previousElementSibling;return p;}
     function gap(a,b){return (b.getBoundingClientRect().top-a.getBoundingClientRect().bottom).toFixed(1);}
@@ -75,7 +75,7 @@
         ' css='+JSON.stringify(el.getAttribute('style')||''));
     });
     var msg=document.getElementById('markLynxMessagePublicBtn');
-    lines.push('MESSAGE FROM MARK LYNX REV18: '+(msg?(msg.dataset.messageDiagnostic||'loading'):'not mounted'));
+    lines.push('MESSAGE FROM MARK LYNX: '+(msg?(msg.dataset.messageDiagnostic||'loading'):'not mounted'));
     return lines.join('\n');
   }
   function render(reason){
