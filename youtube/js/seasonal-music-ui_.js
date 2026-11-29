@@ -1,0 +1,48 @@
+/* SEASONAL-MUSIC-PLAYER TEST REV02 — desktop preview; synthetic QA audio only. */
+(function(){
+  'use strict';
+  if(!window.mlSeasonalMusicPlayer || document.getElementById('mlMusicPanel'))return;
+  var root=document.documentElement, desktop=matchMedia('(min-width:900px) and (min-height:501px) and (pointer:fine)');
+  var launch=document.createElement('button'); launch.id='mlMusicLaunch'; launch.type='button'; launch.hidden=true;
+  launch.textContent='♫ Christmas Music (TEST)'; launch.setAttribute('aria-label','Play Christmas music test tones');
+  var panel=document.createElement('section'); panel.id='mlMusicPanel'; panel.hidden=true; panel.dataset.collapsed='false';
+  panel.setAttribute('aria-label','Christmas music test player');
+  panel.innerHTML='<div class="ml-music-row"><span class="ml-music-heading">♫ Christmas Music — TEST</span><button type="button" id="mlMusicCollapse" aria-label="Minimize music player" aria-expanded="true" aria-controls="mlMusicBody">−</button><button type="button" id="mlMusicStop" aria-label="Stop music">■ Stop</button></div><div id="mlMusicBody" class="ml-music-body"><div id="mlMusicTrack">TEST tones only</div><div class="ml-music-controls"><button type="button" id="mlMusicPrevious">Previous</button><button type="button" id="mlMusicPlay">Pause</button><button type="button" id="mlMusicNext">Next</button></div><div class="ml-music-row"><label for="mlMusicVolume">Volume</label><input id="mlMusicVolume" type="range" min="0" max="100" value="10"><output id="mlMusicPercent" for="mlMusicVolume">10%</output></div><div id="mlMusicStatus" role="status" aria-live="polite"></div></div>';
+  document.body.appendChild(panel);
+  var get=function(id){return document.getElementById(id);};
+  var tracks=['a','b','c'].map(function(id){return {id:id,title:'QA tone '+id.toUpperCase(),file:'tone-'+id+'_.mp3'};});
+  var enabled=false, active=false, mount=null, last=null;
+  var engine=window.mlSeasonalMusicPlayer.create({github:{base:'audio/music-test/github/',tracks:tracks}},render);
+  function render(s){
+    last=s;
+    launch.hidden=!enabled||active;
+    panel.hidden=!enabled||!active;
+    get('mlMusicTrack').textContent=s.title||'TEST tones only';
+    get('mlMusicStatus').textContent=s.error||({loading:'Loading…',playing:'Playing test tone',paused:'Paused',stopped:'Stopped',error:'Playback error'}[s.state]||'');
+    get('mlMusicPlay').textContent=(s.state==='playing'||s.state==='loading')?'Pause':'Play';
+    get('mlMusicVolume').value=Math.round(s.volume*100);
+    get('mlMusicPercent').textContent=Math.round(s.volume*100)+'%';
+  }
+  function collapse(value){panel.dataset.collapsed=String(value);get('mlMusicBody').hidden=value;var b=get('mlMusicCollapse');b.textContent=value?'+':'−';b.setAttribute('aria-expanded',String(!value));b.setAttribute('aria-label',value?'Expand music player':'Minimize music player');}
+  function sync(){
+    var nextMount=document.querySelector('.site-preferences-inner');
+    var next=!!nextMount&&desktop.matches&&root.getAttribute('data-seasonal-theme')==='christmas';
+    if(mount&&(!next||mount!==nextMount)){mount.classList.remove('ml-music-desktop');launch.remove();mount=null;}
+    if(next&&!mount){mount=nextMount;mount.classList.add('ml-music-desktop');mount.appendChild(launch);}
+    if(next!==enabled){enabled=next;active=false;collapse(false);engine.setProvider(next?'github':'off');}
+  }
+  launch.addEventListener('click',function(){if(!enabled)return;active=true;collapse(false);engine.play();get('mlMusicPlay').focus({preventScroll:true});});
+  get('mlMusicPlay').addEventListener('click',function(){if(!enabled||!active)return;if(last&&(last.state==='playing'||last.state==='loading'))engine.pause();else engine.play();});
+  get('mlMusicStop').addEventListener('click',function(){active=false;collapse(false);engine.stop();if(enabled)launch.focus({preventScroll:true});});
+  get('mlMusicPrevious').addEventListener('click',function(){if(enabled&&active)engine.previous();});
+  get('mlMusicNext').addEventListener('click',function(){if(enabled&&active)engine.next();});
+  get('mlMusicCollapse').addEventListener('click',function(){collapse(panel.dataset.collapsed!=='true');});
+  get('mlMusicVolume').addEventListener('input',function(e){engine.setVolume(Number(e.target.value)/100);});
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-seasonal-theme']});
+  var main=document.getElementById('mainModuleMount');if(main)new MutationObserver(sync).observe(main,{childList:true,subtree:true});
+  if(desktop.addEventListener)desktop.addEventListener('change',sync);else desktop.addListener(sync);
+  window.addEventListener('pagehide',function(){active=false;engine.stop();});
+  // TEST diagnostic only; read-only state, no exposed player controls.
+  window.mlSeasonalMusicUIDiagnostics=function(){return {revision:'SEASONAL-MUSIC-PLAYER TEST REV02',enabled:enabled,active:active,collapsed:panel.dataset.collapsed==='true',engine:engine.snapshot()};};
+  sync();
+})();
