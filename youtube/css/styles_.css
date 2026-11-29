@@ -1006,7 +1006,7 @@ body.developer-modal-open{overflow:hidden;}
   .developer-cta a{width:100%;}
 }
 
-/* ---------- Developer Contact Form (REV5 test) ---------- */
+ 
 .developer-contact{margin-top:28px;padding:22px;border:1px solid #3a2928;background:#171111;border-radius:5px;}
 .developer-contact-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px;}
 .developer-contact-head>div{display:flex;flex-direction:column;gap:5px;}
@@ -1047,7 +1047,7 @@ body.developer-modal-open{overflow:hidden;}
 }
 
 
-/* Developer contact success state — REV7 */
+ 
 .developer-success-panel{padding:38px 24px;text-align:center;border:1px solid #315b38;background:#111b13;border-radius:5px;}
 .developer-success-panel[hidden]{display:none!important;}
 .developer-success-icon{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0 auto 16px;border:2px solid #65b874;border-radius:50%;color:#8fd69a;font-size:34px;font-weight:900;line-height:1;}
@@ -1057,7 +1057,7 @@ body.developer-modal-open{overflow:hidden;}
 @media(max-width:700px){.developer-success-panel{padding:30px 16px}.developer-success-panel strong{font-size:20px}}
 
 
-/* ---------- Developer modal scrollbar polish (REV14 - muted red) ---------- */
+ 
 @media (min-width:761px){
   .developer-panel{scrollbar-width:auto;scrollbar-color:#74231f #171717;}
   .developer-panel::-webkit-scrollbar{width:13px;}
@@ -1066,7 +1066,7 @@ body.developer-modal-open{overflow:hidden;}
   .developer-panel::-webkit-scrollbar-thumb:hover{background:#c72b25;}
 }
 
-/* ---------- Developer cards mobile carousel (REV15) ---------- */
+ 
 @media (max-width:760px){
   .developer-cards{
     display:flex;
@@ -1096,7 +1096,7 @@ body.developer-modal-open{overflow:hidden;}
 }
 
 
-/* ---------- Suggest A Game (REV52 isolated test) ---------- */
+ 
 .suggest-overlay{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.82);backdrop-filter:blur(3px)}
 .suggest-overlay.open{display:flex}
 body.suggest-modal-open{overflow:hidden}
@@ -1140,7 +1140,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* TEST REV05: Mobile Recent Uploads — overlay Quality badge on thumbnail (GRID + LIST). */
+ 
 @media (max-width:900px){
   .recent-uploads-grid.grid-mode .recent-upload-card,
   .recent-uploads-grid.list-mode .recent-upload-card{
@@ -1184,7 +1184,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* TEST REV06: Mobile Recent Uploads LIST only — prevent Quality image from inheriting thumbnail height. */
+ 
 @media (max-width:900px){
   .recent-uploads-grid.list-mode .recent-upload-meta.quality .quality-badge{
     width:54px !important;
@@ -1195,7 +1195,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* TEST REV08: Mobile Recent Uploads LIST only — equal spacing thumbnail > Quality > title. */
+ 
 @media (max-width:900px){
   .recent-uploads-grid.list-mode .recent-upload-card{
     grid-template-columns:80px 54px minmax(0,1fr);
@@ -1232,7 +1232,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* TEST REV08: Match the first LIST grid column to the 72px thumbnail on small mobile. */
+ 
 @media (max-width:640px){
   .recent-uploads-grid.list-mode .recent-upload-card{
     grid-template-columns:72px 54px minmax(0,1fr);
@@ -1240,7 +1240,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV09: Mobile main GRID only — make Gamerscore badge clearly readable over any thumbnail. */
+ 
 @media (max-width:900px){
   #resultsGrid .gs-pill{
     top:8px;
@@ -1259,7 +1259,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV10: Mobile main LIST polish — match Gamerscore pill to GRID and reduce quality badge size. */
+ 
 @media (max-width:900px){
   #resultsList .list-col.gs{
     display:inline-block;
@@ -1283,7 +1283,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* TEST REV11: Mobile main LIST only — reduce Gamerscore pill visual dominance. */
+ 
 @media (max-width:900px){
   #resultsList .list-col.gs{
     font-size:11px;
@@ -1293,7 +1293,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV13: Desktop Developer close — stay vertically fixed, anchor horizontally to panel edge. */
+ 
 @media (min-width:901px){
   .developer-close{
     right:max(40px, calc((100vw - 1040px)/2 + 16px));
@@ -1301,7 +1301,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV15: Mobile Developer + Suggest forms — prevent iOS focus auto-zoom. */
+ 
 @media (max-width:760px){
   .developer-contact-form input,
   .developer-contact-form textarea,
@@ -1315,7 +1315,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* TEST REV18: Suggest X is fixed but positioned by JS inside the panel's visible corner. */
+ 
 .suggest-close{
   position:fixed;
   right:auto;
@@ -1323,11 +1323,11 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* B2 TEST REV02: Use the existing REV18 fixed/visualViewport close positioning
-   at all viewport widths; remove the conflicting REV34 desktop override. */
+ 
 
 
-/* ---------- TEST REV21: Developer Showcase horizontal video rail ---------- */
+
+ 
 @media (min-width:761px){
   .developer-cards{
     display:flex;
@@ -1369,7 +1369,7 @@ body.suggest-modal-open{overflow:hidden}
   .developer-cards::-webkit-scrollbar-thumb{background:#74231f;border-radius:999px;}
 }
 
-/* ---------- TEST REV23: persistent mobile Developer Showcase indicator above videos ---------- */
+ 
 @media (max-width:760px){
   .developer-section-head::after{content:none;}
   .developer-cards{
@@ -1403,7 +1403,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* ---------- TEST REV25: Modern game metadata ---------- */
+ 
 /* Genre + completion time: modern compact chips in GRID on desktop and mobile. */
 .card-meta{
   align-items:center;
@@ -1490,7 +1490,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* Preserve the already-approved mobile Gamerscore styling from REV11. */
+ 
 @media (max-width:900px){
   #resultsList .list-col.gs{
     font-size:11px;
@@ -1501,7 +1501,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* ---------- TEST REV26: propagate approved metadata styling ---------- */
+ 
 /* Main LIST on phones: Genre + Time were previously hidden columns. Show compact copies under the title instead. */
 .mobile-game-meta{display:none;}
 @media (max-width:900px){
@@ -1581,7 +1581,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV27: Desktop Videos LIST ordering only ---------- */
+ 
 /* Keep fixed-size Quality badge at the far right. No Recent/mobile changes. */
 @media (min-width:901px){
   #resultsList .list-col.type{order:3;}
@@ -1597,7 +1597,7 @@ body.suggest-modal-open{overflow:hidden}
   #listHead .h-quality{order:7;}
 }
 
-/* ---------- TEST REV28: Desktop Recent Uploads LIST only ---------- */
+ 
 /* Match the frozen Desktop Videos LIST ordering. Keep Quality fixed at the far right. */
 @media (min-width:901px){
   .recent-uploads-grid.list-mode .recent-upload-meta.type{order:3;}
@@ -1610,7 +1610,7 @@ body.suggest-modal-open{overflow:hidden}
   .recent-uploads-grid.list-mode .recent-meta-label{margin-right:6px;}
 }
 
-/* ---------- TEST REV29: Desktop Videos LIST — Difficulty only ---------- */
+ 
 @media (min-width:901px){
   #resultsList .list-col.diff{
     display:inline-flex;
@@ -1630,7 +1630,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV30: Desktop Recent Uploads LIST — Difficulty only ---------- */
+ 
 @media (min-width:901px){
   .recent-uploads-grid.list-mode .recent-upload-meta.diff{
     display:inline-flex;
@@ -1650,7 +1650,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV31: Desktop Videos LIST — Platform only ---------- */
+ 
 @media (min-width:901px){
   #resultsList .list-row .list-sub{
     display:inline-flex;
@@ -1670,7 +1670,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV32: Desktop Videos LIST — neutral metadata balance ---------- */
+ 
 @media (min-width:901px){
   /* Genre + Time: neutral pill, restrained label accent. */
   #resultsList .list-col.type,
@@ -1704,7 +1704,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV33: Desktop Videos LIST — Text Guide + Gamerscore balance only ---------- */
+ 
 @media (min-width:901px){
   /* Text Guide: calm ocean-blue feature badge, no heavy bold. */
   #resultsList .text-guide-badge{
@@ -1724,14 +1724,14 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV34: Desktop Videos LIST — Quality image size only ---------- */
+ 
 @media (min-width:901px){
   #resultsList .list-col.quality .quality-badge{
     width:54px;
   }
 }
 
-/* ---------- TEST REV35: Desktop Recent LIST — under-title information only ---------- */
+ 
 @media (min-width:901px){
   .recent-uploads-grid.list-mode .recent-upload-title-block{
     min-width:0;
@@ -1754,7 +1754,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV37: Desktop Recent LIST — proportional visual cleanup only ---------- */
+ 
 @media (min-width:901px){
   /* Recent thumbnail is 92px vs Videos 110px (~84%), so scale the metadata family accordingly. */
   .recent-uploads-grid.list-mode .recent-upload-platform{
@@ -1852,7 +1852,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* ---------- TEST REV45: Desktop Videos GRID — Quality overlay only ---------- */
+ 
 .desktop-grid-quality{display:none;}
 @media (min-width:761px){
   #resultsGrid .card .desktop-grid-quality{
@@ -1873,7 +1873,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV46: Desktop Videos GRID — Difficulty only ---------- */
+ 
 /* Copy the approved Desktop Videos LIST Difficulty treatment into GRID. */
 @media (min-width:901px){
   #resultsGrid .card .diff-tag{
@@ -1898,7 +1898,7 @@ body.suggest-modal-open{overflow:hidden}
   #resultsGrid .card .diff-tag .diff-dot{display:none;}
 }
 
-/* ---------- TEST REV48: Desktop Videos GRID — approved LIST colors only ---------- */
+ 
 @media (min-width:901px){
   /* Genre + Time: copy approved Desktop LIST restrained label accent. */
   #resultsGrid .card-meta .game-meta-pill .game-meta-label{
@@ -1918,7 +1918,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV49: Desktop Videos GRID — Gamerscore visibility only ---------- */
+ 
 /* Copy the already-approved Mobile GRID Gamerscore treatment exactly. */
 @media (min-width:901px){
   #resultsGrid .gs-pill{
@@ -1939,7 +1939,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* ---------- TEST REV55: Desktop Recent Uploads GRID — Difficulty only ---------- */
+ 
 /* Copy the approved Desktop Normal Videos GRID Difficulty treatment into Recent GRID. */
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-upload-meta.diff{
@@ -1964,7 +1964,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* ---------- TEST REV57: Desktop Recent Uploads GRID — Quality badge only ---------- */
+ 
 .recent-grid-quality{display:none;}
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-upload-thumb{position:relative;}
@@ -1980,8 +1980,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* ---------- TEST REV58: Desktop Recent Uploads GRID — Quality badge sizing only ---------- */
-/* Keep REV57 placement; size the cloned Recent badge like the approved Normal GRID badge. */
+ 
+ 
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-grid-quality .quality-badge,
   .recent-uploads-grid.grid-mode .recent-grid-quality img{
@@ -1993,7 +1993,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* ---------- TEST REV64: Desktop Recent GRID — approved Normal GRID colors only ---------- */
+ 
 @media (min-width:901px){
   /* Genre + Time labels: exact approved Desktop Normal Videos GRID accent. */
   .recent-uploads-grid.grid-mode .recent-upload-meta.type .recent-meta-label,
@@ -2014,7 +2014,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV65: Desktop Recent LIST — restore approved metadata column placement ---------- */
+ 
 /* The grid-only spacer must not consume a desktop LIST grid column. */
 @media (min-width:901px){
   .recent-uploads-grid.list-mode .recent-grid-meta-break{
@@ -2022,7 +2022,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV66: Desktop Recent Uploads GRID — metadata colors only ---------- */
+ 
 /* Match approved Normal Videos GRID color treatment. No sizing, spacing, or layout changes. */
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-upload-meta.type .recent-meta-label,
@@ -2036,7 +2036,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV67: Desktop Recent Uploads GRID — Gamerscore sizing only ---------- */
+ 
 /* Match the approved neighboring Recent GRID metadata box sizing. Colors/layout unchanged. */
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-upload-meta.gs{
@@ -2047,7 +2047,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV68: Desktop Recent Uploads GRID — Gamerscore weight only ---------- */
+ 
 /* Remove bold from Recent GRID Gamerscore only. Sizing/colors/layout unchanged. */
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-upload-meta.gs{
@@ -2055,7 +2055,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* ---------- TEST REV70: Desktop Recent GRID — title/platform row only ---------- */
+ 
 /* Keep the TEST title/platform wrapper on its own full-width row so metadata always starts below it. */
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-upload-title-block{
@@ -2068,9 +2068,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV10: MOBILE normal-video LIST only.
-   Remove the compact Genre/Time metadata copies added under the title.
-   Desktop and Recent Uploads are intentionally untouched. */
+ 
+
+
 @media (max-width: 900px) {
   #resultsList .mobile-game-meta {
     display: none !important;
@@ -2078,9 +2078,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV12: MOBILE Recent LIST only.
-   Hide the actual Genre + Time metadata elements.
-   Built from frozen REV10; REV11 is discarded. */
+ 
+
+
 @media (max-width: 900px) {
   .recent-uploads-grid.list-mode .recent-upload-meta.type,
   .recent-uploads-grid.list-mode .recent-upload-meta.time {
@@ -2089,10 +2089,10 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV13: MOBILE Recent LIST typography hierarchy only.
-   Title is primary; platform/console is smaller and muted.
-   No positioning, badge, thumbnail, row-height, Grid, Normal List,
-   or desktop changes. */
+ 
+
+
+
 @media (max-width: 900px) {
   .recent-uploads-grid.list-mode .recent-upload-title {
     font-size: 18px !important;
@@ -2107,10 +2107,10 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV20: MOBILE Normal Videos GRID only.
-   Reuse the existing desktop-grid-quality overlay mechanism:
-   show its dedicated quality badge bottom-right and hide the ordinary
-   metadata quality instance. Built from REV13; REV18 discarded. */
+ 
+
+
+
 @media (max-width: 900px) {
   #resultsGrid .card .desktop-grid-quality {
     display: inline-flex !important;
@@ -2133,9 +2133,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV20: MOBILE Normal Videos GRID only.
-   Slightly enlarge the already-approved bottom-right 4K badge.
-   Placement and everything else remain unchanged. */
+ 
+
+
 @media (max-width: 900px) {
   #resultsGrid .card .desktop-grid-quality .quality-badge {
     width: 66px !important;
@@ -2143,9 +2143,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV23: MOBILE Normal Videos GRID — Difficulty only.
-   Port the proven Desktop Videos GRID REV46 diff-tag treatment.
-   Built from frozen REV21; REV21/REV22 discarded. */
+ 
+
+
 @media (max-width: 900px) {
   #resultsGrid .card .diff-tag {
     display: inline-flex !important;
@@ -2169,9 +2169,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV25: PORTRAIT MOBILE Normal Videos GRID — Difficulty exact size match.
-   Match the approved Genre/Time game-meta-pill dimensions exactly.
-   Built from REV23; oversized REV24 discarded. */
+ 
+
+
 @media (max-width: 900px) and (orientation: portrait) {
   #resultsGrid .card .diff-tag {
     min-height: 25px !important;
@@ -2181,10 +2181,10 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV28: MOBILE LANDSCAPE Normal Videos LIST — simplify for long titles.
-   Hide Genre + Time + Difficulty only.
-   Gamerscore + Quality remain visible.
-   Portrait/Grid/Recent/Desktop untouched. */
+ 
+
+
+
 @media (orientation: landscape) and (max-height: 900px) {
   #resultsList .list-col.type,
   #resultsList .list-col.time,
@@ -2194,10 +2194,10 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV29: MOBILE LANDSCAPE Recent Uploads GRID — metadata cleanup only.
-   Hide Genre + Time + Difficulty.
-   Preserve thumbnails, title, platform, columns, spacing, and 4K overlay.
-   Portrait/Desktop/Normal Videos untouched. */
+ 
+
+
+
 @media (orientation: landscape) and (max-height: 900px) {
   .recent-uploads-grid.grid-mode .recent-upload-meta.type,
   .recent-uploads-grid.grid-mode .recent-upload-meta.time,
@@ -2207,9 +2207,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV30: MOBILE LANDSCAPE Recent Uploads GRID — title/platform hierarchy only.
-   Copy the approved Recent title/platform treatment.
-   REV29 metadata cleanup remains; portrait/desktop/normal videos untouched. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 900px) {
   .recent-uploads-grid.grid-mode .recent-upload-title {
     font-size: 18px !important;
@@ -2224,7 +2224,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV34: MOBILE LANDSCAPE Normal Videos GRID — Console polish only. */
+ 
 @media (orientation: landscape) and (max-height: 900px) {
   #resultsGrid .card .grid-list-sub {
     font-size: 11px !important;
@@ -2233,8 +2233,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV35: MOBILE PORTRAIT Normal Videos GRID — Console/Platform.
-   Match approved landscape REV34: 11px + muted grey. */
+ 
+
 @media (max-width: 900px) and (orientation: portrait) {
   #resultsGrid .card .grid-list-sub {
     display: block !important;
@@ -2247,9 +2247,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV36: MOBILE PORTRAIT Recent Uploads GRID — metadata cleanup only.
-   Hide Genre + Time + Difficulty.
-   Preserve thumbnails, title, platform, 4K, columns, gaps and sizing. */
+ 
+
+
 @media (max-width: 900px) and (orientation: portrait) {
   .recent-uploads-grid.grid-mode .recent-upload-meta.type,
   .recent-uploads-grid.grid-mode .recent-upload-meta.time,
@@ -2259,9 +2259,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV37: MOBILE PORTRAIT Recent Uploads GRID — restore video TITLE only.
-   REV36 metadata cleanup stays frozen.
-   Keep existing two-column layout, thumbnails, platform and 4K untouched. */
+ 
+
+
 @media (max-width: 900px) and (orientation: portrait) {
   .recent-uploads-grid.grid-mode .recent-upload-title {
     display: block !important;
@@ -2271,8 +2271,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV38: MOBILE PORTRAIT Recent Uploads GRID — Console polish only.
-   Match approved mobile console treatment: 11px + muted grey. */
+ 
+
 @media (max-width: 900px) and (orientation: portrait) {
   .recent-uploads-grid.grid-mode .recent-upload-platform {
     font-size: 11px !important;
@@ -2282,9 +2282,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV39: MOBILE PORTRAIT Recent Uploads GRID — 4K overlay only.
-   Reuse the proven dedicated .recent-grid-quality overlay.
-   Put 4K at the usual bottom-right of the thumbnail; hide old metadata copy. */
+ 
+
+
 @media (max-width: 900px) and (orientation: portrait) {
   .recent-uploads-grid.grid-mode .recent-grid-quality {
     display: block !important;
@@ -2309,8 +2309,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV40: MOBILE PORTRAIT Recent Uploads GRID — 4K sizing only.
-   Keep REV39 placement; reduce badge for the smaller Recent thumbnails. */
+ 
+
 @media (max-width: 900px) and (orientation: portrait) {
   .recent-uploads-grid.grid-mode .recent-grid-quality .quality-badge,
   .recent-uploads-grid.grid-mode .recent-grid-quality img {
@@ -2319,8 +2319,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV41: MOBILE PORTRAIT Recent Uploads GRID — 4K sizing only.
-   Keep approved REV39 placement; reduce badge from 50px to 40px. */
+ 
+
 @media (max-width: 900px) and (orientation: portrait) {
   .recent-uploads-grid.grid-mode .recent-grid-quality .quality-badge,
   .recent-uploads-grid.grid-mode .recent-grid-quality img {
@@ -2329,8 +2329,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV42: MOBILE LANDSCAPE Recent Uploads GRID — 4K sizing only.
-   Match approved portrait REV41 size: 40px. */
+ 
+
 @media (orientation: landscape) and (max-height: 900px) {
   .recent-uploads-grid.grid-mode .recent-grid-quality .quality-badge,
   .recent-uploads-grid.grid-mode .recent-grid-quality img {
@@ -2341,17 +2341,17 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV43: Recent Uploads GRID alignment only.
-   Remove the TEST-only metadata spacer from GRID flow.
-   LIST, titles, platform, metadata styling, 4K, thumbnails and geometry untouched. */
+ 
+
+
 .recent-uploads-grid.grid-mode .recent-grid-meta-break {
   display: none !important;
 }
 
 
-/* REV44: MOBILE Recent Uploads GRID — card alignment only.
-   Keep each card at the top of its grid cell.
-   Desktop and all approved content styling remain untouched. */
+ 
+
+
 @media (max-width: 900px) {
   .recent-uploads-grid.grid-mode {
     align-items: start;
@@ -2359,9 +2359,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV45: MOBILE LANDSCAPE Recent Uploads GRID — card alignment only.
-   Apply the same approved REV44 top alignment using the established
-   landscape-phone scope. Desktop and portrait remain untouched. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 900px) {
   .recent-uploads-grid.grid-mode {
     align-items: start;
@@ -2380,8 +2380,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* Developer Landscape Video Rail REV01: use the approved portrait mobile carousel
-   and persistent custom scroll indicator on landscape phones. Developer only. */
+ 
+
 @media (orientation: landscape) and (max-height: 500px) {
   .developer-cards {
     display: flex;
@@ -2446,8 +2446,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PROD REV12: TEST-approved Game Guides header shared by LIST and GRID.
-   Recent Uploads remains untouched. */
+ 
+
 .game-guides-section{
   max-width:1400px;
   margin:12px auto 0;
@@ -2475,7 +2475,7 @@ body.suggest-modal-open{overflow:hidden}
   padding-top:0;
 }
 
-/* TOP ACTIONS REV01 CLEAN: approved geometry/color; no Recent Uploads changes. */
+ 
 .subscribe-strip-inner{
   gap:10px;
   align-items:center;
@@ -2507,7 +2507,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TOP ACTIONS REV02 CLEAN: mobile-only centered three-button row. */
+ 
 @media (max-width:700px){
   .subscribe-strip-inner{
     justify-content:center;
@@ -2531,7 +2531,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TOP ACTIONS REV03 CLEAN: iOS/mobile landscape safe-area centering only. */
+ 
 @media (orientation:landscape) and (max-height:500px){
   .subscribe-strip{
     padding-left:max(14px, env(safe-area-inset-left));
@@ -2551,9 +2551,9 @@ body.suggest-modal-open{overflow:hidden}
 
 
 
-/* Mobile Landscape Normal Videos Quality REV03
-   Copy desktop's normal grid-flow relationship for the right-side pair:
-   Gamerscore and Quality remain adjacent auto columns with the desktop 16px gap. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 900px) {
   #resultsList .list-row{
     grid-template-columns:88px minmax(0,1fr) auto auto;
@@ -2569,9 +2569,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* Mobile Landscape Normal Videos LIST Title REV01
-   Copy desktop's proven left-side LIST geometry so the title/content begins
-   cleanly after the thumbnail. Keep the approved Gamerscore + Quality columns. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 900px) {
   #resultsList .list-row{
     grid-template-columns:120px minmax(0,1fr) auto auto;
@@ -2583,8 +2583,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* Mobile Portrait Top Actions REV01
-   Slightly reduce text and icon size on all three top action buttons only. */
+ 
+
 @media (orientation:portrait) and (max-width:700px){
   .subscribe-strip-inner > .youtube-subscribe-btn,
   .subscribe-strip-inner > #suggestGameBtn,
@@ -2601,9 +2601,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PLAY BUTTON REV01 — thumbnail overlay only.
-   Normal GRID reuses the existing play SVG and makes it permanently visible.
-   Normal LIST and Recent use CSS-only overlays so no Recent JS/HTML/data is touched. */
+ 
+
+
 
 /* Normal Game Guides GRID — existing proven play badge, now always visible. */
 .card .play-badge svg{
@@ -2661,10 +2661,10 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PLAY BUTTON REV03 — DESKTOP GRID sizing only.
-   LIST remains exactly as REV01. Mobile remains unchanged. */
+ 
+
 @media (min-width:901px){
-  /* Recent GRID: slightly larger than REV02. */
+   
   .recent-uploads-grid.grid-mode .recent-upload-thumb::after{
     width:42px;
     height:30px;
@@ -2674,9 +2674,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PLAY BUTTON REV04 — Normal GRID only.
-   Copy the PASSED Normal LIST CSS-overlay method; slightly enlarged for GRID.
-   Passed Recent REV03 rules remain untouched. */
+ 
+
+
 @media (min-width:901px){
   #resultsGrid .card-thumb::after{
     content:"▶";
@@ -2704,9 +2704,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PLAY BUTTON REV06 — MOBILE PORTRAIT Normal LIST only.
-   Copy desktop LIST's clean single-overlay treatment by suppressing the
-   legacy play-badge layer in this context. Size/position remain unchanged. */
+ 
+
+
 @media (max-width:900px) and (orientation:portrait){
   #resultsList .list-thumb .play-badge{
     display:none !important;
@@ -2714,9 +2714,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PLAY BUTTON REV07 — MOBILE PORTRAIT Recent GRID only.
-   Copy the working Normal portrait GRID play-button treatment.
-   No Recent LIST, Normal LIST, desktop, or landscape changes. */
+ 
+
+
 @media (max-width:900px) and (orientation:portrait){
   .recent-uploads-grid.grid-mode .recent-upload-thumb::after{
     width:42px;
@@ -2734,9 +2734,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PLAY BUTTON REV08 — MOBILE PORTRAIT Recent GRID only.
-   Use the exact SVG artwork from the working Normal card play-badge.
-   This removes the CSS Unicode triangle that was rendering grey/two-tone. */
+ 
+
+
 @media (max-width:900px) and (orientation:portrait){
   .recent-uploads-grid.grid-mode .recent-upload-thumb::after{
     content:"";
@@ -2750,8 +2750,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PLAY BUTTON REV09 — MOBILE PORTRAIT Normal GRID sizing only.
-   Slightly enlarge the already-passed existing SVG. */
+ 
+
 @media (max-width:900px) and (orientation:portrait){
   #resultsGrid .card .play-badge svg{
     width:52px;
@@ -2760,9 +2760,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PLAY BUTTON REV10 — MOBILE PORTRAIT LIST only.
-   Copy the proven real-SVG treatment from passed Portrait GRID.
-   Preserve LIST sizing: Normal 34x24; Recent 28x20. */
+ 
+
+
 @media (max-width:900px) and (orientation:portrait){
   #resultsList .list-thumb::after{
     content:"";
@@ -2786,9 +2786,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PLAY BUTTON REV11 — MOBILE LANDSCAPE Recent GRID only.
-   Copy proven real-SVG treatment. Preserve existing 42x30 sizing.
-   Normal GRID, both LIST modes, portrait and desktop untouched. */
+ 
+
+
 @media (orientation:landscape) and (max-height:900px){
   .recent-uploads-grid.grid-mode .recent-upload-thumb::after{
     content:"";
@@ -2802,9 +2802,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PLAY BUTTON REV12 — MOBILE LANDSCAPE LIST only.
-   Apply the now-proven real YouTube SVG treatment to BOTH LIST sections.
-   Preserve existing LIST sizing. Desktop, Portrait and Landscape GRID untouched. */
+ 
+
+
 @media (orientation:landscape) and (max-height:900px){
   #resultsList .list-thumb::after{
     content:"";
@@ -2828,8 +2828,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* SEARCH ZOOM REV01 — mobile main Search only.
-   Match the proven Developer/Suggest anti-focus-zoom treatment. */
+ 
+
 @media (max-width:900px){
   #searchInput{
     font-size:16px;
@@ -2837,8 +2837,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* LANDSCAPE SEARCH REV26 — clean candidate.
-   Prevent iOS/WebKit focus auto-zoom by keeping Search at 16px in phone landscape. */
+ 
+
 @media (orientation: landscape) and (max-height: 500px) {
   #searchInput {
     font-size: 16px;
@@ -2846,7 +2846,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* ---------- Developer Provided REV02: Main Guides attribution marker only ---------- */
+ 
 .developer-provided-badge{
   display:inline-flex;
   align-items:center;
@@ -2873,7 +2873,7 @@ body.suggest-modal-open{overflow:hidden}
   flex-shrink:0;
 }
 
-/* Developer Provided REV27 — mobile portrait long-name containment only. */
+ 
 @media (max-width:900px) and (orientation:portrait){
   .developer-provided-badge{
     max-width:190px;
@@ -2881,16 +2881,16 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* Developer Provided REV28 — mobile portrait GRID long-name containment only.
-   Keep REV27 portrait List behavior; constrain Grid badge to its card width. */
+ 
+
 @media (max-width:900px) and (orientation:portrait){
   #resultsGrid .card .developer-provided-badge{
     max-width:100%;
   }
 }
 
-/* Developer Provided REV29 — mobile portrait GRID text wrapping only.
-   Override the older .card-meta span nowrap rule for Developer Provided badges. */
+ 
+
 @media (max-width:900px) and (orientation:portrait){
   #resultsGrid .card-meta .developer-provided-badge{
     white-space:normal;
@@ -2900,7 +2900,7 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* ---------- DEVELOPER REV04: managed Quality image on card thumbnail ---------- */
+ 
 /* Developer-only. Keep the three proven responsive GRID contexts isolated.
    Do not reuse Main/Recent selectors; only the Developer thumbnail receives these rules. */
 .developer-card-thumb{position:relative;}
@@ -2968,15 +2968,15 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* REV28 — Mobile landscape Grid/List alignment only.
-   Keep the existing toolbar flow; anchor the view control to the right edge of its row.
-   Portrait, desktop, Recent and responsive sizing rules untouched. */
+ 
+
+
 @media (orientation:landscape) and (max-height:500px) {
   .toolbar-inner > .view-toggle {
     margin-left:auto;
   }
 }
-/* MOBILE PORTRAIT REV34: match Kinect Required badge sizing to Text Guide Included. */
+ 
 @media (orientation:portrait) and (max-width:700px){
   #resultsGrid .card .kinect-badge,
   #resultsList .kinect-badge{
@@ -2989,8 +2989,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* MOBILE PORTRAIT REV35: keep descriptive Text Guide badges inside the content column.
-   Parenthetical detail moves to line two; plain Text Guide Included remains one line. */
+ 
+
 @media (orientation:portrait) and (max-width:700px){
   #resultsGrid .card .text-guide-badge,
   #resultsList .text-guide-badge{
@@ -3007,9 +3007,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* LANGUAGES REV22 — Normal Games GRID: contain descriptive Text Guide badges.
-   Extend the approved portrait wrapping behavior to desktop and landscape GRID.
-   LIST and existing portrait rules remain unchanged. */
+ 
+
+
 @media (min-width:901px), (orientation:landscape){
   #resultsGrid .card-meta .text-guide-badge{
     max-width:100%;
@@ -3028,8 +3028,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* LANGUAGES REV23 — Normal Games GRID: wrap Developer Provided attribution.
-   Reuse portrait containment for desktop/landscape GRID only; LIST untouched. */
+ 
+
 @media (min-width:901px), (orientation:landscape){
   #resultsGrid .card .developer-provided-badge{
     max-width:100%;
@@ -3041,8 +3041,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* MOBILE FILTER SIZING REV01 — scope: six main-toolbar selects only.
-   JS sets a selected-label width; preserve native menus and desktop sizing. */
+ 
+
 @media (max-width: 900px), (orientation: landscape) and (max-height: 500px) {
   .toolbar-inner > select:is(#typeFilter, #diffFilter, #platformFilter,
     #qualityFilter, #featuresFilter, #sortSelect) {
@@ -3054,9 +3054,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* MOBILE FILTER LAYOUT REV04 — Desktop-style natural wrapping.
-   Keep REV01 selected-label sizing, without REV02/03 layout overrides.
-   Search grows into remaining space; controls wrap in document order. */
+ 
+
+
 @media (max-width: 900px), (orientation: landscape) and (max-height: 500px) {
   .toolbar-inner {
     justify-content: flex-start;
@@ -3071,9 +3071,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* MOBILE FILTER HEIGHT REV10 — portrait only.
-   Match the approved 30px landscape filter height without changing portrait
-   search sizing, widths, wrapping, or the frozen landscape rules. */
+ 
+
+
 @media (max-width: 900px) and (orientation: portrait) {
   .toolbar {
     padding-top: 8px;
@@ -3107,8 +3107,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* MOBILE FILTER LANDSCAPE SPACING REV09 — reclaim vertical space only.
-   Portrait and desktop unaffected; preserve filter wrapping and button sizes. */
+ 
+
 @media (orientation: landscape) and (max-height: 500px) {
   .toolbar {
     padding-top: 8px;
@@ -3116,9 +3116,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* MOBILE FILTER HEIGHT REV11 — portrait search input only.
-   Reduce default ~42px search field by roughly one quarter; preserve dropdowns
-   and the approved landscape rules. */
+ 
+
+
 @media (max-width: 900px) and (orientation: portrait) {
   .toolbar-inner > .search-box > input {
     box-sizing: border-box;
@@ -3129,8 +3129,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* MOBILE FILTER GRID/LIST HEIGHT REV12 — Landscape only.
-   Match 30px filter boxes; preserve toggle width, layout and portrait. */
+ 
+
 @media (orientation: landscape) and (max-height: 500px) {
   .toolbar-inner > .view-toggle {
     box-sizing: border-box;
@@ -3144,14 +3144,14 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* GODZILLA PROD REV01: disable touch zoom on mobile; retain scrolling. */
+ 
 @media (hover: none) and (pointer: coarse) {
   html { touch-action: pan-x pan-y; }
 }
 
-/* RECENT TEXT GUIDE PROD REV01 — mobile Recent badges only.
-   Reuse approved Normal Videos ocean-blue treatment and portrait text containment.
-   Recent renderer stays frozen; natural wrapping works with its plain-text badge. */
+ 
+
+
 @media (max-width:900px) {
   .recent-uploads-grid .recent-upload-under-title-badges {
     max-width:100%;
@@ -3174,7 +3174,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* RECENT LANDSCAPE LIST PROD — approved TEST REV06; layout foundation from TEST REV04. */
+ 
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid.list-mode .recent-upload-card {
     display: grid;
@@ -3207,10 +3207,10 @@ body.suggest-modal-open{overflow:hidden}
   .recent-uploads-grid.list-mode .recent-upload-meta.quality .quality-badge {width: 45px;}
 }
 
-/* RECENT LANDSCAPE LIST REFINEMENT PROD (TEST REV05).
-   Restore the desktop-like platform treatment and distribute the title area
-   naturally; center Gamerscore and Quality vertically on the right.
-   LIST only. GRID, portrait, desktop, JS and viewport are unchanged. */
+ 
+
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid.list-mode .recent-upload-card {
     grid-template-columns: 92px minmax(0, 1fr) auto auto;
@@ -3267,9 +3267,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* RECENT LANDSCAPE SAFARI STYLING PROD (TEST REV06).
-   Match existing desktop Recent platform and Gamerscore visual treatment
-   at narrower landscape viewport widths. LIST only; no layout changes. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid.list-mode .recent-upload-platform {
     display: inline-flex;
@@ -3308,9 +3308,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* NORMAL LANDSCAPE LIST — CLEAN PROMOTION CANDIDATE TEST REV09.
-   Derived from approved Normal TEST REV01/02/03/04/05 behavior.
-   Scoped to Normal LIST only; Recent, GRID, Portrait, Desktop unaffected. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   #resultsList .list-row {
     grid-template-columns: 120px minmax(0, 1fr) minmax(52px, max-content) minmax(54px, max-content);
@@ -3350,9 +3350,9 @@ body.suggest-modal-open{overflow:hidden}
   #resultsList .list-col.quality .quality-badge { width: 54px; }
 }
 
-/* SAFARI RECENT LANDSCAPE GRID TEST REV01 — touch landscape only.
-   Match the four-column Recent GRID and anchor managed quality inside its thumbnail.
-   No LIST, Portrait, Normal Games or desktop changes. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 900px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid.grid-mode {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3377,8 +3377,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* NORMAL LANDSCAPE GRID TEST REV02 — three columns on both sides of 900px.
-   Touch Landscape only; Recent GRID, LIST, Portrait and Desktop unchanged. */
+ 
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   #resultsGrid.grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3399,10 +3399,10 @@ body.suggest-modal-open{overflow:hidden}
   #resultsGrid .card-meta .game-meta-quality { display: none !important; }
 }
 
-/* LANDSCAPE GRID BADGE SIZING TEST REV03 — touch landscape only.
-   Align Normal GRID Difficulty and Kinect Required with the 25px
-   information badge height. Preserve LIST, Portrait, Recent metadata,
-   developer indicators, Text Guide wrapping and desktop behavior. */
+ 
+
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   #resultsGrid .card .diff-tag {
     min-height: 25px !important;
@@ -3416,8 +3416,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* RECENT LANDSCAPE TEST REV04 — Developer attribution + Edge Text Guide wrap.
-   Scoped to touch Landscape Recent only; Normal, Portrait and desktop unchanged. */
+ 
+
 .recent-landscape-developer-badge { display:none; }
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid .recent-landscape-developer-badge { display:inline-flex; max-width:100%; min-width:0; }
@@ -3431,8 +3431,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* RECENT LANDSCAPE GRID KINECT SIZING TEST REV05 — touch landscape only.
-   Match the existing Normal GRID Kinect badge dimensions; no LIST or Portrait changes. */
+ 
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid.grid-mode .recent-upload-under-title-badges .kinect-badge {
     min-height: 25px;
@@ -3442,10 +3442,10 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* LANDSCAPE LIST BADGE SIZING TEST REV06 — touch landscape only.
-   Override legacy 20px Recent LIST badges; align Kinect and Text Guide
-   with the established 25px information badges in both Recent and Normal.
-   GRID, portrait and desktop are outside this rule. */
+ 
+
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid.list-mode .recent-upload-under-title-badges .kinect-badge,
   .recent-uploads-grid.list-mode .recent-upload-under-title-badges .text-guide-badge,
@@ -3459,9 +3459,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* RECENT LANDSCAPE LIST BADGE SPACING TEST REV07.
-   Restore a wrapping badge row and uniform spacing; Recent LIST only.
-   Preserve badge sizing, GRID, Normal Guides, Portrait and desktop. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid.list-mode .recent-upload-under-title-badges {
     display: flex;
@@ -3471,9 +3471,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* RECENT LANDSCAPE GRID BADGE ALIGNMENT TEST REV08.
-   Recent GRID only: consistent vertical spacing and rectangular Kinect badge.
-   Normal Guides, Recent LIST, Portrait and desktop remain unchanged. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid.grid-mode .recent-upload-under-title-badges {
     display: flex;
@@ -3486,9 +3486,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* LANDSCAPE GRID PLATFORM WRAPPING TEST REV09.
-   Keep individual platform names intact; wrap at separators where possible.
-   Recent and Normal GRID only; portrait and LIST remain unchanged. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid.grid-mode .recent-upload-platform,
   #resultsGrid .card .grid-list-sub {
@@ -3503,9 +3503,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* LANDSCAPE PLATFORM PRESENTATION TEST REV10 — touch landscape only.
-   Recent LIST: restore legible console label sizing without changing its box layout.
-   Recent + Normal GRID: render each platform as a compact information chip. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .recent-uploads-grid.list-mode .recent-upload-platform {
     font-size: 12px !important;
@@ -3541,9 +3541,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* LANDSCAPE PLATFORM LEGIBILITY TEST REV11.
-   Explicitly cover Recent and Normal, GRID and Normal LIST, at Safari/Edge
-   landscape widths. Preserve the already-passing Recent LIST treatment. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   #resultsList .landscape-normal-list-platform {
     display: flex !important;
@@ -3592,9 +3592,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* LANDSCAPE PLATFORM SINGLE-BOX TEST REV12.
-   Correct REV10/11 individual-chip experiment: all platforms remain inside
-   ONE readable, wrapping container. Preserve passed Recent LIST treatment. */
+ 
+
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   #resultsList .list-row .landscape-normal-list-platform,
   #resultsGrid .card .grid-list-sub,
@@ -3640,10 +3640,10 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* LANDSCAPE PLATFORM SINGLE-BOX TEST REV13.
-   Match approved Recent LIST: one outlined box, no opaque grey backing.
-   Use theme tokens for legibility in dark and bright modes.
-   This is deliberately last to override REV10-12 experiments. */
+ 
+
+
+
 @media (orientation: landscape) and (max-height: 900px) and (pointer: coarse) {
   #resultsList .list-row .list-sub.landscape-normal-list-platform,
   #resultsGrid .card .grid-list-sub,
@@ -3686,8 +3686,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV14: Recent GRID only. Separate platform box from following badges.
-   Existing LIST and Normal GRID styling is intentionally unchanged. */
+ 
+
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
   .recent-uploads-grid.grid-mode .recent-upload-platform {
     margin-bottom: 8px !important;
@@ -3698,9 +3698,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* REV17: apply the established desktop Normal LIST platform treatment
-   to narrower LANDSCAPE viewports. No new markup or per-platform boxes.
-   Use natural wrapping instead of inline-flex/max-content forcing one row. */
+ 
+
+
 @media (orientation: landscape) {
   #resultsList .list-row .list-sub {
     display: block !important;
@@ -3724,15 +3724,15 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV18: Normal GRID Kinect badge matches the already-passing
-   rectangular Recent GRID badge in touch Landscape only. */
+ 
+
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   #resultsGrid .card .kinect-badge { border-radius: 6px; }
 }
 
-/* PORTRAIT RECENT LIST TEST REV02 — three reported Safari/Edge issues only.
-   Reuse the passed Landscape Recent LIST badge dimensions, platform box,
-   and wrapped badge-row spacing. Normal and GRID views are untouched. */
+ 
+
+
 @media (orientation: portrait) and (max-width: 900px) {
   .recent-uploads-grid.list-mode .recent-upload-under-title-badges .kinect-badge {
     min-height: 25px;
@@ -3767,8 +3767,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* PORTRAIT RECENT LIST TEST REV03 — reuse existing Landscape developer
-   attribution and match established platform-to-badge row separation. */
+ 
+
 @media (orientation: portrait) and (max-width: 900px) {
   .recent-uploads-grid.list-mode .recent-upload-under-title-badges {
     margin-top: 6px;
@@ -3786,8 +3786,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* PORTRAIT NORMAL LIST TEST REV04 — reuse the passed Landscape REV17
-   single-box platform styling; leave Recent LIST and both GRID modes alone. */
+ 
+
 @media (orientation: portrait) and (max-width: 900px) {
   #resultsList .list-row .list-sub.normal-list-recent-platform {
     display: block !important;
@@ -3812,8 +3812,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* PORTRAIT NORMAL LIST TEST REV05 — keep the existing quality image directly
-   below Gamerscore in the right column, without touching Recent or Landscape. */
+ 
+
 @media (orientation: portrait) and (max-width: 900px) {
   #resultsList .list-row {
     grid-template-columns: 88px minmax(0, 1fr) auto;
@@ -3857,9 +3857,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PORTRAIT NORMAL LIST TEST REV06 — right-align managed quality beneath
-   Gamerscore with a compact gap; center the thumbnail and its attached play
-   overlay vertically within the complete game row. No Recent/GRID changes. */
+ 
+
+
 @media (orientation: portrait) and (max-width: 900px) {
   #resultsList .list-row {
     grid-template-rows: auto;
@@ -3886,9 +3886,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* PORTRAIT NORMAL LIST TEST REV07 — center the right-side Gamerscore +
-   quality pair as one compact visual unit within each row. Keep REV06
-   right alignment, thumbnail centering, and all other views unchanged. */
+ 
+
+
 @media (orientation: portrait) and (max-width: 900px) {
   #resultsList .list-row > .list-col.gs {
     align-self: center;
@@ -3901,9 +3901,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* PORTRAIT RECENT GRID TEST REV01 — scoped to Recent GRID only.
-   Reuse approved Landscape single platform box, developer attribution,
-   rectangular Kinect and consistent information badge spacing. */
+ 
+
+
 @media (orientation: portrait) and (max-width: 900px) {
   .recent-uploads-grid.grid-mode .recent-upload-platform {
     display: inline-block !important;
@@ -3965,9 +3965,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* PORTRAIT NORMAL GRID TEST REV09 — platform box only.
-   Mirror the passed Recent GRID single-box treatment, without affecting
-   Recent, LIST, Landscape or Desktop views. */
+ 
+
+
 @media (orientation: portrait) and (max-width: 900px) {
   #resultsGrid .card .grid-list-sub {
     display: inline-block !important;
@@ -4000,7 +4000,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* DESKTOP RECENT LIST TEST REV01 — only the approved three presentation fixes. */
+ 
 @media (min-width: 901px) {
   .recent-uploads-grid.list-mode .recent-upload-under-title-badges .kinect-badge {
     border-radius: 6px;
@@ -4015,14 +4015,14 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* DESKTOP NORMAL LIST TEST REV02 — rectangular Kinect only; retain REV01 Recent fixes. */
+ 
 @media (min-width: 901px) {
   #resultsList .kinect-badge { border-radius: 6px; }
 }
 
-/* DESKTOP RECENT LIST TEST REV03 — match developer attribution to the
-   already-approved compact Recent Kinect/Text Guide sizing. Platform uses
-   the same 20px minimum height. Normal LIST, GRID and mobile untouched. */
+ 
+
+
 @media (min-width: 901px) {
   .recent-uploads-grid.list-mode .recent-upload-platform {
     min-height: 20px;
@@ -4042,8 +4042,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* DESKTOP RECENT GRID TEST REV04 — match the approved single-box platform
-   and rectangular Kinect treatment without changing LIST or mobile. */
+ 
+
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
   .recent-uploads-grid.grid-mode .recent-upload-platform {
     display: inline-block;
@@ -4084,8 +4084,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* DESKTOP RECENT GRID TEST REV05 — spacing refinement of approved REV04.
-   Keep the REV04 platform container and Kinect shape; align badges in one row. */
+ 
+
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
   .recent-uploads-grid.grid-mode .recent-upload-platform {
     margin-top: 7px;
@@ -4114,9 +4114,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* DESKTOP RECENT GRID REV07 — port the approved Normal GRID containment
-   (LANGUAGES REV22) to Recent's plain-text badge markup. Recent does not
-   have Normal's .text-guide-label / .text-guide-detail inner spans. */
+ 
+
+
 @media (min-width: 901px) {
   .recent-uploads-grid.grid-mode .recent-upload-under-title-badges {
     min-width: 0;
@@ -4135,9 +4135,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* DESKTOP NORMAL GRID TEST REV08 — approved single platform container
-   reused from Desktop Recent GRID REV04 and Mobile Normal GRID.
-   Scoped to Normal GRID only; no LIST, Recent, or Mobile changes. */
+ 
+
+
 @media (min-width: 901px) {
   #resultsGrid .card .grid-list-sub {
     display: inline-block;
@@ -4169,9 +4169,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* DESKTOP RECENT GRID TEST REV10 — mirror the approved Desktop Recent LIST
-   visibility of the existing database-driven Developer Provided badge.
-   Mobile, Normal GRID, and Recent LIST are unchanged. */
+ 
+
+
 @media (min-width: 901px) {
   .recent-uploads-grid.grid-mode .recent-landscape-developer-badge {
     display: inline-flex;
@@ -4180,8 +4180,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* COMPLETION TYPES TEST REV03: desktop Recent formatting only.
-   Leave Normal Videos, Recent rendering, and mobile styling untouched. */
+ 
+
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-upload-meta.gs,
   .recent-uploads-grid.grid-mode .recent-upload-meta.completion-type{
@@ -4214,9 +4214,9 @@ body.suggest-modal-open{overflow:hidden}
   .recent-upload-meta.completion-type .recent-completion-value{font-weight:900;}
 }
 
-/* COMPLETION TYPES TEST REV04 — Desktop Recent badges only.
-   Xbox Gamerscore green, Completion Type Mario-red; compact identical structure.
-   No Normal Videos, mobile, or frozen Recent script changes. */
+ 
+
+
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-upload-meta.gs,
   .recent-uploads-grid.list-mode .recent-upload-meta.gs,
@@ -4266,9 +4266,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* COMPLETION TYPES TEST REV05 — Desktop Recent badge sizing ONLY.
-   Preserve dark-mode colors from REV04; reduce height, padding and type size.
-   The extra width of Completion Type text is intentional; height matches other metadata. */
+ 
+
+
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-upload-meta.gs,
   .recent-uploads-grid.list-mode .recent-upload-meta.gs,
@@ -4299,9 +4299,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* COMPLETION TYPES TEST REV06 — Desktop Recent badge dimensions.
-   Match the EXISTING .recent-upload-meta.type/.time metadata geometry.
-   No palette, mobile, Normal Videos, or frozen Recent script changes. */
+ 
+
+
 @media (min-width:901px){
   .recent-uploads-grid.grid-mode .recent-upload-meta.gs,
   .recent-uploads-grid.list-mode .recent-upload-meta.gs,
@@ -4336,8 +4336,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* COMPLETION TYPES TEST REV07 — LIST ONLY. Match existing LIST type/time/diff
-   geometry, not the larger GRID dimensions introduced by REV06. */
+ 
+
 @media (min-width:901px){
   .recent-uploads-grid.list-mode .recent-upload-meta.gs,
   .recent-uploads-grid.list-mode .recent-upload-meta.completion-type{
@@ -4367,8 +4367,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* COMPLETION TYPES TEST REV08 — NORMAL VIDEOS ONLY. Keep the completion
-   metadata readable on mobile, independent of desktop-only pill rules. */
+ 
+
 @media (max-width:900px){
   #resultsGrid .card-meta .completion-type-meta,
   #resultsList .list-row .completion-type-meta{
@@ -4398,8 +4398,8 @@ body.suggest-modal-open{overflow:hidden}
   #resultsList .list-row .completion-type-meta{margin-top:6px;}
 }
 
-/* COMPLETION TYPES TEST REV10 — Normal Videos Portrait GRID only.
-   Match Completion Type to the existing Genre/Time information bars. */
+ 
+
 @media (max-width:900px) and (orientation:portrait){
   #resultsGrid .card-meta .game-meta-pill.completion-type-meta{
     border-color:#3b3b3b;
@@ -4412,8 +4412,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* COMPLETION TYPES TEST REV11 — Normal Videos mobile LANDSCAPE GRID paint only.
-   Touch-screen landscape can exceed 900px (Safari). Preserve desktop. */
+ 
+
 @media (orientation:landscape) and (pointer:coarse){
   #resultsGrid .card-meta .game-meta-pill.completion-type-meta{
     border-color:#3b3b3b;
@@ -4424,9 +4424,9 @@ body.suggest-modal-open{overflow:hidden}
   #resultsGrid .card-meta .game-meta-pill.completion-type-meta .game-meta-label{color:#e34a43;}
 }
 
-/* COMPLETION TYPES TEST REV15 — NORMAL VIDEOS LIST ONLY.
-   Same compact completion badge on wider desktop / mobile-landscape viewports.
-   <=900px keeps the existing REV08 styling (Safari approved). */
+ 
+
+
 @media (min-width:901px){
   #resultsList .list-row .completion-type-meta{
     display:inline-flex;
@@ -4455,9 +4455,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* COMPLETION TYPES TEST REV16 — Normal Videos LIST styling only.
-   Match approved GRID color palette on mobile (portrait + touch landscape).
-   Make the wide/Desktop LIST value as legible as existing metadata. */
+ 
+
+
 @media (max-width:900px), (orientation:landscape) and (pointer:coarse){
   #resultsList .list-row .completion-type-meta{
     border-color:#3b3b3b;
@@ -4482,9 +4482,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* COMPLETION TYPES TEST REV22 - Desktop-only LIST Gamerscore-first order.
-   Original REV16 grid, spacing and markup; no placeholder or width changes.
-   Applies to both Normal Videos and Recent Uploads LIST only. */
+ 
+
+
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   #resultsList .list-row > .list-col.gs {order:3;}
   #resultsList .list-row > .list-col.type {order:4;}
@@ -4500,9 +4500,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* COMPLETION TYPES TEST REV23: Desktop Normal LIST only.
-   Completion Type occupies the Gamerscore-first position, not under title.
-   Keep the approved mobile presentation and existing Xbox layout. */
+ 
+
+
 #resultsList .list-row > .completion-type-list-desktop{display:none!important;}
 @media (min-width:901px) and (hover:hover) and (pointer:fine){
   #resultsList .list-row > span:nth-child(2) > .completion-type-meta{display:none!important;}
@@ -4516,8 +4516,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* COMPLETION TYPES TEST REV27 - Desktop Normal LIST Xbox Gamerscore badge only.
-   Match the approved green Xbox badge in Recent Uploads. */
+ 
+
 @media (min-width:901px) and (hover:hover) and (pointer:fine){
   #resultsList .list-row > .list-col.gs,
   #resultsList .guide-list-points > .list-col.gs{
@@ -4530,7 +4530,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* REV28 TEST - Soft red Completion Type badges, desktop LIST only. */
+ 
 @media (min-width:901px) and (hover:hover) and (pointer:fine){
   .recent-uploads-grid.list-mode .recent-upload-meta.completion-type,
   #resultsList .list-row > .completion-type-list-desktop{
@@ -4547,7 +4547,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV29: desktop GRID thumbnail Playlist pill only. */
+ 
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   .card .thumb-wrap .playlist-pill {
     display:inline-flex; align-items:center; justify-content:center;
@@ -4563,8 +4563,8 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* TEST REV30: Desktop Normal GRID Playlist thumbnail badge matches Gamerscore
-   height/typography, with genuinely centered text. No other layouts affected. */
+ 
+
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   #resultsGrid .card .thumb-wrap .playlist-pill {
     display:inline-flex;
@@ -4589,7 +4589,7 @@ body.suggest-modal-open{overflow:hidden}
   #resultsGrid .card .thumb-wrap .playlist-pill svg { display:none; }
 }
 
-/* TEST REV31 - Desktop Normal GRID age badge text centering only. */
+ 
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   #resultsGrid .card .thumb-wrap .adult-pill {
     display:inline-flex;
@@ -4604,8 +4604,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* COMPLETION TYPES TEST REV32 - Desktop Normal GRID 18+ YouTube bubble.
-   Match gold Playlist badge height and preserve position/wording. */
+ 
+
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   #resultsGrid .card .thumb-wrap .adult-pill {
     min-height:27px;
@@ -4617,7 +4617,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV34 — Language selector sizing across desktop, Android and iPhone. */
+ 
 #siteLanguageControl { gap:8px; }
 #siteLanguageControl label { font-size:15px !important; line-height:1.25; }
 #siteLanguageControl #siteLanguageSelect {
@@ -4638,15 +4638,15 @@ body.suggest-modal-open{overflow:hidden}
   #siteLanguageControl img { width:30px !important; height:21px !important; }
 }
 
-/* TEST REV37 — Mobile landscape flag sizing only.
-   REV36 portrait is already approved; desktop remains unchanged. */
+ 
+
 @media (orientation:landscape) and (pointer:coarse) and (max-height:600px) {
   #siteLanguageControl img { width:30px !important; height:21px !important; }
 }
 
-/* COMPLETION TYPES TEST REV38 — Desktop Normal LIST only.
-   Match the Xbox Gamerscore badge typography/box; retain Completion Type red.
-   Do not alter Recent, GRID, mobile or stored Completion Type values. */
+ 
+
+
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   #resultsList .list-row > .completion-type-list-desktop {
     min-height:0;
@@ -4663,9 +4663,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* COMPLETION TYPES TEST REV39 — Desktop Normal LIST only.
-   REV38 used font-size:inherit (13px parent), while Xbox Gamerscore
-   explicitly uses 12px. Match its font and retain REV38 label hiding. */
+ 
+
+
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   #resultsList .list-row > .completion-type-list-desktop {
     font-size:12px;
@@ -4678,9 +4678,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV40 — Normal GRID thumbnail badges only.
-   Adult label moves away from top-right Gamerscore; Playlist stays top-left.
-   Recent GRID and all LIST views intentionally excluded. */
+ 
+
+
 #resultsGrid .card .thumb-wrap .adult-pill {
   top:auto; right:auto; bottom:8px; left:8px;
   display:inline-flex; align-items:center; justify-content:center;
@@ -4707,9 +4707,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV41 — Mobile Normal GRID Playlist pill ONLY.
-   Make Playlist visually comparable to the other thumbnail pills.
-   Desktop, Recent GRID, and all other elements remain unchanged. */
+ 
+
+
 @media (hover:none), (pointer:coarse) {
   #resultsGrid .card .thumb-wrap .playlist-pill {
     min-height:30px;
@@ -4724,10 +4724,10 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV01: Safari touch Landscape Recent LIST ONLY.
-   Uses the already-approved landscape grid; no desktop or portrait geometry edits.
-   Mobile default hides all Recent metadata with !important; selectively restore
-   only completion / Gamerscore on the existing right-hand badge column. */
+ 
+
+
+
 @media (orientation:landscape) and (max-width:900px) and (max-height:500px) and (hover:none) and (pointer:coarse) {
   .recent-uploads-grid.list-mode .recent-upload-meta.completion-type,
   .recent-uploads-grid.list-mode .recent-upload-meta.gs {
@@ -4755,8 +4755,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV01 — Desktop Normal GRID Completion Type: contain long translations.
-   Desktop pointer only; mobile/Safari and LIST remain unchanged. */
+ 
+
 @media (min-width:901px) and (hover:hover) and (pointer:fine){
   #resultsGrid .card-meta .game-meta-pill.completion-type-meta{
     max-width:100%;
@@ -4768,8 +4768,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV03 — Desktop NORMAL GRID time badge: contain translated Recompletion.
-   Match the existing Completion Type containment; do not affect LIST or touch/mobile. */
+ 
+
 @media (min-width:901px) and (hover:hover) and (pointer:fine){
   #resultsGrid .card-meta .game-meta-pill.time-meta{
     max-width:100%;
@@ -4781,9 +4781,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV04 — Mobile Landscape NORMAL GRID Completion Time/Recompletion containment.
-   Touch devices on both sides of the 900/901px breakpoint; Desktop, Portrait,
-   LIST and RECENT are intentionally excluded. */
+ 
+
+
 @media (orientation:landscape) and (max-height:900px) and (hover:none) and (pointer:coarse){
   #resultsGrid .card-meta .game-meta-pill.time-meta{
     max-width:100%;
@@ -4795,10 +4795,10 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TEST REV07 — Recent GRID on narrow touch LANDSCAPE only.
-   The base grid hides all .recent-upload-meta and the <=900px rule hides them
-   again. Restore only Gamerscore and Completion Type; leave all other badges,
-   Portrait, LIST, Normal and >=901px layouts unchanged. */
+ 
+
+
+
 @media (orientation:landscape) and (max-width:900px) and (max-height:500px) and (hover:none) and (pointer:coarse){
   .recent-uploads-grid.grid-mode .recent-upload-meta.gs,
   .recent-uploads-grid.grid-mode .recent-upload-meta.completion-type{
@@ -4839,9 +4839,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 
-/* TEST REV08 — Recent GRID on wide touch LANDSCAPE only (901px+).
-   Override desktop min-width:901px nowrap for Gamerscore / Completion Type;
-   keep REV07 narrow-landscape behavior, LIST, Normal, Portrait and pointer desktop intact. */
+ 
+
+
 @media (min-width:901px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
   .recent-uploads-grid.grid-mode .recent-upload-meta.gs,
   .recent-uploads-grid.grid-mode .recent-upload-meta.completion-type{
@@ -4862,7 +4862,7 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TROPHY POINTS TEST REV06 — reuse GS geometry; TP colour only. */
+ 
 #resultsGrid .guide-grid-points {position:absolute;top:8px;right:8px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
 #resultsGrid .guide-grid-points .gs-pill {position:static;}
 #resultsGrid .gs-pill.guide-tp-pill, #resultsList .list-col.gs.guide-tp-pill {background:#e0edff!important;color:#123e83!important;border-color:#2563eb!important;}
@@ -4875,21 +4875,21 @@ body.suggest-modal-open{overflow:hidden}
  #resultsList .list-row:has(> .guide-list-points) > .list-col.quality {grid-row:2;transform:none;align-self:start;}
 }
 
-/* TP TEST REV07 — stack is layout only, never a painted badge. */
+ 
 #resultsList .list-row > .guide-list-points {background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:none!important;border-radius:0!important;}
 @media (orientation:portrait) and (max-width:900px){
  #resultsGrid .gs-pill.guide-tp-pill {background:rgba(12,43,94,.94)!important;color:#fff!important;border-color:#93c5fd!important;}
  #resultsList .list-row .list-col.gs.guide-tp-pill {text-shadow:none!important;}
 }
 
-/* TROPHY POINTS TEST REV08 — portrait Game Guides LIST dual metrics only. */
+ 
 @media (orientation:portrait) and (max-width:900px){
   #resultsList .list-row:has(> .guide-list-points){grid-template-rows:minmax(max-content,1fr) minmax(max-content,1fr);row-gap:4px;}
   #resultsList .list-row > .list-col.gs.guide-list-points{grid-row:1;align-self:end;transform:none;position:static;margin:0;}
   #resultsList .list-row:has(> .guide-list-points) > .list-col.quality{grid-row:2;align-self:start;transform:none;position:static;margin:0;}
 }
 
-/* TROPHY POINTS TEST REV11 — Recent only; inherit existing GS geometry. */
+ 
 #recentUploadsSection .recent-upload-meta.gs.recent-tp-badge {
   background:#e3efff !important; border-color:#2563eb !important; color:#17458e !important;
 }
@@ -4904,7 +4904,7 @@ body.suggest-modal-open{overflow:hidden}
   white-space:normal; overflow-wrap:anywhere;
 }
 
-/* TROPHY POINTS TEST REV12 — Developer Showcase only. */
+ 
 #developerShowcaseOverlay .developer-card-meta .developer-points-stack {
   display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0;
 }
@@ -4916,26 +4916,26 @@ body.suggest-modal-open{overflow:hidden}
   max-width:100%; overflow-wrap:anywhere;
 }
 
-/* TROPHY POINTS TEST REV13 — prevent Showcase metadata badge stretching. */
+ 
 #developerShowcaseOverlay .developer-card-meta {
   align-items:center;
 }
 
-/* TROPHY POINTS TEST REV14 - desktop Recent LIST metric spacing. */
+ 
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   #recentUploadsSection .recent-uploads-grid.list-mode .recent-points-stack {
     column-gap:12px;
   }
 }
 
-/* TROPHY POINTS TEST REV15 — desktop Recent GRID metric spacing. */
+ 
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   #recentUploadsSection .recent-uploads-grid.grid-mode .recent-points-stack {
     column-gap:10px;
   }
 }
 
-/* TROPHY POINTS TEST REV16 — Recent touch landscape GRID dual badge alignment only. */
+ 
 @media (orientation:landscape) and (hover:none) and (pointer:coarse) {
   #recentUploadsSection .recent-uploads-grid.grid-mode .recent-upload-meta.gs.recent-points-stack {
     justify-content:flex-start;
@@ -4944,8 +4944,8 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TROPHY POINTS TEST REV17 — Recent touch landscape spacing only.
-   GRID matches the existing under-title badge gap; LIST matches card columns. */
+ 
+
 @media (orientation:landscape) and (max-height:500px) and (hover:none) and (pointer:coarse) {
   #recentUploadsSection .recent-uploads-grid.grid-mode .recent-upload-meta.gs.recent-points-stack {
     row-gap:6px;
@@ -4955,9 +4955,9 @@ body.suggest-modal-open{overflow:hidden}
   }
 }
 
-/* TROPHY POINTS TEST REV21 — narrow touch landscape Recent GRID only.
-   Match the existing 6px under-title badge rhythm. The narrow card is not
-   the desktop flex card, so the stack needs explicit external spacing. */
+ 
+
+
 @media (orientation:landscape) and (max-width:900px) and (max-height:500px) and (hover:none) and (pointer:coarse) {
   #recentUploadsSection .recent-uploads-grid.grid-mode .recent-upload-meta.gs.recent-points-stack {
     margin-top:6px;
@@ -4968,9 +4968,9 @@ body.suggest-modal-open{overflow:hidden}
 }
 
 /* TEST diagnostic fingerprint only */
-:root { --ml-tp-test-revision: REV22; }
+:root { --ml-tp-test-revision: 750c35bf; }
 
-/* PRIORITY1-BUGFIX TEST REV05 — English language label, portrait below 900px. */
+ 
 @media (width < 900px) and (orientation:portrait) {
   html[lang="en"] #siteLanguageControl label { font-size:12px !important; }
 }

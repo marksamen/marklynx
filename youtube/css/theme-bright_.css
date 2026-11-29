@@ -1,6 +1,6 @@
-/* Dark / Bright Theme — REV02 TEST
-   Bright-only paint layer. No geometry, sizing, positioning, or playback rules.
-   Existing dark styles remain untouched and authoritative when data-theme != bright. */
+ 
+
+
 
 html[data-theme="bright"] {
   --bg: #f4f4f2;
@@ -40,8 +40,8 @@ html[data-theme="bright"] .video-modal { background:#fff; box-shadow:0 20px 60px
 html[data-theme="bright"] .video-modal-player { background:#000; }
 html[data-theme="bright"] .video-modal-close { background:rgba(255,255,255,.94); color:#222; border-color:rgba(0,0,0,.30); }
 html[data-theme="bright"] .video-modal-close:hover { background:#fff; }
-/* REV01 TEST: keep the playlist companion panel visually joined to the dark YouTube player,
-   even while the surrounding site is using Bright theme. Geometry and playback are untouched. */
+ 
+
 html[data-theme="bright"] .video-modal-sidebar { background:#080808; border-left-color:#32100e; scrollbar-color:#6f1b17 #0a0a0a; }
 html[data-theme="bright"] .video-modal-sidebar-head { background:#0d0d0d; color:#a8a8a8; border-bottom-color:#32100e; }
 html[data-theme="bright"] .playlist-item { background:#0b0b0b; border-bottom-color:#242424; }
@@ -144,8 +144,8 @@ html[data-theme="bright"] { color-scheme:light; }
 html[data-theme="bright"] .recent-uploads-grid.list-mode .recent-upload-card:hover { background:#fff1ef; }
 html[data-theme="bright"] .recent-upload-thumb { background:#e8e8e5; }
 
-/* REV03 — Bright contrast correction.
-   Paint only: unify guide/Recent surfaces with page background and restore readable metadata. */
+ 
+
 html[data-theme="bright"] {
   --bg-raised:#f4f4f2;
   --bg-card:#f4f4f2;
@@ -225,9 +225,9 @@ html[data-theme="bright"] .recent-uploads-grid.list-mode .recent-upload-card:hov
 }
 
 
-/* REV04 — Bright surface + metadata visibility correction.
-   Paint only. Also paired with a REV04 cache-buster in index_.html so these
-   Bright overrides cannot be masked by an older cached theme stylesheet. */
+ 
+
+
 html[data-theme="bright"] .recent-uploads-grid.list-mode .recent-upload-card,
 html[data-theme="bright"] #resultsList .list-row,
 html[data-theme="bright"] #resultsGrid .card {
@@ -265,10 +265,10 @@ html[data-theme="bright"] .recent-uploads-grid.grid-mode .recent-upload-platform
   color:#343431;
 }
 
-/* REV05 — dynamic-render paint authority.
-   loader/site/recent create the live rows after initial page paint. The frozen
-   base stylesheet contains later/high-specificity and !important dark paint
-   rules for those live elements. Bright must win paint only; no geometry. */
+ 
+
+
+
 html[data-theme="bright"] #resultsList .list-row,
 html[data-theme="bright"] #resultsGrid .card,
 html[data-theme="bright"] .recent-uploads-grid.list-mode .recent-upload-card {
@@ -307,9 +307,9 @@ html[data-theme="bright"] .recent-uploads-grid .recent-upload-platform {
   color:#3f3f3b !important;
 }
 
-/* REV06 — approved Bright/Silver visual direction + Bright banner.
-   Paint only. Existing dark banner remains the underlying HTML source and is
-   used whenever data-theme is not bright. */
+ 
+
+
 html[data-theme="bright"] {
   --bg:#dededb;
   --bg-raised:#dededb;
@@ -370,7 +370,7 @@ html[data-theme="bright"] .thumb,
 html[data-theme="bright"] .list-thumb,
 html[data-theme="bright"] .recent-upload-thumb { background:#cfcfcb; }
 
-/* REV09 — Bright polish: separator + secondary text/button contrast only. */
+ 
 html[data-theme="bright"] .banner-wrap::after {
   border-bottom-color:#b8b8b3;
 }
@@ -394,9 +394,9 @@ html[data-theme="bright"] .footer-stats strong {
   color:#a82c25;
 }
 
-/* REV10 — Bright contrast polish only.
-   Paint/contrast only: preserve all existing Developer Provided responsive
-   containment, Load More geometry, guide-count layout, and footer layout. */
+ 
+
+
 html[data-theme="bright"] .developer-provided-badge {
   border-color:#806225;
   background:linear-gradient(180deg,rgba(181,139,54,.24),rgba(181,139,54,.10));
@@ -429,8 +429,8 @@ html[data-theme="bright"] footer .footer-stats strong {
 }
 
 
-/* REV12 — Bright toolbar control depth only.
-   Paint/contrast only; no toolbar geometry or responsive behavior changes. */
+ 
+
 html[data-theme="bright"] .toolbar .search-box input,
 html[data-theme="bright"] .toolbar select {
   background:#cec7c5;
@@ -451,8 +451,8 @@ html[data-theme="bright"] .toolbar select:focus {
   border-color:#a82c25;
 }
 
-/* REV13 — Bright-only control/badge contrast corrections.
-   Paint only: no geometry, layout, responsive, renderer, or Recent changes. */
+ 
+
 html[data-theme="bright"] .view-toggle button:not(.active) {
   background:#cec7c5 !important;
   border-color:#96908d !important;
@@ -478,25 +478,25 @@ html[data-theme="bright"] .recent-uploads-grid .text-guide-badge svg {
   stroke:#245f78 !important;
 }
 
-/* REV22 — Bright section surface color only.
-   Keep the approved #f4f4f2 page canvas; move Recent and Game Guide
-   rows/cards farther into the silver range (#dededc) so the large
-   surfaces read as intentional insets rather than near-white panels.
-   No geometry, border, hover, or Dark-theme changes. */
+ 
+
+
+
+
 html[data-theme="bright"] .recent-uploads-grid.list-mode .recent-upload-card,
 html[data-theme="bright"] #resultsList .list-row,
 html[data-theme="bright"] #resultsGrid .card {
   background:#dededc !important;
 }
 
-/* REV25 — matched banner artwork TEST only. Visual source swap only; no layout/geometry changes. */
+ 
 html[data-theme="bright"] .banner-wrap img {
   content:url("../banner-bright_.png");
 }
 
-/* REV30 — modern section-heading treatment.
-   Paint only: Recent Uploads and Game Guides keep their existing geometry,
-   responsive positioning, markup, and renderer behavior. */
+ 
+
+
 html[data-theme="bright"] .recent-uploads-head h2 {
   position:relative;
   color:#20201e;
@@ -516,9 +516,9 @@ html[data-theme="bright"] .recent-uploads-head h2::after {
   pointer-events:none;
 }
 
-/* REV31 — mobile portrait Game Guides alignment correction only.
-   Match the established 14px portrait content inset used by Recent Uploads.
-   Recent, desktop, and landscape remain untouched. */
+ 
+
+
 @media (orientation:portrait) and (max-width:700px) {
   html[data-theme="bright"] .game-guides-section {
     padding-left:14px;
@@ -526,18 +526,18 @@ html[data-theme="bright"] .recent-uploads-head h2::after {
   }
 }
 
-/* LANGUAGES TEST REV20 — Bright-theme language selector paint only.
-   Match the adjacent Bright theme button; override the selector's inline dark colors.
-   No sizing, positioning, Dark theme, or other controls changed. */
+ 
+
+
 html[data-theme="bright"] #siteLanguageSelect {
   background: #cec7c5 !important;
   color: #20201e !important;
   border-color: #96908d !important;
 }
 
-/* COMPLETION TYPES TEST REV05 — Bright Recent paint ONLY.
-   Overrides earlier generic bright .gs !important rules without changing any
-   Normal Videos or other badge. Dark styling stays in styles_.css. */
+ 
+
+
 @media (min-width:901px){
   html[data-theme="bright"] .recent-uploads-grid.grid-mode .recent-upload-meta.gs,
   html[data-theme="bright"] .recent-uploads-grid.list-mode .recent-upload-meta.gs{
@@ -566,8 +566,8 @@ html[data-theme="bright"] #siteLanguageSelect {
   }
 }
 
-/* COMPLETION TYPES TEST REV10 — Normal Videos Portrait GRID Bright only.
-   Use the same palette as the approved Genre/Time info bars. */
+ 
+
 @media (max-width:900px) and (orientation:portrait){
   html[data-theme="bright"] #resultsGrid .card-meta .game-meta-pill.completion-type-meta{
     background:#c9c9c5 !important;
@@ -580,7 +580,7 @@ html[data-theme="bright"] #siteLanguageSelect {
   }
 }
 
-/* COMPLETION TYPES TEST REV11 — Bright Normal Videos mobile LANDSCAPE GRID paint only. */
+ 
 @media (orientation:landscape) and (pointer:coarse){
   html[data-theme="bright"] #resultsGrid .card-meta .game-meta-pill.completion-type-meta{
     background:#c9c9c5 !important;
@@ -591,7 +591,7 @@ html[data-theme="bright"] #siteLanguageSelect {
   html[data-theme="bright"] #resultsGrid .card-meta .game-meta-pill.completion-type-meta .game-meta-label{color:#8b211c !important;}
 }
 
-/* COMPLETION TYPES TEST REV15 — Bright NORMAL LIST at desktop/wide landscape only. */
+ 
 @media (min-width:901px){
   html[data-theme="bright"] #resultsList .list-row .completion-type-meta{
     background:#e5e5e1;
@@ -605,7 +605,7 @@ html[data-theme="bright"] #siteLanguageSelect {
 }
 
 
-/* COMPLETION TYPES TEST REV16 — mobile Normal LIST Bright matches GRID. */
+ 
 @media (max-width:900px), (orientation:landscape) and (pointer:coarse){
   html[data-theme="bright"] #resultsList .list-row .completion-type-meta{
     background:#c9c9c5 !important;
@@ -618,7 +618,7 @@ html[data-theme="bright"] #siteLanguageSelect {
   }
 }
 
-/* COMPLETION TYPES TEST REV27 - Bright Desktop Normal LIST Xbox badge. */
+ 
 @media (min-width:901px) and (hover:hover) and (pointer:fine){
   html[data-theme="bright"] #resultsList .list-row > .list-col.gs{
     background:#d7e9d6 !important;
@@ -629,7 +629,7 @@ html[data-theme="bright"] #siteLanguageSelect {
   }
 }
 
-/* REV28 TEST - Match soft red on Bright desktop LIST only. */
+ 
 @media (min-width:901px) and (hover:hover) and (pointer:fine){
   html[data-theme="bright"] .recent-uploads-grid.list-mode .recent-upload-meta.completion-type,
   html[data-theme="bright"] #resultsList .list-row > .completion-type-list-desktop{
@@ -639,14 +639,14 @@ html[data-theme="bright"] #siteLanguageSelect {
   }
 }
 
-/* TEST REV29: preserve gold Playlist thumbnail pill in Bright desktop GRID. */
+ 
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   html[data-theme="bright"] .card .thumb-wrap .playlist-pill {
     background:#D7B34C; border-color:#A77B18; color:#302200;
   }
 }
 
-/* COMPLETION TYPES TEST REV32 - Ensure white 18+ text on Bright GRID. */
+ 
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
   html[data-theme="bright"] #resultsGrid .card .thumb-wrap .adult-pill {
     color:#fff !important;
@@ -654,8 +654,8 @@ html[data-theme="bright"] #siteLanguageSelect {
   }
 }
 
-/* TEST REV01: Bright Safari touch Landscape Recent LIST badges ONLY.
-   Override the existing global Bright neutral !important metadata paint. */
+ 
+
 @media (orientation:landscape) and (max-width:900px) and (max-height:500px) and (hover:none) and (pointer:coarse) {
   html[data-theme="bright"] .recent-uploads-grid.list-mode .recent-upload-meta.gs {
     background:#d6e7d6 !important; border-color:#107C10 !important;
@@ -673,9 +673,9 @@ html[data-theme="bright"] #siteLanguageSelect {
 }
 
 
-/* TEST REV02 — Safari touch Landscape Recent GRID Gamerscore color ONLY.
-   The generic Bright metadata !important rule paints .gs neutral at <=900px.
-   Restore approved Xbox green in GRID without touching LIST or other layouts. */
+ 
+
+
 @media (orientation:landscape) and (max-width:900px) and (max-height:500px) and (hover:none) and (pointer:coarse) {
   html[data-theme="bright"] .recent-uploads-grid.grid-mode .recent-upload-meta.gs {
     background:#d6e7d6 !important;
@@ -689,7 +689,7 @@ html[data-theme="bright"] #siteLanguageSelect {
   }
 }
 
-/* TP TEST REV07 — Bright LIST: preserve original GS palette; exclude stack shell. */
+ 
 @media (min-width:901px) and (hover:hover) and (pointer:fine){
  html[data-theme="bright"] #resultsList .guide-list-points > .list-col.gs:not(.guide-tp-pill){background:#d7e9d6!important;border-color:#107C10!important;color:#174c17!important;box-shadow:none!important;text-shadow:none!important;}
 }

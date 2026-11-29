@@ -1,4 +1,4 @@
-/* SEASONAL-CHRISTMAS-REFINEMENT TEST REV01: isolated global back-to-top control. */
+ 
 #mlBackToTop {
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
