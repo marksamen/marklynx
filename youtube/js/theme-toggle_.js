@@ -1,5 +1,5 @@
-/* Dark / Bright public toggle — REV29
-   Stage 4: persist the visitor's explicit theme choice in this browser. */
+/* Dark / Bright public toggle
+   Persist the visitor's explicit theme choice in this browser. */
 (function () {
   'use strict';
 

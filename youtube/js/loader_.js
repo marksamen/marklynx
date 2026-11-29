@@ -58,7 +58,7 @@
   (async () => {
     try {
       // Main owns the stable page structure and contains the Recent Uploads mount.
-      await loadHtml('sections/main_.html?v=1933edb4', 'mainModuleMount');
+      await loadHtml('sections/main_.html?v=9bce5c08', 'mainModuleMount');
       await loadHtml('sections/developer_.html?v=9021d9c8', 'developerModuleMount');
       await loadHtml('sections/recent_.html?v=20260921-prod-promotion-01', 'recentModuleMount');
       await loadHtml('sections/footer_.html?v=20260921-prod-promotion-01', 'footerModuleMount');
@@ -331,11 +331,11 @@
       if (!Number.isFinite(totalVideos) || totalVideos < 0) throw new Error('stats.json: invalid totalVideos');
       window.SITE_TOTAL_VIDEOS = totalVideos;
 
-      await loadScript('js/youtube_.js?v=5bbd84f2');
-      await loadScript('js/site_.js?v=e509feb7');
+      await loadScript('js/youtube_.js?v=95f00447');
+      await loadScript('js/site_.js?v=18c281cc');
       await loadScript('js/mobile-filter-popup_.js?v=bf5c6b32');
       await loadScript('js/developer_.js?v=c85f7971');
-      await loadScript('js/recent_.js?v=af1957b5');
+      await loadScript('js/recent_.js?v=027edd29');
       await loadScript('js/suggest_game_.js?v=495335e6');
     } catch (error) {
       console.error('Modular site startup failed:', error);
