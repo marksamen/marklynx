@@ -1,7 +1,13 @@
 {
-  "updated": "2026-11-28T16:55:26.561258+00:00",
+  "updated": "2026-11-29T16:57:34.725632+00:00",
   "channelId": "UCGY3Rz3lQ_r9gnWvP-NIDHQ",
   "videos": [
+    {
+      "id": "XLpPCF5F-oU",
+      "title": "Super Mario World | Green Switch Palace | Normal Exit | Exit 11/96 | Nintendo Switch 2 | 4K | 60 FPS",
+      "published": "2026-11-29T00:07:18+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/XLpPCF5F-oU/hqdefault.jpg"
+    },
     {
       "id": "t0xHQ5L1yT0",
       "title": "Caveman Trials | Easy 100% Completion | 2000 Gamerscore | 10 Minute Completion | 4K",
@@ -43,12 +49,6 @@
       "title": "Super Mario World | Iggy's Castle | Normal Exit | Exit 06/96 | Nintendo Switch 2 | 4K | 60 FPS",
       "published": "2026-11-23T16:08:10+00:00",
       "thumbnail": "https://i.ytimg.com/vi/3RUaoZL9TFY/hqdefault.jpg"
-    },
-    {
-      "id": "4NTPhTloopo",
-      "title": "Super Mario World | Yoshi's Island 4 | Normal Exit | Exit 05/96 | Nintendo Switch 2 | 4K | 60 FPS",
-      "published": "2026-11-23T00:54:41+00:00",
-      "thumbnail": "https://i.ytimg.com/vi/4NTPhTloopo/hqdefault.jpg"
     }
   ]
 }
