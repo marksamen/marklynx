@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV07 — gain-controlled playback engine; isolated external music host. */
+/* SEASONAL-MUSIC-PLAYER TEST REV08 — gain-controlled playback engine; isolated external music host. */
 (function () {
   'use strict';
   // No requests or audio are created until the caller explicitly starts playback.
@@ -42,7 +42,7 @@
         var dedicatedTestHost = base.href === 'https://marklynxmusic.github.io/christmas-test/';
         tracks = source.tracks.map(function (t) {
           if (!t || typeof t.id !== 'string' || !t.id || ids.has(t.id) || typeof t.title !== 'string' || !t.title || typeof t.file !== 'string' || !(dedicatedTestHost ? /^[a-zA-Z0-9_,() .&\'!-]+\.mp3$/.test(t.file) : /^[a-zA-Z0-9_-]+_\.mp3$/.test(t.file))) throw Error('Invalid TEST track');
-          ids.add(t.id); return {id:t.id, title:t.title, url:new URL(encodeURIComponent(t.file),base).href};
+          ids.add(t.id); return {id:t.id, title:t.title, bytes:t.bytes, url:new URL(encodeURIComponent(t.file),base).href};
         });
         provider = name; emit(); return true;
       } catch (e) { tracks = []; error = e.message; state = 'error'; emit(); return false; }
@@ -84,7 +84,7 @@
       } catch(e) { fail('Volume control unavailable. Audio not started.'); return; }
       m.addEventListener('ended',function(){if(token===t && media===m && state==='playing')next();});
       m.addEventListener('error',function(){if(token===t && media===m)fail('Track unavailable. Retry or select another source.');});
-      m.src=track.url; begin(m,t);
+      m.src=track.url; if(typeof config.onLoad==='function'){try{config.onLoad(track);}catch(e){/* Telemetry must not interrupt playback. */}} begin(m,t);
     }
     function play() {
       if (disposed || provider==='off' || !tracks.length || state==='playing' || state==='loading') return;
@@ -104,5 +104,5 @@
     function destroy() {stop();if(context&&context.state!=='closed'){try{Promise.resolve(context.close()).catch(function(){});}catch(e){}}context=null;disposed=true;provider='off';tracks=[];remaining=[];history=[];position=-1;emit();}
     return Object.freeze({setProvider:setProvider,play:play,pause:pause,stop:stop,next:next,previous:previous,setVolume:setVolume,snapshot:snapshot,destroy:destroy});
   }
-  window.mlSeasonalMusicPlayer=Object.freeze({create:create,revision:'SEASONAL-MUSIC-PLAYER TEST REV07'});
+  window.mlSeasonalMusicPlayer=Object.freeze({create:create,revision:'SEASONAL-MUSIC-PLAYER TEST REV08'});
 })();

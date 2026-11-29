@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV07 — mobile bottom dock; dedicated Christmas TEST recordings. */
+/* SEASONAL-MUSIC-PLAYER TEST REV08 — mobile bottom dock; dedicated Christmas TEST recordings. */
 (function(){
   'use strict';
   if(!window.mlSeasonalMusicPlayer || document.getElementById('mlMusicPanel'))return;
@@ -26,7 +26,8 @@
   var get=function(id){return document.getElementById(id);};
   var tracks=window.mlChristmasMusicTestCatalogue||[];
   var enabled=false, active=false, mount=null, last=null, layout=null;
-  var engine=window.mlSeasonalMusicPlayer.create({github:{base:'https://marklynxmusic.github.io/christmas-test/',tracks:tracks}},render);
+  var control=window.mlMusicControlTest;
+  var engine=window.mlSeasonalMusicPlayer.create({onLoad:function(track){if(control)control.record(track.bytes);},github:{base:'https://marklynxmusic.github.io/christmas-test/',tracks:tracks}},render);
   function render(s){
     last=s;
     launch.hidden=!enabled||active;
@@ -44,7 +45,7 @@
   function collapse(value){panel.dataset.collapsed=String(value);get('mlMusicBody').hidden=value;var b=get('mlMusicCollapse');b.textContent=value?'+':'−';b.setAttribute('aria-expanded',String(!value));b.setAttribute('aria-label',value?'Expand music player':'Minimize music player');scheduleDock();}
   function sync(){
     var nextMount=document.querySelector('.site-preferences-inner');
-    var next=!!nextMount&&root.getAttribute('data-seasonal-theme')==='christmas';
+    var next=!!nextMount&&root.getAttribute('data-seasonal-theme')==='christmas'&&!!control&&control.enabled();
     var nextLayout=next?(desktop.matches?'desktop':'mobile'):null;
     if(mount&&(!next||mount!==nextMount||layout!==nextLayout)){
       mount.classList.remove('ml-music-desktop');launch.remove();mount=null;
@@ -60,11 +61,11 @@
     if(next!==enabled){enabled=next;active=false;collapse(false);engine.setProvider(next?'github':'off');}
     // A viewport/orientation change moves the same controls without resetting the audio.
     scheduleDock();
-
+    if(control)control.setActive(active);
   }
-  launch.addEventListener('click',function(){if(!enabled)return;active=true;collapse(false);engine.play();get('mlMusicPlay').focus({preventScroll:true});});
+  launch.addEventListener('click',function(){if(!enabled)return;active=true;if(control)control.setActive(true);collapse(false);engine.play();get('mlMusicPlay').focus({preventScroll:true});});
   get('mlMusicPlay').addEventListener('click',function(){if(!enabled||!active)return;if(last&&(last.state==='playing'||last.state==='loading'))engine.pause();else engine.play();});
-  get('mlMusicStop').addEventListener('click',function(){active=false;collapse(false);engine.stop();if(enabled)launch.focus({preventScroll:true});});
+  get('mlMusicStop').addEventListener('click',function(){active=false;if(control)control.setActive(false);collapse(false);engine.stop();if(enabled)launch.focus({preventScroll:true});});
   get('mlMusicPrevious').addEventListener('click',function(){if(enabled&&active)engine.previous();});
   get('mlMusicNext').addEventListener('click',function(){if(enabled&&active)engine.next();});
   get('mlMusicCollapse').addEventListener('click',function(){collapse(panel.dataset.collapsed!=='true');});
@@ -72,8 +73,9 @@
   new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-seasonal-theme']});
   var main=document.getElementById('mainModuleMount');if(main)new MutationObserver(sync).observe(main,{childList:true,subtree:true});
   if(desktop.addEventListener)desktop.addEventListener('change',sync);else desktop.addListener(sync);
-  window.addEventListener('pagehide',function(){active=false;engine.stop();});
+  window.addEventListener('pagehide',function(){active=false;if(control)control.setActive(false);engine.stop();});
+  if(control)control.subscribe(sync);
   // TEST diagnostic only; read-only state, no exposed player controls.
-  window.mlSeasonalMusicUIDiagnostics=function(){return {revision:'SEASONAL-MUSIC-PLAYER TEST REV07',layout:layout,enabled:enabled,active:active,collapsed:panel.dataset.collapsed==='true',engine:engine.snapshot()};};
+  window.mlSeasonalMusicUIDiagnostics=function(){return {revision:'SEASONAL-MUSIC-PLAYER TEST REV08',layout:layout,enabled:enabled,active:active,collapsed:panel.dataset.collapsed==='true',engine:engine.snapshot()};};
   sync();
 })();
