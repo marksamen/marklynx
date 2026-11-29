@@ -1,4 +1,4 @@
-// TEST Admin submissions/suggestions modal — Game Suggestions X-only close REV02
+// TEST Admin submissions/suggestions modal — Game Suggestions X-only close
 export function initAdminPageModal(){
   const adminPageModal=document.getElementById("adminPageModal");
   const adminPageModalFrame=document.getElementById("adminPageModalFrame");

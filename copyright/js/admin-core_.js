@@ -3,7 +3,7 @@ import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPas
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, updateDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 import { loadTrafficAnalytics } from "./admin-traffic_.js";
 import { initTestContentControl } from "./admin-test-content_.js?v=7edbc5fc";
-import { initAdminPageModal } from "./admin-page-modal_.js?v=1c3d0c6f";
+import { initAdminPageModal } from "./admin-page-modal_.js?v=444315b8";
 import { initMusicAdmin } from "./admin-music_.js?v=1516c657";
 import { initSeasonalConfiguration } from "./admin-seasonal-configuration_.js?v=29bb6147";
 import { initDataSourceControl, loadDataSourceStatus, verifyTestDatabaseIdentity } from "./admin-data-source_.js";
