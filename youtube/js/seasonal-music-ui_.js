@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV04 — mobile bottom dock; synthetic QA audio only. */
+/* SEASONAL-MUSIC-PLAYER TEST REV05 — mobile bottom dock; synthetic QA audio only. */
 (function(){
   'use strict';
   if(!window.mlSeasonalMusicPlayer || document.getElementById('mlMusicPanel'))return;
@@ -74,6 +74,6 @@
   if(desktop.addEventListener)desktop.addEventListener('change',sync);else desktop.addListener(sync);
   window.addEventListener('pagehide',function(){active=false;engine.stop();});
   // TEST diagnostic only; read-only state, no exposed player controls.
-  window.mlSeasonalMusicUIDiagnostics=function(){return {revision:'SEASONAL-MUSIC-PLAYER TEST REV04',layout:layout,enabled:enabled,active:active,collapsed:panel.dataset.collapsed==='true',engine:engine.snapshot()};};
+  window.mlSeasonalMusicUIDiagnostics=function(){return {revision:'SEASONAL-MUSIC-PLAYER TEST REV05',layout:layout,enabled:enabled,active:active,collapsed:panel.dataset.collapsed==='true',engine:engine.snapshot()};};
   sync();
 })();
