@@ -113,7 +113,7 @@ initTestContentControl();
 
 
 
-// What's New TEST REV04: parent-owned auth status handshake; no credentials sent.
+// What's New TEST: parent-owned auth status handshake; no credentials sent.
 window.addEventListener("message", event => {
   if (event.origin !== window.location.origin || event.data?.type !== "wn-probe-auth-status-request") return;
   const frame = document.getElementById("adminPageModalFrame");
@@ -122,7 +122,7 @@ window.addEventListener("message", event => {
 });
 
 
-// What's New TEST REV06: parent-only authenticated read-only connection.
+// What's New TEST: parent-only authenticated read-only connection.
 // No Firebase SDK in iframe; no credentials/tokens posted to iframe.
 let wnReadOnlyBusy = false;
 window.addEventListener("message", async event => {
@@ -168,7 +168,7 @@ window.addEventListener("message", async event => {
 });
 
 
-// What's New TEST REV08: narrowly scoped authenticated draft management.
+// TEST: narrowly scoped authenticated draft management.
 // Parent owns Firebase and token. Never send credentials or tokens to the iframe.
 let wnWriteBusy = false;
 window.addEventListener("message", async event => {
@@ -186,7 +186,7 @@ window.addEventListener("message", async event => {
   const incoming = event.data.payload;
   if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return;
   const action = incoming.action;
-  if (!["set-enabled", "create", "save-translation", "publish", "unpublish", "delete"].includes(action)) {send({ok:false,error:"Action not permitted in TEST REV12"});return;}
+  if (!["set-enabled", "create", "save-translation", "publish", "unpublish", "delete"].includes(action)) {send({ok:false,error:"Action not permitted in TEST"});return;}
   // Reject malformed input before calling the TEST Edge Function.
   const clean = {action};
   if (action === "set-enabled") {
@@ -235,7 +235,7 @@ window.addEventListener("message", async event => {
 initAdminPageModal();
 
 
-// REV06: on iframe load, proactively deliver auth state to the correct same-origin frame.
+// On iframe load, proactively deliver auth state to the correct same-origin frame.
 const mlmFrame = document.getElementById('adminPageModalFrame');
 mlmFrame?.addEventListener('load', () => {
   const src = mlmFrame.getAttribute('src') || '';
@@ -244,7 +244,7 @@ mlmFrame?.addEventListener('load', () => {
   if (target) target.postMessage({type:'mlm-auth-status-response',authenticated:Boolean(auth.currentUser)},window.location.origin);
 });
 
-// MESSAGE FROM MARK LYNX TEST REV06 — parent-only auth status handshake.
+// MESSAGE FROM MARK LYNX TEST — parent-only auth status handshake.
 // Never send Firebase credentials or ID tokens to the iframe.
 window.addEventListener("message", event => {
   if (event.origin !== window.location.origin || event.data?.type !== "mlm-auth-status-request") return;
@@ -257,7 +257,7 @@ window.addEventListener("message", event => {
   }, event.origin);
 });
 
-// MESSAGE FROM MARK LYNX TEST REV06 — separate Firebase-authenticated iframe bridge.
+// MESSAGE FROM MARK LYNX TEST — separate Firebase-authenticated iframe bridge.
 let mlmReadOnlyBusy = false;
 window.addEventListener("message", async event => {
   if (event.origin !== window.location.origin || event.data?.type !== "mlm-probe-readonly-request") return;
@@ -302,7 +302,7 @@ window.addEventListener("message", async event => {
 });
 
 
-// What's New TEST REV08: narrowly scoped authenticated draft management.
+// TEST: narrowly scoped authenticated draft management.
 // Parent owns Firebase and token. Never send credentials or tokens to the iframe.
 let mlmWriteBusy = false;
 window.addEventListener("message", async event => {
@@ -320,7 +320,7 @@ window.addEventListener("message", async event => {
   const incoming = event.data.payload;
   if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return;
   const action = incoming.action;
-  if (!["set-enabled", "create", "save-translation", "publish", "unpublish", "delete"].includes(action)) {send({ok:false,error:"Action not permitted in TEST REV12"});return;}
+  if (!["set-enabled", "create", "save-translation", "publish", "unpublish", "delete"].includes(action)) {send({ok:false,error:"Action not permitted in TEST"});return;}
   // Reject malformed input before calling the TEST Edge Function.
   const clean = {action};
   if (action === "set-enabled") {
