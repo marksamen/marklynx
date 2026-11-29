@@ -1,4 +1,4 @@
-/* TEST Admin submissions/suggestions modal — REV02 */
+/* TEST Admin submissions/suggestions modal */
 
 #adminPageModal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.78)}
 
