@@ -1,7 +1,13 @@
 {
-  "updated": "2026-11-29T16:57:34.725632+00:00",
+  "updated": "2026-11-29T22:56:51.974820+00:00",
   "channelId": "UCGY3Rz3lQ_r9gnWvP-NIDHQ",
   "videos": [
+    {
+      "id": "5sYQ9kkVAAQ",
+      "title": "Super Mario World | Donut Ghost House | Normal Exit | Exit 12/96 | Nintendo Switch 2 | 4K | 60 FPS",
+      "published": "2026-11-29T18:36:39+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/5sYQ9kkVAAQ/hqdefault.jpg"
+    },
     {
       "id": "XLpPCF5F-oU",
       "title": "Super Mario World | Green Switch Palace | Normal Exit | Exit 11/96 | Nintendo Switch 2 | 4K | 60 FPS",
@@ -43,12 +49,6 @@
       "title": "Super Mario World | Donut Plains 1 | Normal Exit | Exit 07/96 | Nintendo Switch 2 | 4K | 60 FPS",
       "published": "2026-11-24T21:49:06+00:00",
       "thumbnail": "https://i.ytimg.com/vi/Pkc68pBPkUc/hqdefault.jpg"
-    },
-    {
-      "id": "3RUaoZL9TFY",
-      "title": "Super Mario World | Iggy's Castle | Normal Exit | Exit 06/96 | Nintendo Switch 2 | 4K | 60 FPS",
-      "published": "2026-11-23T16:08:10+00:00",
-      "thumbnail": "https://i.ytimg.com/vi/3RUaoZL9TFY/hqdefault.jpg"
     }
   ]
 }
