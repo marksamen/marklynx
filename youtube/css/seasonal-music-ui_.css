@@ -100,3 +100,14 @@ html[data-seasonal-theme="christmas"][data-ml-music-dock] {scroll-padding-bottom
   #mlMusicPanel[data-layout="mobile"][data-collapsed="false"] #mlMusicTrack {grid-column:1/3;grid-row:2;}
   #mlMusicPanel[data-layout="mobile"][data-collapsed="false"] #mlMusicStatus {grid-column:3;grid-row:2;text-align:right;}
 }
+
+/* REV07: credits share the existing track row; no additional dock row. */
+#mlMusicPanel #mlMusicTrackRow {display:flex;align-items:center;gap:6px;min-width:0;}
+#mlMusicPanel #mlMusicTrack {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#mlMusicPanel #mlMusicCredits {flex:none;color:inherit;font-size:11px;text-decoration:underline;white-space:nowrap;}
+#mlMusicPanel #mlMusicCredits:focus-visible {outline:2px solid var(--xmas-title);outline-offset:2px;}
+#mlMusicPanel[data-layout="mobile"] #mlMusicTrackRow {grid-column:1/-1;}
+#mlMusicPanel[data-layout="mobile"] #mlMusicCredits {font-size:10px;}
+@media (orientation:landscape) and (min-width:500px) {
+ #mlMusicPanel[data-layout="mobile"][data-collapsed="false"] #mlMusicTrackRow {grid-column:1/3;grid-row:2;}
+}
