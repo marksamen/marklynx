@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/copyright/favicon.ico" type="image/x-icon">
 <title>Mark Lynx Admin</title>
-<link rel="stylesheet" href="css/admin-core.css?v=ADMIN-LAYOUT-PROD-REV01">
+<link rel="stylesheet" href="css/admin-core.css?v=6f095ce6">
 <link rel="stylesheet" href="css/auth.css">
-<link rel="stylesheet" href="css/games.css?v=REV65-provided-relationship-dialog">
+<link rel="stylesheet" href="css/games.css?v=55eadfc2">
 <link rel="stylesheet" href="css/traffic-analytics.css">
 <link rel="stylesheet" href="css/test-tools.css">
 <link rel="stylesheet" href="css/admin-pages.css">
-<link rel="stylesheet" href="css/admin-devpub-search.css?v=devpub-search-prod-rev01">
+<link rel="stylesheet" href="css/admin-devpub-search.css?v=7473f6a3">
 <style>
 #devPubSearchHeader{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 #devPubSearchHeader h2{margin:0;white-space:nowrap;flex:0 0 auto;align-self:flex-end;transform:translateY(-2px)}
@@ -20,14 +20,14 @@
 #devPubPublicProfiles{width:auto;display:inline-block;flex:0 0 auto;background:#5b347e;border-color:#7a4ca3;color:#fff;cursor:pointer}
 @media(max-width:600px){#devPubSearchHeader{align-items:flex-start;flex-direction:column}}
 
-/* TEST CONTENT quick control — checkpoint cycle REV01. Layout/cosmetic only; existing IDs and JS are unchanged. */
+/* TEST CONTENT quick control layout. */
 #testContentHeaderControls{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 #testContentHeaderControls #testStatus{margin:0;padding:7px 10px;border:1px solid #3a3a3f;border-radius:6px;background:#151517;font-size:.78rem;font-weight:800;letter-spacing:.04em;line-height:1.1;white-space:nowrap}
 #testContentHeaderControls #testStatus.on{color:#6dff8b;border-color:rgba(109,255,139,.38)}
 #testContentHeaderControls #testStatus.off{color:#ff6d6d;border-color:rgba(255,109,109,.38)}
 #testContentHeaderControls #testToggle,#testContentHeaderControls #logout{width:auto;margin:0;white-space:nowrap}
 @media(max-width:700px){#adminHeader{flex-wrap:wrap}#testContentHeaderControls{width:100%;justify-content:flex-start}}
-/* SEASONAL PROD REV01: compact header-only layout; no data or theme logic changes. */
+/* Compact seasonal header layout. */
 #adminHeader{gap:16px}
 #adminHeader>div:first-child{flex:0 0 auto}
 #seasonalThemePanel{box-sizing:border-box;flex:0 1 300px;min-width:215px;margin:0;padding:9px 12px;border:1px solid #c78339;border-radius:9px;background:#18191c;color:#fff;text-align:left}
@@ -65,7 +65,7 @@
 </main>
 <main id="admin">
 <div id="adminHeader">
-  <div><h1>Mark Lynx Admin</h1><p>PRODUCTION · ADMIN LAYOUT PROD REV01</p></div>
+  <div><h1>Mark Lynx Admin</h1><p>PRODUCTION</p></div>
   <div id="testContentHeaderControls" aria-label="Test content control">
     <div id="testStatus"></div>
     <button id="testToggle" type="button"></button>
@@ -76,9 +76,9 @@
 <div id="adminWorkspace"><div id="adminControls">
 <button id="developerSubmissions" class="admin-link" type="button" data-admin-modal-url="developers/" data-admin-modal-title="Developer Submissions">Developer Submissions</button>
 <button id="gameSuggestions" class="admin-link" type="button" data-admin-modal-url="suggestions/" data-admin-modal-title="Game Suggestions">Game Suggestions</button>
-<button id="whatsNewProbe" class="admin-link" type="button" data-admin-modal-url="whats-new-probe/index.html?v=ESMX-PROD-REV01" data-admin-modal-title="What's New — Announcement Management" style="background:#0F766E;color:#fff">What's New</button>
-<button id="messageFromMarkLynx" class="admin-link" type="button" data-admin-modal-url="message-from-mark-lynx/index.html?v=MLM-PROD-REV01" data-admin-modal-title="Message from Mark Lynx — Management" style="background:#245A87;color:#fff">Message from Mark Lynx</button>
-<button id="languageManagement" class="admin-link" type="button" data-admin-modal-url="languages/index.html?v=ESMX-PROD-REV01" data-admin-modal-title="Language Management" style="background:#A85C0A;color:#fff">Language Management</button>
+<button id="whatsNewProbe" class="admin-link" type="button" data-admin-modal-url="whats-new-probe/index.html?v=fed43740" data-admin-modal-title="What's New — Announcement Management" style="background:#0F766E;color:#fff">What's New</button>
+<button id="messageFromMarkLynx" class="admin-link" type="button" data-admin-modal-url="message-from-mark-lynx/index.html?v=49ce2087" data-admin-modal-title="Message from Mark Lynx — Management" style="background:#245A87;color:#fff">Message from Mark Lynx</button>
+<button id="languageManagement" class="admin-link" type="button" data-admin-modal-url="languages/index.html?v=3559ccd8" data-admin-modal-title="Language Management" style="background:#A85C0A;color:#fff">Language Management</button>
 <a id="youtubeClaims" class="admin-link" href="https://studio.youtube.com/channel/UCGY3Rz3lQ_r9gnWvP-NIDHQ/videos/upload?filter=%5B%7B%22name%22%3A%22HAS_COPYRIGHT_CLAIM%22%2C%22value%22%3A%22VIDEO_HAS_COPYRIGHT_CLAIM%22%7D%5D&amp;sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D" target="_blank" rel="noopener noreferrer">Check YouTube Copyright Claims</a>
 <button id="seasonalConfiguration" class="admin-link" type="button" data-admin-modal-url="seasonal/index.html" data-admin-modal-title="Seasonal Configuration" style="background:#785023;color:#fff">Seasonal Configuration</button>
 <section id="testPanel" aria-label="Site testing tools">
@@ -161,8 +161,8 @@
 <h2>Developer / Publisher Search</h2>
 <div id="devPubSearchActions">
 <button id="devPubPublicProfiles" class="admin-link" type="button" data-admin-modal-url="developer-publishers/public-profiles.html" data-admin-modal-title="Public Developer Profiles">Public Developer Profiles</button>
-<button id="devPubManageCompanies" class="admin-link" type="button" data-admin-modal-url="developer-publishers/manage.html?v=DEVELOPER-PROVIDED-PROD-REV27" data-admin-modal-title="Manage Developer / Publisher">Manage Developer / Publisher</button>
-<button id="devPubAddCompany" class="admin-link" type="button" data-admin-modal-url="developer-publishers/index.html?v=REV48-FULL-PARITY" data-admin-modal-title="Add New Developer / Publisher">Add New Developer / Publisher</button>
+<button id="devPubManageCompanies" class="admin-link" type="button" data-admin-modal-url="developer-publishers/manage.html?v=dcdde351" data-admin-modal-title="Manage Developer / Publisher">Manage Developer / Publisher</button>
+<button id="devPubAddCompany" class="admin-link" type="button" data-admin-modal-url="developer-publishers/index.html?v=76f29ad0" data-admin-modal-title="Add New Developer / Publisher">Add New Developer / Publisher</button>
 </div>
 </div>
 <input id="devPubSearch" type="search" placeholder="Search company or developer…" autocomplete="off" aria-label="Search developer or publisher">
@@ -193,10 +193,10 @@
 </div>
 <aside id="adminRightControls" aria-label="Game configuration and system status">
 <div id="adminRightButtons">
-<button id="completionTypeManagement" class="admin-link" type="button" data-admin-modal-url="completion-types/index.html?v=COMPLETION-TYPES-PROD-REV02" data-admin-modal-title="Completion Type Management" style="background:#173a63;color:#fff">Completion Type Management</button>
-<button id="textGuideManagement" class="admin-link" type="button" data-admin-modal-url="text-guides/?v=TEXT-GUIDE-MANAGEMENT-PROD-REV04" data-admin-modal-title="Text Guide Management" style="background:#173a63;color:#fff">Text Guide Management</button>
-<button id="platformManagement" class="admin-link" type="button" data-admin-modal-url="platforms/index.html?v=PLATFORM-MANAGEMENT-REV04" data-admin-modal-title="Platform Management" style="background:#173a63;color:#fff">Platform Management</button>
-<button id="genreManagement" class="admin-link" type="button" data-admin-modal-url="genres/index.html?v=GENRE-MANAGEMENT-PROD-REV08" data-admin-modal-title="Genre Management" style="background:#173a63;color:#fff">Genre Management</button>
+<button id="completionTypeManagement" class="admin-link" type="button" data-admin-modal-url="completion-types/index.html?v=596109f5" data-admin-modal-title="Completion Type Management" style="background:#173a63;color:#fff">Completion Type Management</button>
+<button id="textGuideManagement" class="admin-link" type="button" data-admin-modal-url="text-guides/?v=d260ec78" data-admin-modal-title="Text Guide Management" style="background:#173a63;color:#fff">Text Guide Management</button>
+<button id="platformManagement" class="admin-link" type="button" data-admin-modal-url="platforms/index.html?v=24814696" data-admin-modal-title="Platform Management" style="background:#173a63;color:#fff">Platform Management</button>
+<button id="genreManagement" class="admin-link" type="button" data-admin-modal-url="genres/index.html?v=65beb4b2" data-admin-modal-title="Genre Management" style="background:#173a63;color:#fff">Genre Management</button>
 <button id="qualityBadgeManagement" class="admin-link" type="button" data-admin-modal-url="quality-badges/?v=QUALITY-BADGE-ADD-FIX-PROD01" data-admin-modal-title="Quality Badge Management" style="background:#173a63;color:#fff">Quality Badge Management</button>
 <button id="gameDevExportSupabase" class="admin-link" style="background:#6B3F85;color:#fff" type="button">Generate Recovery Files</button>
 </div>
@@ -259,7 +259,7 @@
     <iframe id="adminPageModalFrame" title="Admin content"></iframe>
   </div>
 </div>
-<script type="module" src="js/admin-core.js?v=TROPHY-POINTS-PROD-REV02"></script>
+<script type="module" src="js/admin-core.js?v=6f6914b6"></script>
 <div id="gdProvidedRoleModal" class="gd-modal" style="display:none;position:fixed;inset:0;z-index:10050;align-items:center;justify-content:center">
   <div class="gd-dialog" style="max-width:430px">
     <h3 id="gdProvidedRoleMsg" style="margin-top:0"></h3>
