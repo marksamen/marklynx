@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV63 — configuration only; parent Admin owns Firebase authentication. */
+/* TEST — configuration only; parent Admin owns Firebase authentication. */
 const $=id=>document.getElementById(id);
 let theme=null,saved=null,draft="none",busy=false,dialogActive=false,sequence=0;
 const session=crypto.randomUUID(), pending=new Map();
@@ -31,7 +31,7 @@ function render(){
  $("year").disabled=celebrationLocked;$("reload").disabled=locked;
  $("celebrationSave").disabled=celebrationLocked||!validYear(y)||(saved.mode===draft&&saved.year===y);
 }
-// REV09: share the existing standard Admin dialog with music, serializing requests.
+// Share the existing standard Admin dialog with music, serializing requests.
 let dialogTail=Promise.resolve();
 export function dialog(title,message,confirm=false,error=false){
  const result=dialogTail.then(()=>showDialog(title,message,confirm,error));
