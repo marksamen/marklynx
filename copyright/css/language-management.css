@@ -4,9 +4,9 @@
 
 .language-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.language-status{font-size:.78rem;font-weight:700;letter-spacing:.02em;border-radius:5px;padding:3px 8px}.language-status-enabled{color:#b5f5c6;background:#163b24;border:1px solid #398c53}.language-status-disabled{color:#ffc0c0;background:#471d21;border:1px solid #a8424a}
 
-/* REV05: visibly non-editable auto-populated language metadata. */
+/* Visibly non-editable auto-populated language metadata. */
 #code[readonly],#native[readonly],#direction[readonly]{background:#29292e!important;color:#bfc0c7!important;border-color:#49494f!important;cursor:not-allowed;opacity:1;-webkit-text-fill-color:#bfc0c7}
-/* REV05: separate the label/status and make status clearly visible. */
+/* Separate the label/status and make status clearly visible. */
 #languages .language{display:flex;align-items:center;justify-content:space-between;column-gap:24px;row-gap:12px;flex-wrap:wrap}
 #languages .language-info{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-width:0}
 #languages .language-status{display:inline-block!important;flex:none;margin-left:2px;padding:4px 10px;font-size:12px;font-weight:800;border-radius:6px;line-height:1.4;letter-spacing:.035em}
@@ -14,6 +14,6 @@
 #languages .language-status-enabled{color:#fff!important;background:#16763d!important;border:1px solid #39aa66!important}
 #languages .language>div:last-child{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
-/* REV07: translation is locked until Edit; hidden buttons stay hidden. */
+/* Translation is locked until Edit; hidden buttons stay hidden. */
 #value.translation-locked{background:#29292e;color:#bfc0c7;border-color:#49494f;cursor:default;opacity:1;-webkit-text-fill-color:#bfc0c7}
 .translation-actions button[hidden]{display:none!important}
