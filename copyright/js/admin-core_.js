@@ -3,11 +3,11 @@ import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPas
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, updateDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 import { loadTrafficAnalytics } from "./admin-traffic_.js";
 import { initTestContentControl } from "./admin-test-content_.js?v=7edbc5fc";
-import { initAdminPageModal } from "./admin-page-modal_.js?v=444315b8";
+import { initAdminPageModal } from "./admin-page-modal_.js?v=37279295";
 import { initMusicAdmin } from "./admin-music_.js?v=1516c657";
 import { initSeasonalConfiguration } from "./admin-seasonal-configuration_.js?v=29bb6147";
 import { initDataSourceControl, loadDataSourceStatus, verifyTestDatabaseIdentity } from "./admin-data-source_.js";
-import { initGameManagement, loadGamesTest, loadQualityBadges,loadTextGuideOptions,loadPlatformOptions,loadGenreOptions,loadCompletionTypeOptions } from "./admin-game-management_.js?v=61d6a18f";
+import { initGameManagement, loadGamesTest, loadQualityBadges,loadTextGuideOptions,loadPlatformOptions,loadGenreOptions,loadCompletionTypeOptions } from "./admin-game-management_.js?v=f89bee69";
 import { initRecentRefresh } from "./admin-recent-refresh_.js?v=2dc91dd2";
 import { initVideoCountRefresh } from "./admin-video-count-refresh_.js?v=f9efcfe0";
 import { initDeveloperPublisherSearch } from "./admin-devpub-search_.js?v=8ab5f9a5";
