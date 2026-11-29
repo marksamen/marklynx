@@ -31,7 +31,13 @@ function render(){
  $("year").disabled=celebrationLocked;$("reload").disabled=locked;
  $("celebrationSave").disabled=celebrationLocked||!validYear(y)||(saved.mode===draft&&saved.year===y);
 }
-function dialog(title,message,confirm=false,error=false){
+// Share the existing standard Admin dialog with music, serializing requests.
+let dialogTail=Promise.resolve();
+export function dialog(title,message,confirm=false,error=false){
+ const result=dialogTail.then(()=>showDialog(title,message,confirm,error));
+ dialogTail=result.catch(()=>{});return result;
+}
+function showDialog(title,message,confirm=false,error=false){
  dialogActive=true;const prev=document.activeElement;$("dialogTitle").textContent=title;$("dialogMessage").textContent=message;$("card").classList.toggle("error",error);$("no").hidden=!confirm;$("yes").textContent=confirm?"Yes":"OK";$("dialog").classList.add("open");$("dialog").setAttribute("aria-hidden","false");$("content").inert=true;render();
  return new Promise(resolve=>{
   function done(v){$("yes").onclick=null;$("no").onclick=null;$("dialog").classList.remove("open");$("dialog").setAttribute("aria-hidden","true");$("content").inert=false;dialogActive=false;render();if(prev?.isConnected&&!prev.disabled)prev.focus();resolve(v);}
