@@ -1,6 +1,6 @@
-import {generateAllRecoveryFiles} from "./recovery-generator.js?v=TROPHY-POINTS-PROD-REV02";
-import {languages as registry} from './language-registry.js?v=ESMX-PROD-REV01';
-import {inventory} from './translation-inventory.js?v=MLM-TITLE-PROD-REV01';
+import {generateAllRecoveryFiles} from "./recovery-generator.js?v=4840d6d3";
+import {languages as registry} from './language-registry.js?v=873532a1';
+import {inventory} from './translation-inventory.js?v=8b35ae34';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js';
 import {getAuth,setPersistence,browserLocalPersistence,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js';
 // Identical PROD Firebase project and Supabase URL to existing Genre Management page.
@@ -34,7 +34,7 @@ function populateEnglish(wanted){const box=el('englishText');box.replaceChildren
 
 function findKey(key){for(const section of [...Object.keys(inventory),'Genres','Platforms','Text Guides','Completion Types']){if(Object.hasOwn(sectionItems(section),key)){el('section').value=section;populateEnglish(key);return true;}}return false;}
 for(const section of [...Object.keys(inventory),'Genres','Platforms','Text Guides','Completion Types']){const o=node('option',section);o.value=section;el('section').append(o);}el('section').onchange=()=>populateEnglish();el('englishText').onchange=()=>setEnglish(el('englishText').value);populateEnglish();
-// REV01: read-only search of the currently loaded English inventory and selected language.
+// Read-only search of the currently loaded English inventory and selected language.
 function updateTranslationSearch(){
   const query=el('translationSearch').value.trim().toLocaleLowerCase();
   const results=el('translationSearchResults');results.replaceChildren();
@@ -61,7 +61,7 @@ el('translationSearch').addEventListener('input',updateTranslationSearch);
 el('translationSearchClear').onclick=()=>{el('translationSearch').value='';updateTranslationSearch();el('translationSearch').focus();};
 function displayNative(value){const text=String(value||'');return text?text.charAt(0).toLocaleUpperCase()+text.slice(1):text;}
 function render(){const list=el('languages');list.replaceChildren();const select=el('translationLanguage');const selected=select.value;select.replaceChildren();for(const lang of cache.languages){const row=node('div','');row.className='language';const desc=node('span',`${lang.english_name} (${displayNative(lang.native_name)})`);const state=node('span',lang.enabled?'ENABLED':'DISABLED');state.className='language-status '+(lang.enabled?'language-status-enabled':'language-status-disabled');const info=node('div','');info.className='language-info';info.append(desc,state);const controls=node('div','');const edit=node('button','Edit');edit.onclick=()=>{if(!registry.some(x=>x.code===lang.code)){status('Language not in registry; cannot edit from this selector.',true);return;}el('languageChoice').value=lang.code;languageFields();el('sort').value=lang.sort_order;};const toggle=node('button',lang.enabled?'Disable':'Enable');toggle.onclick=()=>confirmAction(`${lang.enabled?'Disable':'Enable'} ${lang.english_name}?`,lang.enabled?'Temporarily hide this language. Saved translations and visitor preferences remain intact.':'Make this language available to visitors? Confirm translations are ready.',async()=>{await call('set-enabled',{code:lang.code,enabled:!lang.enabled});await reload();status('Saved in Supabase. Export and publish recovery JSON to synchronize fallback.');});controls.append(edit,toggle);row.append(info,controls);list.append(row);const opt=node('option',`${lang.english_name} (${lang.code})`);opt.value=lang.code;select.append(opt);}if([...select.options].some(o=>o.value===selected))select.value=selected;setEnglish(el('englishText').value);}
-// REV07: translation entries are accessed through Section and English Text selectors only.
+// Translation entries are accessed through Section and English Text selectors only.
 // Keep existing database rows intact; never render internal keys or a crowded saved-translation list.
 
 function renderTranslationStatistics(){
@@ -163,7 +163,7 @@ el('editTranslation').onclick=()=>{if(!el('key').value)return;setEditMode(true);
 el('cancelTranslation').onclick=()=>setEnglish(el('englishText').value);
 el('saveTranslation').onclick=()=>perform(async()=>{const code=el('translationLanguage').value;if(!code)throw Error('Add a language first.');const key=el('key').value.trim();if(!key)throw Error('Select English text first.');await call('save-translation',{code,key,text:el('value').value});await reload();findKey(key);setEnglish(key);});
 
-// REV04: Download a source-verified import file for the selected language.
+// Download a source-verified import file for the selected language.
 // This is separate from public recovery JSON; recovery format remains unchanged.
 const verifiedExport=node('button','Download verified import JSON');
 verifiedExport.type='button';
@@ -178,7 +178,7 @@ verifiedExport.onclick=()=>perform(async()=>{
   status('Verified import JSON downloaded for '+code+'. This is not a recovery JSON file.');
 });
 el('importTranslations').insertAdjacentElement('afterend',verifiedExport);
-// REV07: Read-only English-to-selected-language text review export.
+// Read-only English-to-selected-language text review export.
 // English is drawn from the same live PROD inventory as the editor and statistics.
 const reviewExport=node('button','Download English → Translation TXT');
 reviewExport.type='button';
@@ -220,7 +220,7 @@ verifiedExport.insertAdjacentElement('afterend',reviewExport);
 
 
 
-// REV04: Validate the complete import against this environment before any writes.
+// Validate the complete import against this environment before any writes.
 const importInput=el('translationImportFile');
 el('importTranslations').onclick=()=>perform(async()=>{
   const file=importInput.files?.[0];

@@ -1,4 +1,4 @@
-// REV09: English display labels verified against TEST public source. English remains in its original source.
+// English display labels verified against TEST public source. English remains in its original source.
 export const inventory={
   "Main": {
     "playlist.badge": "Playlist",

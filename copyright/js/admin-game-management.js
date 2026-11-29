@@ -1,4 +1,4 @@
-import {generateAllRecoveryFiles} from "./recovery-generator.js?v=TROPHY-POINTS-PROD-REV02";
+import {generateAllRecoveryFiles} from "./recovery-generator.js?v=4840d6d3";
 let auth = null;
 let verifyProdDatabaseIdentity = null;
 
@@ -113,7 +113,7 @@ async function callGamesAdmin(action,payload={}){
 }
 
 async function loadProvidedDeveloperAdminData(){
-  // REV07: multiple Admin refresh triggers can overlap (save notification + modal close).
+  // Multiple Admin refresh triggers can overlap (save notification + modal close).
   // Build each refresh in local state and only let the newest refresh commit its result.
   const refreshGeneration=++providedDeveloperRefreshGeneration;
   const companyResult=await callGamesAdmin("list-companies");
@@ -261,8 +261,23 @@ function showProvidedRelationshipWarning(){
   ok.focus();
 }
 
+// Move focus out of a closing dialog before its controls are hidden or moved.
+function releaseGameDialogFocus(modal,...returnIds){
+  if(!modal.contains(document.activeElement))return;
+  for(const id of returnIds){
+    const target=document.getElementById(id);
+    if(!target||modal.contains(target))continue;
+    target.focus({preventScroll:true});
+    if(!modal.contains(document.activeElement))return;
+  }
+  document.activeElement.blur();
+}
 function closeGameDevResult(){
   const modal=document.getElementById("gameDevResultModal");
+  const underlyingClose=document.getElementById("gameDevDeleteModal").classList.contains("open")?"gameDevDeleteCancel":
+    document.getElementById("gameDevEditModal").classList.contains("open")?"gameDevEditClose":
+    document.getElementById("gameDevAddModal").classList.contains("open")?"gameDevAddClose":"gameDevList";
+  releaseGameDialogFocus(modal,underlyingClose,"gameDevList");
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden","true");
   resultYesAction=null;
@@ -554,6 +569,7 @@ function openEditModal(){
   document.body.style.overflow="hidden";
 }
 function closeEditModal(){
+  releaseGameDialogFocus(document.getElementById("gameDevEditModal"),"gameDevEditLauncher","gameDevList");
   gameDevFormHome.after(document.getElementById("gameDevForm"));
   gameDevActionsHome.after(document.getElementById("gameDevActions"));
   document.getElementById("gameDevAdd").style.display="block";
@@ -571,6 +587,7 @@ function openDeleteConfirm(){
   document.getElementById("gameDevDeleteModal").setAttribute("aria-hidden","false");
 }
 function closeDeleteConfirm(){
+  releaseGameDialogFocus(document.getElementById("gameDevDeleteModal"),"gameDevDelete","gameDevEditClose","gameDevList");
   pendingDeleteGame=null;
   document.getElementById("gameDevDeleteModal").classList.remove("open");
   document.getElementById("gameDevDeleteModal").setAttribute("aria-hidden","true");
@@ -584,6 +601,7 @@ function openAddModal(){
   document.body.style.overflow="hidden";
 }
 function closeAddModal(){
+  releaseGameDialogFocus(document.getElementById("gameDevAddModal"),"gameDevAddLauncher","gameDevList");
   gameDevFormHome.after(document.getElementById("gameDevForm"));
   gameDevActionsHome.after(document.getElementById("gameDevActions"));
   document.getElementById("gameDevAddModal").classList.remove("open");
@@ -989,7 +1007,7 @@ window.addEventListener("message",event=>{
     ? event.data.game_ids.map(Number).filter(Number.isInteger)
     : null;
 
-  // REV08: set-provided-games has already completed successfully before this message.
+  // Set-provided-games has already completed successfully before this message.
   // Its returned/saved checkbox set is authoritative for this company. Apply it
   // immediately and do not let the modal-close reread overwrite it with an older view.
   if(Number.isInteger(companyId) && gameIds!==null){

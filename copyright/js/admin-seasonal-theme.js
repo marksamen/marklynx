@@ -1,4 +1,4 @@
-/* SEASONAL PROD REV01: Firebase-authenticated PROD Admin control. */
+/* Seasonal: Firebase-authenticated PROD Admin control. */
 export function initSeasonalThemeControl({auth,url}){
   var status=document.getElementById('seasonalThemeStatus');
   var select=document.getElementById('seasonalThemeSelect');
@@ -23,7 +23,7 @@ export function initSeasonalThemeControl({auth,url}){
       select.value=result.theme;
       status.textContent='PROD setting: '+result.theme.toUpperCase();
       select.disabled=false;save.disabled=false;
-    }catch(error){status.textContent='ERROR: '+error.message;console.error('[SEASONAL PROD REV01]',error);}
+    }catch(error){status.textContent='ERROR: '+error.message;console.error('[SEASONAL PROD]',error);}
   }
   function confirmSeasonal(theme){
     return new Promise(function(resolve){
@@ -54,7 +54,7 @@ export function initSeasonalThemeControl({auth,url}){
     if(!(await confirmSeasonal(theme)))return;
     save.disabled=true;select.disabled=true;status.textContent='Saving PROD setting…';
     try{await call('set-seasonal-theme',theme);await refresh();}
-    catch(error){status.textContent='SAVE FAILED: '+error.message;console.error('[SEASONAL PROD REV01]',error);save.disabled=false;select.disabled=false;}
+    catch(error){status.textContent='SAVE FAILED: '+error.message;console.error('[SEASONAL PROD]',error);save.disabled=false;select.disabled=false;}
   });
   return refresh;
 }

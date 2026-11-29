@@ -5,12 +5,12 @@ import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPas
 import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, updateDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 import { loadTrafficAnalytics } from "./admin-traffic.js";
 import { initTestContentControl } from "./admin-test-content.js";
-import { initAdminPageModal } from "./admin-page-modal.js?v=MLM-PROD-REV01";
-import { initDataSourceControl, loadDataSourceStatus, verifyProdDatabaseIdentity } from "./admin-data-source.js?v=20260924-prod-db-recovery-rev02";
-import { initGameManagement, loadGamesProd, loadQualityBadges,loadTextGuideOptions,loadPlatformOptions,loadGenreOptions,loadCompletionTypeOptions } from "./admin-game-management.js?v=TROPHY-POINTS-PROD-REV02";
-import { initRecentRefresh } from "./admin-recent-refresh.js?v=recent-refresh-prod-rev01";
-import { initVideoCountRefresh } from "./admin-video-count-refresh.js?v=REV30-video-count-refresh";
-import { initDeveloperPublisherSearch } from "./admin-devpub-search.js?v=devpub-search-prod-rev01";
+import { initAdminPageModal } from "./admin-page-modal.js?v=38f49011";
+import { initDataSourceControl, loadDataSourceStatus, verifyProdDatabaseIdentity } from "./admin-data-source.js?v=182d3fc0";
+import { initGameManagement, loadGamesProd, loadQualityBadges,loadTextGuideOptions,loadPlatformOptions,loadGenreOptions,loadCompletionTypeOptions } from "./admin-game-management.js?v=3ab939e9";
+import { initRecentRefresh } from "./admin-recent-refresh.js?v=1365dd55";
+import { initVideoCountRefresh } from "./admin-video-count-refresh.js?v=f9efcfe0";
+import { initDeveloperPublisherSearch } from "./admin-devpub-search.js?v=8ab5f9a5";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAyaoxwg1-Ru821Y6ohRxwT_DL3bsO8zfQ",
@@ -110,7 +110,7 @@ initTestContentControl();
 
 
 const WN_SUPABASE_PROD_URL = 'https://igmunmyxaskizltdvvti.supabase.co';
-// What's New PROD REV04: parent-owned auth status handshake; no credentials sent.
+// What's New: parent-owned auth status handshake; no credentials sent.
 window.addEventListener("message", event => {
   if (event.origin !== window.location.origin || event.data?.type !== "wn-probe-auth-status-request") return;
   const frame = document.getElementById("adminPageModalFrame");
@@ -119,7 +119,7 @@ window.addEventListener("message", event => {
 });
 
 
-// What's New PROD REV06: parent-only authenticated read-only connection.
+// What's New: parent-only authenticated read-only connection.
 // No Firebase SDK in iframe; no credentials/tokens posted to iframe.
 let wnReadOnlyBusy = false;
 window.addEventListener("message", async event => {
@@ -165,7 +165,7 @@ window.addEventListener("message", async event => {
 });
 
 
-// What's New PROD REV08: narrowly scoped authenticated draft management.
+// What's New: narrowly scoped authenticated draft management.
 // Parent owns Firebase and token. Never send credentials or tokens to the iframe.
 let wnWriteBusy = false;
 window.addEventListener("message", async event => {
@@ -183,7 +183,7 @@ window.addEventListener("message", async event => {
   const incoming = event.data.payload;
   if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return;
   const action = incoming.action;
-  if (!["set-enabled", "create", "save-translation", "publish", "unpublish", "delete"].includes(action)) {send({ok:false,error:"Action not permitted in PROD REV12"});return;}
+  if (!["set-enabled", "create", "save-translation", "publish", "unpublish", "delete"].includes(action)) {send({ok:false,error:"Action not permitted in PROD"});return;}
   // Reject malformed input before calling the PROD Edge Function.
   const clean = {action};
   if (action === "set-enabled") {
@@ -232,7 +232,7 @@ window.addEventListener("message", async event => {
 
 initAdminPageModal();
 
-// REV06: on iframe load, proactively deliver auth state to the correct same-origin frame.
+// On iframe load, proactively deliver auth state to the correct same-origin frame.
 const mlmFrame = document.getElementById('adminPageModalFrame');
 mlmFrame?.addEventListener('load', () => {
   const src = mlmFrame.getAttribute('src') || '';
@@ -241,7 +241,7 @@ mlmFrame?.addEventListener('load', () => {
   if (target) target.postMessage({type:'mlm-auth-status-response',authenticated:Boolean(auth.currentUser)},window.location.origin);
 });
 
-// MESSAGE FROM MARK LYNX PROD REV01 — parent-only auth status handshake.
+// Message from Mark Lynx — parent-only auth status handshake.
 // Never send Firebase credentials or ID tokens to the iframe.
 window.addEventListener("message", event => {
   if (event.origin !== window.location.origin || event.data?.type !== "mlm-auth-status-request") return;
@@ -254,7 +254,7 @@ window.addEventListener("message", event => {
   }, event.origin);
 });
 
-// MESSAGE FROM MARK LYNX PROD REV01 — separate Firebase-authenticated iframe bridge.
+// Message from Mark Lynx — separate Firebase-authenticated iframe bridge.
 let mlmReadOnlyBusy = false;
 window.addEventListener("message", async event => {
   if (event.origin !== window.location.origin || event.data?.type !== "mlm-probe-readonly-request") return;
@@ -299,7 +299,7 @@ window.addEventListener("message", async event => {
 });
 
 
-// What's New PROD REV01: narrowly scoped authenticated draft management.
+// Message from Mark Lynx: narrowly scoped authenticated draft management.
 // Parent owns Firebase and token. Never send credentials or tokens to the iframe.
 let mlmWriteBusy = false;
 window.addEventListener("message", async event => {
@@ -317,7 +317,7 @@ window.addEventListener("message", async event => {
   const incoming = event.data.payload;
   if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return;
   const action = incoming.action;
-  if (!["set-enabled", "create", "save-translation", "publish", "unpublish", "delete"].includes(action)) {send({ok:false,error:"Action not permitted in PROD REV01"});return;}
+  if (!["set-enabled", "create", "save-translation", "publish", "unpublish", "delete"].includes(action)) {send({ok:false,error:"Action not permitted in PROD"});return;}
   // Reject malformed input before calling the PROD Edge Function.
   const clean = {action};
   if (action === "set-enabled") {
