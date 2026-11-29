@@ -4,6 +4,7 @@ import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, updateD
 import { loadTrafficAnalytics } from "./admin-traffic_.js";
 import { initTestContentControl } from "./admin-test-content_.js?v=REV58-test-content-isolation";
 import { initAdminPageModal } from "./admin-page-modal_.js?v=CHRISTMAS-TEST-REV55";
+import { initMusicAdmin } from "./admin-music_.js?v=SEASONAL-MUSIC-PLAYER-TEST-REV08";
 import { initSeasonalConfiguration } from "./admin-seasonal-configuration_.js?v=CHRISTMAS-TEST-REV55";
 import { initDataSourceControl, loadDataSourceStatus, verifyTestDatabaseIdentity } from "./admin-data-source_.js";
 import { initGameManagement, loadGamesTest, loadQualityBadges,loadTextGuideOptions,loadPlatformOptions,loadGenreOptions,loadCompletionTypeOptions } from "./admin-game-management_.js?v=TROPHY-POINTS-TEST-REV03";
@@ -38,6 +39,7 @@ const SUPABASE_TEST_PUBLISHABLE_KEY="sb_publishable_AMeGQySg9vDaKqkZRz_7HQ_yveiH
 
 initDataSourceControl({auth,SUPABASE_TEST_URL,SUPABASE_TEST_PUBLISHABLE_KEY});
 initSeasonalConfiguration({auth,url:SUPABASE_TEST_URL});
+initMusicAdmin({auth,url:SUPABASE_TEST_URL});
 initGameManagement({auth,verifyTestDatabaseIdentity});
 initRecentRefresh({auth});
 initVideoCountRefresh({auth});
