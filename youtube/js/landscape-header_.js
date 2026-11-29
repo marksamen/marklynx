@@ -1,4 +1,4 @@
-/* TEST REV03 — moves existing controls; restores originals on rotation. */
+/* TEST — moves existing controls; restores originals on rotation. */
 (() => {
  const mq=matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)');
  let header=null,actions=null;

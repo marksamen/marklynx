@@ -1,4 +1,4 @@
-/* TEST REV05 — shared mobile popup for all six filters; native selects remain authoritative. */
+/* TEST — shared mobile popup for all six filters; native selects remain authoritative. */
 (() => {
   const ids = ['typeFilter', 'diffFilter', 'platformFilter', 'qualityFilter', 'featuresFilter', 'sortSelect'];
   const mobile = matchMedia('(max-width: 900px), (orientation: landscape) and (max-height: 500px)');

@@ -1,4 +1,4 @@
-/* NORMAL-LANGUAGE TEST REV08 — presentation only; native language engine owns values. */
+/* TEST — presentation only; native language engine owns values. */
 (() => {
   'use strict';
   const mobile = matchMedia('(max-width:900px), (orientation:landscape) and (max-height:500px), (pointer:coarse)');

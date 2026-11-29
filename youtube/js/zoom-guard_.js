@@ -1,4 +1,4 @@
-/* TEST ONLY — ZOOM REV04. Experimental post-gesture snapback; no touch blocking.
+/* TEST ONLY — ZOOM. Experimental post-gesture snapback; no touch blocking.
  * WebKit may ignore dynamic viewport changes. This is an instrumented experiment,
  * not a guaranteed zoom reset. No layout or CSS changes.
  */

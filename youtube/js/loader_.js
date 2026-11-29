@@ -333,7 +333,7 @@
 
       await loadScript('js/youtube_.js?v=95f00447');
       await loadScript('js/site_.js?v=18c281cc');
-      await loadScript('js/mobile-filter-popup_.js?v=bf5c6b32');
+      await loadScript('js/mobile-filter-popup_.js?v=be2f463f');
       await loadScript('js/developer_.js?v=c85f7971');
       await loadScript('js/recent_.js?v=027edd29');
       await loadScript('js/suggest_game_.js?v=495335e6');
