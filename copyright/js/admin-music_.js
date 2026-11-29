@@ -1,4 +1,4 @@
-/* REV09 TEST — local settings only; optional read-only PROD usage. */
+/* TEST — local settings only; optional read-only PROD usage. */
 const PROD_USAGE='https://igmunmyxaskizltdvvti.supabase.co/functions/v1/music-usage-prod';
 async function peerUsage(token,month){
  try{

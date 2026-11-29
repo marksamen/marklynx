@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV03: Firebase-authenticated TEST-only Admin control. */
+/* TEST: Firebase-authenticated TEST-only Admin control. */
 export function initSeasonalThemeControl({auth,url}){
   var status=document.getElementById('seasonalThemeStatus');
   var select=document.getElementById('seasonalThemeSelect');
@@ -23,7 +23,7 @@ export function initSeasonalThemeControl({auth,url}){
       select.value=result.theme;
       status.textContent='TEST setting: '+result.theme.toUpperCase();
       select.disabled=false;save.disabled=false;
-    }catch(error){status.textContent='ERROR: '+error.message;console.error('[CHRISTMAS TEST REV03]',error);}
+    }catch(error){status.textContent='ERROR: '+error.message;console.error('[SEASONAL THEME TEST]',error);}
   }
   function confirmSeasonal(theme){
     return new Promise(function(resolve){
@@ -54,7 +54,7 @@ export function initSeasonalThemeControl({auth,url}){
     if(!(await confirmSeasonal(theme)))return;
     save.disabled=true;select.disabled=true;status.textContent='Saving TEST setting…';
     try{await call('set-seasonal-theme',theme);await refresh();}
-    catch(error){status.textContent='SAVE FAILED: '+error.message;console.error('[CHRISTMAS TEST REV03]',error);save.disabled=false;select.disabled=false;}
+    catch(error){status.textContent='SAVE FAILED: '+error.message;console.error('[SEASONAL THEME TEST]',error);save.disabled=false;select.disabled=false;}
   });
   return refresh;
 }

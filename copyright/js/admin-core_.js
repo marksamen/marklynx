@@ -4,8 +4,8 @@ import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy, updateD
 import { loadTrafficAnalytics } from "./admin-traffic_.js";
 import { initTestContentControl } from "./admin-test-content_.js?v=7edbc5fc";
 import { initAdminPageModal } from "./admin-page-modal_.js?v=1c3d0c6f";
-import { initMusicAdmin } from "./admin-music_.js?v=630af0d8";
-import { initSeasonalConfiguration } from "./admin-seasonal-configuration_.js?v=1b208fad";
+import { initMusicAdmin } from "./admin-music_.js?v=1516c657";
+import { initSeasonalConfiguration } from "./admin-seasonal-configuration_.js?v=29bb6147";
 import { initDataSourceControl, loadDataSourceStatus, verifyTestDatabaseIdentity } from "./admin-data-source_.js";
 import { initGameManagement, loadGamesTest, loadQualityBadges,loadTextGuideOptions,loadPlatformOptions,loadGenreOptions,loadCompletionTypeOptions } from "./admin-game-management_.js?v=61d6a18f";
 import { initRecentRefresh } from "./admin-recent-refresh_.js?v=2dc91dd2";

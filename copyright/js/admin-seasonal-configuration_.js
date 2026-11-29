@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV55 — authenticated parent-only seasonal bridge. */
+/* TEST — authenticated parent-only seasonal bridge. */
 export function initSeasonalConfiguration({auth,url}){
   if(url!=="https://aikifibkcjibubqegvmb.supabase.co")throw new Error("Seasonal configuration TEST URL mismatch");
   const frame=document.getElementById("adminPageModalFrame"),modal=document.getElementById("adminPageModal");
