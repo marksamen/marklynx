@@ -1,4 +1,4 @@
-import {generateAllRecoveryFiles} from "./recovery-generator_.js?v=TROPHY-POINTS-TEST-REV03";
+import {generateAllRecoveryFiles} from "./recovery-generator_.js?v=11c2848a";
 let auth = null;
 let verifyTestDatabaseIdentity = null;
 
@@ -111,7 +111,7 @@ async function callGamesAdmin(action,payload={}){
 }
 
 async function loadProvidedDeveloperAdminData(){
-  // REV07: multiple Admin refresh triggers can overlap (save notification + modal close).
+  // Multiple Admin refresh triggers can overlap (save notification + modal close).
   // Build each refresh in local state and only let the newest refresh commit its result.
   const refreshGeneration=++providedDeveloperRefreshGeneration;
   const companyResult=await callGamesAdmin("list-companies");
@@ -390,7 +390,7 @@ function getChoices(id){return [...document.querySelectorAll(`#${id} input[type=
 function normalizeGamerscore(raw){const v=String(raw||"").trim();if(!v)return "";const digits=v.replace(/\s+Update$/i,"").replace(/,/g,"").replace(/G$/i,"").trim();if(!/^\d+$/.test(digits))return null;return Number(digits).toLocaleString("en-US")+"G";}
 function gamerscoreValue(){const base=normalizeGamerscore(document.getElementById("gdGamerscore").value);if(!base)return base;return base+(document.getElementById("gdGamerscoreUpdate").checked?" Update":"");}
 function validateGamerscore(format=false){const el=document.getElementById("gdGamerscore"),err=document.getElementById("gdGamerscoreError");const n=normalizeGamerscore(el.value);if(n===null){err.textContent="Enter numbers only, e.g. 2000. Or leave blank.";return false;}err.textContent="";if(format&&n)el.value=n;return true;}
-// TROPHY POINTS TEST REV03 — optional integer, independent of GS and CT.
+// Trophy points: optional integer, independent of GS and CT.
 function parseTrophyPoints(raw){
   const value=String(raw??"").trim();
   if(!value)return null;
@@ -917,7 +917,7 @@ window.addEventListener("message",event=>{
     ? event.data.game_ids.map(Number).filter(Number.isInteger)
     : null;
 
-  // REV08: set-provided-games has already completed successfully before this message.
+  // set-provided-games has already completed successfully before this message.
   // Its returned/saved checkbox set is authoritative for this company. Apply it
   // immediately and do not let the modal-close reread overwrite it with an older view.
   if(Number.isInteger(companyId) && gameIds!==null){

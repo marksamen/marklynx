@@ -1,4 +1,4 @@
-import {generateAllRecoveryFiles} from "./recovery-generator_.js?v=CT-LANGUAGE-TEST-REV04";
+import {generateAllRecoveryFiles} from "./recovery-generator_.js?v=11c2848a";
 import {languages as registry} from './language-registry_.js?v=ESMX-TEST-REV02';
 import {inventory} from './translation-inventory_.js?v=MLM-TITLE-TEST-REV01';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js';
