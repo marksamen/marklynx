@@ -25,9 +25,16 @@
   var copyBtn=document.createElement('button');
   copyBtn.type='button';copyBtn.textContent='Copy';copyBtn.style.cssText=btn.style.cssText;
   head.insertBefore(copyBtn,btn);
+  var exportRow=document.createElement('div');
+  exportRow.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px';
+  var downloadBtn=document.createElement('button');downloadBtn.type='button';downloadBtn.textContent='Save log';downloadBtn.style.cssText=btn.style.cssText;
+  var copyStatus=document.createElement('span');copyStatus.setAttribute('aria-live','polite');
+  var manual=document.createElement('textarea');manual.hidden=true;manual.readOnly=true;manual.setAttribute('aria-label','Diagnostic report for manual copy');manual.style.cssText='width:100%;height:100px;box-sizing:border-box';
+  exportRow.appendChild(downloadBtn);exportRow.appendChild(copyStatus);panel.insertBefore(exportRow,body);panel.insertBefore(manual,body);
   // TEST-only Turnstile trace: bounded, local, no tokens, form values, widget IDs or full remote URLs.
   var cfEvents=[], cfCounts=Object.create(null), cfLastState='', cfStarted=performance.now();
   var cfOwners=['developer','suggest','page'];
+  var cfRegistration={developer:'not observed',suggest:'not observed'};
   var cfTypes=['api-request','api-already-ready','api-existing-script','api-load','api-error','render-request','render-start','render-return','verified','expired','widget-error','render-or-load-failed','open','close','submit-check','submit-success','submit-failed','reset','media-suspend','media-restore','state','resource','resource-error','parent-csp','visibility'];
   function cfRecord(owner,event,detail){
     if(cfOwners.indexOf(owner)<0||cfTypes.indexOf(event)<0)return;
@@ -35,6 +42,8 @@
     if(typeof detail==='boolean')safe=String(detail);
     else if(event==='widget-error'&&/^\d{1,9}$/.test(String(detail)))safe=String(detail);
     else if(owner==='page'&&typeof detail==='string')safe=detail.slice(0,450);
+    if(owner!=='page'&&event==='render-return')cfRegistration[owner]=detail===true?'returned':'not returned';
+    if(owner!=='page'&&event==='render-or-load-failed'&&cfRegistration[owner]!=='returned')cfRegistration[owner]='failed';
     var key=owner+'/'+event;cfCounts[key]=(cfCounts[key]||0)+1;
     cfEvents.push(Math.round(performance.now()-cfStarted)+'ms '+key+(safe?' '+safe:''));
     if(cfEvents.length>80)cfEvents.shift();
@@ -44,11 +53,18 @@
   };
   function cfHost(url){try{return new URL(url,location.href).hostname==='challenges.cloudflare.com';}catch(_){return false;}}
   function cfState(){
-    function form(prefix,overlayId){
+    function form(prefix,overlayId,owner){
       var overlay=document.getElementById(overlayId), mount=document.getElementById(prefix+'Turnstile'), stage=document.getElementById(prefix+'FormStage'), success=document.getElementById(prefix+'SuccessPanel');
-      return (overlay?(overlay.classList.contains('open')?'open':'closed'):'missing')+' frames='+(mount?mount.querySelectorAll('iframe').length:0)+' stage='+(stage?(stage.hidden?'hidden':'shown'):'missing')+' success='+(success?!success.hidden:false);
+      var light=mount?mount.querySelectorAll('iframe').length:0, shadow=0, roots=0;
+      function scan(node){
+        if(!node)return;
+        if(node.shadowRoot){roots++;shadow+=node.shadowRoot.querySelectorAll('iframe').length;scan(node.shadowRoot);}
+        Array.from(node.children||[]).forEach(scan);
+      }
+      scan(mount);
+      return (overlay?(overlay.classList.contains('open')?'open':'closed'):'missing')+' render='+cfRegistration[owner]+' lightFrames='+light+' openShadowFrames='+shadow+' openShadowRoots='+roots+' stage='+(stage?(stage.hidden?'hidden':'shown'):'missing')+' success='+(success?!success.hidden:false);
     }
-    return 'api='+!!window.turnstile+' scripts='+document.querySelectorAll('script[data-marklynx-turnstile]').length+' Developer: '+form('developer','developerShowcaseOverlay')+' | Suggest: '+form('suggestGame','suggestGameOverlay');
+    return 'api='+!!window.turnstile+' scripts='+document.querySelectorAll('script[data-marklynx-turnstile]').length+' Developer: '+form('developer','developerShowcaseOverlay','developer')+' | Suggest: '+form('suggestGame','suggestGameOverlay','suggest');
   }
   function cfSample(){var state=cfState();if(state!==cfLastState){cfLastState=state;cfRecord('page','state',state);}}
   if(typeof PerformanceObserver==='function'){
@@ -64,7 +80,7 @@
   // This is read-only; no iframe contents, API hooks, retry/reset/remove, or security overrides.
   setInterval(cfSample,500);
   function turnstileReport(){
-    cfSample();return 'TURNSTILE TRACE (parent page only; last 80 events)\n'+cfLastState+'\nCounts: '+JSON.stringify(cfCounts)+'\n'+(cfEvents.join('\n')||'No events');
+    cfSample();return 'TURNSTILE TRACE (parent page only; last 80 events)\nRender=last observed API render result, not a live widget count. Closed shadow roots and iframe internals are unobservable.\n'+cfLastState+'\nCounts: '+JSON.stringify(cfCounts)+'\n'+(cfEvents.join('\n')||'No events');
   }
 
   function capture(reason){
@@ -127,18 +143,30 @@
     if(state!==previous){previous=state;trace.push(report);if(trace.length>3)trace.shift();}
     body.textContent=trace.join('\n---\n');
   }
+  var copySequence=0;
   copyBtn.addEventListener('click',function(){
-    render('Copy'); var value=capture('Copy snapshot');
+    var sequence=++copySequence;
+    var value=capture('Copy snapshot');
+    manual.hidden=true;copyStatus.textContent='Copying…';
     function fallback(){
-      var ta=document.createElement('textarea');ta.value=value;
-      ta.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:.01';
-      document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+      if(sequence!==copySequence)return;
+      manual.value=value;manual.hidden=false;manual.focus();manual.select();manual.setSelectionRange(0,manual.value.length);
       var ok=false;try{ok=document.execCommand('copy');}catch(e){}
-      ta.remove();copyBtn.textContent=ok?'Copied!':'Copy failed';
+      if(ok){manual.hidden=true;copyBtn.focus();copyStatus.textContent='Copied at '+Math.round(performance.now())+'ms';}
+      else{copyStatus.textContent='Clipboard blocked: select and copy the text, or Save log.';}
     }
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(value).then(function(){copyBtn.textContent='Copied!';},fallback);
-    }else fallback();
+    function success(){if(sequence===copySequence)copyStatus.textContent='Copied at '+Math.round(performance.now())+'ms';}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(success,fallback);}
+      else fallback();
+    }catch(e){fallback();}
+  });
+  downloadBtn.addEventListener('click',function(){
+    var value=capture('Save snapshot');
+    var url=URL.createObjectURL(new Blob([value],{type:'text/plain;charset=utf-8'}));
+    var link=document.createElement('a');link.href=url;link.download='marklynx-test-diagnostics-'+Date.now()+'.txt';
+    document.body.appendChild(link);
+    try{link.click();copyStatus.textContent='Log export requested';}finally{link.remove();setTimeout(function(){URL.revokeObjectURL(url);},30000);}
   });
   refreshBtn.addEventListener('click',function(){render('Inspect');});
   // TEST-only collision avoidance. Never promote this diagnostic adjustment.
