@@ -1,6 +1,10 @@
 import {generateAllRecoveryFiles} from "./recovery-generator_.js?v=11c2848a";
 let auth = null;
 let verifyTestDatabaseIdentity = null;
+function traceAdminAuth(event, fields={}){
+  try { window.dispatchEvent(new CustomEvent("ml-admin-auth-trace", {detail:{event,...fields}})); } catch (_) {}
+}
+let gameLoadSequence=0, adminRequestSequence=0;
 
 const SUPABASE_TEST_URL="https://aikifibkcjibubqegvmb.supabase.co";
 const SUPABASE_TEST_PUBLISHABLE_KEY="sb_publishable_AMeGQySg9vDaKqkZRz_7HQ_yveiHHV_";
@@ -96,32 +100,46 @@ export async function loadQualityBadges(){
 }
 
 
-async function callGamesAdmin(action,payload={}){
+async function callGamesAdmin(action,payload={},load=0){
+  const request=++adminRequestSequence;
   const user=auth?.currentUser;
-  if(!user) throw new Error("Admin authentication is required.");
-  const firebaseToken=await user.getIdToken();
-  const response=await fetch(`${SUPABASE_TEST_URL}/functions/v1/games-admin`,{
-    method:"POST",
-    headers:{"Authorization":`Bearer ${firebaseToken}`,"Content-Type":"application/json"},
-    body:JSON.stringify({action,...payload})
-  });
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(result.error || `Supabase TEST returned HTTP ${response.status}.`);
-  return result;
+  const info={request,load,action:action==="list-companies"||action==="list-provided-games"?action:"other"};
+  let phase="guard";
+  traceAdminAuth("request-start", {...info,authenticated:!!user});
+  try {
+    if(!user) throw new Error("Admin authentication is required.");
+    phase="token";
+    const firebaseToken=await user.getIdToken();
+    traceAdminAuth("token-ready", {...info,authenticated:!!auth?.currentUser,sameUser:auth?.currentUser===user});
+    phase="fetch";
+    const response=await fetch(`${SUPABASE_TEST_URL}/functions/v1/games-admin`,{
+      method:"POST",
+      headers:{"Authorization":`Bearer ${firebaseToken}`,"Content-Type":"application/json"},
+      body:JSON.stringify({action,...payload})
+    });
+    traceAdminAuth("request-response", {...info,status:response.status,authenticated:!!auth?.currentUser,sameUser:auth?.currentUser===user});
+    phase="response";
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(result.error || `Supabase TEST returned HTTP ${response.status}.`);
+    return result;
+  } catch (error) {
+    traceAdminAuth("request-failed", {...info,phase,authenticated:!!auth?.currentUser,sameUser:!!user&&auth?.currentUser===user});
+    throw error;
+  }
 }
 
-async function loadProvidedDeveloperAdminData(){
+async function loadProvidedDeveloperAdminData(load=0){
   // Multiple Admin refresh triggers can overlap (save notification + modal close).
   // Build each refresh in local state and only let the newest refresh commit its result.
   const refreshGeneration=++providedDeveloperRefreshGeneration;
-  const companyResult=await callGamesAdmin("list-companies");
+  const companyResult=await callGamesAdmin("list-companies",{},load);
   const nextCompanies=(Array.isArray(companyResult.companies)?companyResult.companies:[])
     .filter(company=>["ACTIVE_RELATIONSHIP","DO_NOT_CONTACT"].includes(String(company.relationship_status)))
     .sort((a,b)=>String(a.official_name||"").localeCompare(String(b.official_name||""),undefined,{sensitivity:"base"}));
 
   const nextByGame=new Map();
   for(const company of nextCompanies){
-    const providedResult=await callGamesAdmin("list-provided-games",{id:Number(company.id)});
+    const providedResult=await callGamesAdmin("list-provided-games",{id:Number(company.id)},load);
     for(const game of (Array.isArray(providedResult.games)?providedResult.games:[])){
       nextByGame.set(Number(game.id),Number(company.id));
     }
@@ -301,6 +319,11 @@ export function initGameManagement(deps){
 }
 
 export async function loadGamesTest(){
+  const load=++gameLoadSequence;
+  const initialUser=auth?.currentUser;
+  let phase="public-games";
+  const traceLoad=event=>traceAdminAuth(event,{load,phase,authenticated:!!auth?.currentUser,sameUser:!!initialUser&&auth?.currentUser===initialUser});
+  traceLoad("games-start");
   const status=document.getElementById("gameDevStatus");
   const details=document.getElementById("gameDevDetails");
   const gameError=document.getElementById("gameDevError");
@@ -319,7 +342,10 @@ export async function loadGamesTest(){
     const rows=await response.json();
     if(!Array.isArray(rows)) throw new Error("Supabase TEST returned an invalid games payload.");
 
+    traceLoad("games-public-ready");
+    phase="identity";
     const databaseIdentityVerified=await verifyTestDatabaseIdentity();
+    traceLoad("games-identity-ready");
 
     const games=rows.map(row=>({
       ...row,
@@ -353,10 +379,16 @@ export async function loadGamesTest(){
 
     status.style.color=passed?"#6dff8b":"#ffd36d";
     window.GAMEDEV_RAW=games;
-    await loadProvidedDeveloperAdminData();
+    phase="developer-data";
+    traceLoad("games-developer-start");
+    await loadProvidedDeveloperAdminData(load);
+    phase="options";
+    traceLoad("games-options-start");
     await Promise.all([loadQualityBadges(),loadTextGuideOptions(),loadPlatformOptions(),loadGenreOptions(),loadCompletionTypeOptions()]);
     populateGameDev(games);
+    traceLoad("games-complete");
   }catch(e){
+    traceLoad("games-failed");
     status.textContent="FAILED — could not read Supabase TEST games.";
     status.style.color="#ff6d6d";
     gameError.textContent=e?.message || String(e);

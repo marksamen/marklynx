@@ -7,7 +7,7 @@ import { initAdminPageModal } from "./admin-page-modal_.js?v=37279295";
 import { initMusicAdmin } from "./admin-music_.js?v=1516c657";
 import { initSeasonalConfiguration } from "./admin-seasonal-configuration_.js?v=29bb6147";
 import { initDataSourceControl, loadDataSourceStatus, verifyTestDatabaseIdentity } from "./admin-data-source_.js";
-import { initGameManagement, loadGamesTest, loadQualityBadges,loadTextGuideOptions,loadPlatformOptions,loadGenreOptions,loadCompletionTypeOptions } from "./admin-game-management_.js?v=f89bee69";
+import { initGameManagement, loadGamesTest, loadQualityBadges,loadTextGuideOptions,loadPlatformOptions,loadGenreOptions,loadCompletionTypeOptions } from "./admin-game-management_.js?v=735a0efe";
 import { initRecentRefresh } from "./admin-recent-refresh_.js?v=2dc91dd2";
 import { initVideoCountRefresh } from "./admin-video-count-refresh_.js?v=f9efcfe0";
 import { initDeveloperPublisherSearch } from "./admin-devpub-search_.js?v=8ab5f9a5";
@@ -28,6 +28,10 @@ const login = document.getElementById("login");
 const admin = document.getElementById("admin");
 const form = document.getElementById("loginForm");
 const error = document.getElementById("error");
+function traceAdminAuth(event, fields={}){
+  try { window.dispatchEvent(new CustomEvent("ml-admin-auth-trace", {detail:{event,...fields}})); } catch (_) {}
+}
+
 
 function loggedOut(){if(document.getElementById("adminPageModalFrame")?.getAttribute("src")?.startsWith("seasonal/"))document.getElementById("adminPageModalClose").click();admin.style.display="none";login.style.display="block";}
 function loggedIn(){login.style.display="none";admin.style.display="block";form.reset();error.textContent="";loadTrafficAnalytics({db,getDoc,doc});loadGamesTest();loadDataSourceStatus();}
@@ -95,19 +99,27 @@ window.addEventListener("completion-types-modal-closed",()=>{
   loadCompletionTypeOptions().catch(console.error);
   loadGamesTest().catch(console.error);
 });
+traceAdminAuth("persistence-start", {authenticated:!!auth.currentUser});
 await setPersistence(auth,browserLocalPersistence);
-onAuthStateChanged(auth,user=>user?loggedIn():loggedOut());
+traceAdminAuth("persistence-ready", {authenticated:!!auth.currentUser});
+let authStateSequence=0;
+onAuthStateChanged(auth,user=>{
+  traceAdminAuth("auth-state", {sequence:++authStateSequence, authenticated:!!user});
+  return user?loggedIn():loggedOut();
+});
 
 form.addEventListener("submit",async e=>{
   e.preventDefault(); error.textContent="";
+  traceAdminAuth("signin-start", {authenticated:!!auth.currentUser});
   try{
     await signInWithEmailAndPassword(auth,
       document.getElementById("email").value.trim(),
       document.getElementById("password").value);
-  }catch(e){error.textContent="Invalid email or password.";}
+    traceAdminAuth("signin-return", {authenticated:!!auth.currentUser});
+  }catch(e){traceAdminAuth("signin-failed", {authenticated:!!auth.currentUser});error.textContent="Invalid email or password.";}
 });
 
-document.getElementById("logout").addEventListener("click",()=>signOut(auth));
+document.getElementById("logout").addEventListener("click",()=>{traceAdminAuth("signout-click", {authenticated:!!auth.currentUser});return signOut(auth);});
 
 initTestContentControl();
 
