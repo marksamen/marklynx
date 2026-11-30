@@ -106,23 +106,25 @@
   openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
 
-  // Keep Suggest X inside the panel corner while following the visible viewport.
+  // Keep the persistent close button inside the panel and visible viewport as content changes.
   const syncCloseToVisualViewport = () => {
-    if (!panel) return;
+    if (!panel || !overlay.classList.contains('open')) return;
     const rect = panel.getBoundingClientRect();
     const vv = window.visualViewport;
     const viewportTop = vv ? vv.offsetTop : 0;
     const viewportLeft = vv ? vv.offsetLeft : 0;
     const viewportWidth = vv ? vv.width : window.innerWidth;
+    const viewportHeight = vv ? vv.height : window.innerHeight;
     const buttonWidth = closeBtn.offsetWidth || 38;
+    const buttonHeight = closeBtn.offsetHeight || 38;
     const inset = 16;
-    const left = Math.min(
-      rect.right - buttonWidth - inset,
-      viewportLeft + viewportWidth - buttonWidth - inset
-    );
+    const left = Math.max(viewportLeft, Math.min(rect.right - buttonWidth - inset,
+      viewportLeft + viewportWidth - buttonWidth - inset));
+    const top = Math.max(viewportTop, Math.min(Math.max(rect.top + inset, viewportTop + inset),
+      rect.bottom - buttonHeight, viewportTop + viewportHeight - buttonHeight));
     closeBtn.style.left = `${Math.round(left)}px`;
     closeBtn.style.right = 'auto';
-    closeBtn.style.top = `${Math.round(Math.max(rect.top + inset, viewportTop + inset))}px`;
+    closeBtn.style.top = `${Math.round(top)}px`;
   };
 
   if (window.visualViewport) {
@@ -130,6 +132,9 @@
     window.visualViewport.addEventListener('scroll', syncCloseToVisualViewport);
   }
   window.addEventListener('resize', syncCloseToVisualViewport);
+  if (panel && window.ResizeObserver) {
+    new ResizeObserver(syncCloseToVisualViewport).observe(panel);
+  }
   overlay.addEventListener('focusin', syncCloseToVisualViewport);
   overlay.addEventListener('focusout', () => requestAnimationFrame(syncCloseToVisualViewport));
 
@@ -205,6 +210,7 @@
       setStatus('');
       formStage.hidden = true;
       successPanel.hidden = false;
+      requestAnimationFrame(syncCloseToVisualViewport);
       sendBtn.disabled = true;
       sendBtn.textContent = '✓ Submitted';
 

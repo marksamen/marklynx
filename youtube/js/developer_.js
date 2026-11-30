@@ -10,6 +10,7 @@
   const successPanel = document.getElementById('developerSuccessPanel');
   if (!openBtn || !overlay || !closeBtn) return;
 
+  const panel = overlay.querySelector('.developer-panel');
   const developerCards = overlay.querySelector('.developer-cards');
 
   // Replace the legacy hard-coded public cards with the sanitized database showcase feed.
@@ -278,6 +279,7 @@
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     document.body.classList.add('developer-modal-open');
     closeBtn.focus();
+    requestAnimationFrame(syncCloseToVisualViewport);
     renderTurnstile();
   };
 
@@ -292,19 +294,34 @@
   openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
 
-  // iOS uses a smaller/panned visual viewport while the keyboard is open.
-  // Keep the already-fixed mobile close button inside that visible viewport when a form field has focus.
+  // Keep the persistent close button inside the panel and visible viewport as content changes.
   const syncCloseToVisualViewport = () => {
-    if (!window.visualViewport || !window.matchMedia('(max-width: 900px)').matches) {
-      closeBtn.style.removeProperty('top');
-      return;
-    }
-    closeBtn.style.top = `${Math.round(window.visualViewport.offsetTop + 16)}px`;
+    if (!panel || !overlay.classList.contains('open')) return;
+    const rect = panel.getBoundingClientRect();
+    const vv = window.visualViewport;
+    const viewportTop = vv ? vv.offsetTop : 0;
+    const viewportLeft = vv ? vv.offsetLeft : 0;
+    const viewportWidth = vv ? vv.width : window.innerWidth;
+    const viewportHeight = vv ? vv.height : window.innerHeight;
+    const buttonWidth = closeBtn.offsetWidth || 38;
+    const buttonHeight = closeBtn.offsetHeight || 38;
+    const inset = 16;
+    const left = Math.max(viewportLeft, Math.min(rect.right - buttonWidth - inset,
+      viewportLeft + viewportWidth - buttonWidth - inset));
+    const top = Math.max(viewportTop, Math.min(Math.max(rect.top + inset, viewportTop + inset),
+      rect.bottom - buttonHeight, viewportTop + viewportHeight - buttonHeight));
+    closeBtn.style.left = `${Math.round(left)}px`;
+    closeBtn.style.right = 'auto';
+    closeBtn.style.top = `${Math.round(top)}px`;
   };
 
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', syncCloseToVisualViewport);
     window.visualViewport.addEventListener('scroll', syncCloseToVisualViewport);
+  }
+  window.addEventListener('resize', syncCloseToVisualViewport);
+  if (panel && window.ResizeObserver) {
+    new ResizeObserver(syncCloseToVisualViewport).observe(panel);
   }
   overlay.addEventListener('focusin', syncCloseToVisualViewport);
   overlay.addEventListener('focusout', () => requestAnimationFrame(syncCloseToVisualViewport));
@@ -327,6 +344,7 @@
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('developer-modal-open');
     if (closeBtn) closeBtn.focus();
+    requestAnimationFrame(syncCloseToVisualViewport);
   };
 
   // Mobile browsers can lose the media modal's JavaScript close callback while
@@ -440,6 +458,7 @@
         setStatus('');
         if (formStage) formStage.hidden = true;
         if (successPanel) successPanel.hidden = false;
+        requestAnimationFrame(syncCloseToVisualViewport);
         sendBtn.disabled = true;
         sendBtn.textContent = '✓ Message Sent';
       } catch (error) {
