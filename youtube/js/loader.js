@@ -59,7 +59,7 @@
     try {
       // Main owns the stable page structure and contains the Recent Uploads mount.
       await loadHtml('sections/main.html?v=LANGUAGE-PARITY-20261011A', 'mainModuleMount');
-      await loadHtml('sections/developer.html?v=developer-provided-REV12', 'developerModuleMount');
+      await loadHtml('sections/developer.html?v=9021d9c8', 'developerModuleMount');
       await loadHtml('sections/recent.html?v=20260921-prod-promotion-01', 'recentModuleMount');
       await loadHtml('sections/footer.html?v=20260921-prod-promotion-01', 'footerModuleMount');
 
@@ -252,7 +252,7 @@
         }
       }
 
-      // Quality Badge Management REV20: load the small TEST badge definition map once.
+      // load the small TEST badge definition map once.
       // This is independent of the game data source and does not touch Recent Uploads.
       window.QUALITY_BADGES = {};
       try {
@@ -314,12 +314,12 @@
       if (!Number.isFinite(totalVideos) || totalVideos < 0) throw new Error('stats.json: invalid totalVideos');
       window.SITE_TOTAL_VIDEOS = totalVideos;
 
-      await loadScript('js/youtube.js?v=PLAYBACK-RESUME-PROD-REV02-BOUNDARY-FIX-20261007B');
-      await loadScript('js/site.js?v=RECOMPLETION-PROD-REV04-20261014');
-      await loadScript('js/mobile-filter-popup.js?v=MOBILE-POPUP-PROD-REV01');
-      await loadScript('js/developer.js?v=DEVELOPER-RECENT-REV39');
-      await loadScript('js/recent.js?v=20260924-test-content-integrity-REV01');
-      await loadScript('js/suggest_game.js?v=REV03-suggest-authoritative-submission');
+      await loadScript('js/youtube.js?v=af02ea66');
+      await loadScript('js/site.js?v=4fe43631');
+      await loadScript('js/mobile-filter-popup.js?v=b7fea465');
+      await loadScript('js/developer.js?v=4534b9de');
+      await loadScript('js/recent.js?v=705d711f');
+      await loadScript('js/suggest_game.js?v=47b81eb9');
     } catch (error) {
       console.error('Modular site startup failed:', error);
       const empty = document.getElementById('emptyState');

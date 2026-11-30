@@ -1,4 +1,4 @@
-/* REV44 — TEST SITE ONLY
+/* TEST SITE ONLY
    Permanent test media uses the same games/recent data paths as normal content.
    /test/ controls visibility via localStorage.
    TEST CONTENT = Y means HIDDEN. N means VISIBLE. Default is Y. */

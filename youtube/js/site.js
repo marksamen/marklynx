@@ -1,7 +1,7 @@
 // Field map: n=name p=platform g=gamerscore t=time ty=type tx=textguide q=quality df=difficulty u=url v=videoId
 // Optional: pl = playlist ID / playlist data; kinect = true marks games that require Kinect
 
-// LANDSCAPE GRID PLATFORM WRAPPING TEST REV09: keep each console name together.
+// keep each console name together.
 function platformUnitsHtml(value){
   return String(value || '').split('|').map(v=>v.trim()).filter(Boolean)
     .map(v=>`<span class="landscape-platform-unit">${escapeHtml(v)}</span>`).join('<span class="landscape-platform-separator"> | </span>');
@@ -72,7 +72,7 @@ RAW.forEach(r=>{
   const o=document.createElement('option'); o.value=v; o.textContent=v; typeFilter.appendChild(o);
 });
 
-// TEST REV20: Text Guide filtering lives under its own Features control.
+// Text Guide filtering lives under its own Features control.
 const difficultyOrder = ['Easy', 'Moderate', 'Hard'];
 const availableDifficulties = new Set(uniqueSorted('df'));
 difficultyOrder.filter(v=>availableDifficulties.has(v)).forEach(v=>{
@@ -328,7 +328,7 @@ function cardHtml(r){
   </${tag}>`;
 }
 
-// TEST REV01: derive the visible Recompletion suffix from the existing Update flag.
+// derive the visible Recompletion suffix from the existing Update flag.
 // Leave source records untouched; legacy time suffixes remain readable.
 function displayedCompletionTime(r){
   const original = String(r.t || '').trim();
@@ -495,7 +495,7 @@ listBtn.addEventListener('click', ()=>{
 
 render();
 
-// Quality Badge Management REV23: upgrade Recent Uploads after its untouched
+// upgrade Recent Uploads after its untouched
 // legacy renderer has finished. recent_.js remains byte-for-byte unchanged.
 function upgradeRecentManagedQualityBadges(){
   const recentSection = document.getElementById('recentUploadsSection');
@@ -538,7 +538,7 @@ function upgradeRecentManagedQualityBadges(){
   });
 }
 
-// RECENT LANDSCAPE DEV ATTRIBUTION TEST REV04.
+// 
 // Enrich the existing Recent cards externally; never edit the frozen Recent renderer.
 // Match the source game by YouTube video ID first, then the same short-title
 // fallback as the frozen renderer. Do not invent a developer for unmatched games.
@@ -585,10 +585,10 @@ function upgradeRecentLandscapeDeveloperBadges(){
 function upgradeRecentLandscapeGridPlatforms(){
   const root=document.getElementById('recentUploadsSection');
   if(!root) return;
-  root.querySelectorAll('.recent-upload-platform:not([data-platform-units-rev12])').forEach(el=>{
+  root.querySelectorAll('.recent-upload-platform:not([data-platform-units-processed])').forEach(el=>{
     const original=el.textContent || '';
     if(!original.trim()) return;
-    el.dataset.platformUnitsRev12='1';
+    el.dataset.platformUnitsProcessed='1';
     el.innerHTML=platformUnitsHtml(original);
   });
 }
@@ -614,7 +614,7 @@ if(recentManagedQualityRoot){
 }
 
 
-/* MOBILE FILTER SIZING REV01 — selected label, not longest menu option.
+/* selected label, not longest menu option.
    Read actual computed font; leave native select arrow and option menu intact.
    Watch translation changes and dynamically rebuilt filter options. */
 (function initMobileFilterSizing(){
@@ -677,7 +677,7 @@ if(recentManagedQualityRoot){
 
 
 
-// COMPLETION TYPES TEST REV02: enrich frozen Recent cards without editing recent_.js.
+// enrich frozen Recent cards without editing recent_.js.
 // Preserve Xbox Gamerscore data and display its existing full value (including Update).
 function upgradeRecentCompletionLabels(){
   const root=document.getElementById('recentUploadsSection');
@@ -698,7 +698,7 @@ function upgradeRecentCompletionLabels(){
     if(!game) return;
     const completion=String(game.completion_type||'').trim();
     const gamerscore=String(game.g||'').trim();
-    // TEST REV02: Recent is rendered by frozen recent_.js. Update its existing
+    // Recent is rendered by frozen recent_.js. Update its existing
     // time metadata in place using the same rule as Normal, without editing source data.
     const recentTime=card.querySelector('.recent-upload-meta.time');
     if(recentTime){

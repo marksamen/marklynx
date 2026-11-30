@@ -1,4 +1,4 @@
-/* Christmas — read-only presentation; REV55 settings are sole celebration authority. */
+/* Christmas — read-only presentation; previous settings are sole celebration authority. */
 (function(){
   'use strict';
   const root=document.documentElement, mount=document.getElementById('mainModuleMount');

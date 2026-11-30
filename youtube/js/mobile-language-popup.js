@@ -1,4 +1,4 @@
-/* NORMAL-LANGUAGE PROD REV01 — presentation only; native language engine owns values. */
+/* presentation only; native language engine owns values. */
 (() => {
   'use strict';
   const mobile = matchMedia('(max-width:900px), (orientation:landscape) and (max-height:500px), (pointer:coarse)');

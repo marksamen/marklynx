@@ -1,4 +1,4 @@
-/* SEASONAL-CHRISTMAS-REFINEMENT PROD REV01: isolated global back-to-top control. */
+/* isolated global back-to-top control. */
 (() => {
   'use strict';
   const button = document.getElementById('mlBackToTop');

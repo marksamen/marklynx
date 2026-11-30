@@ -1,4 +1,4 @@
-/* SEASONAL PROD REV02. Public read-only; never modifies visitor theme preference. */
+/* Public read-only; never modifies visitor theme preference. */
 (function(){
   'use strict';
   var root=document.documentElement;

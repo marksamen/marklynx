@@ -1,8 +1,8 @@
-/* REV26: Halloween-only decorative layer. No writes to site controls, layout or app state. */
+/* Halloween-only decorative layer. No writes to site controls, layout or app state. */
 (function(){
   'use strict';
   var root=document.documentElement,layer=null,lastScroll=0,accumulated=0,lastFlight=0;
-  // REV31: Sound is desired ON, but browser requires real user activation. Never alter players.
+  // Sound is desired ON, but browser requires real user activation. Never alter players.
   // Fail closed: suppress sounds if any visible iframe/video is present.
   var audioContext=null,lastSound=0;
   function playerPotentiallyVisible(){
@@ -18,7 +18,7 @@
       !matchMedia('(prefers-reduced-motion: reduce)').matches&&
       !playerPotentiallyVisible()&&performance.now()-lastSound>10000;
   }
-  // REV33: full-length, controlled bat flutter. Keep audio independent of visuals.
+  // full-length, controlled bat flutter. Keep audio independent of visuals.
   // 5.8s matches CSS flyby duration. A single shared sound, not one per bat.
   function flutter(){
     if(!canPlayEffect())return;
@@ -69,7 +69,7 @@
   document.addEventListener('pointerdown',unlockSound,{passive:true});
   document.addEventListener('keydown',unlockSound);
   document.addEventListener('touchend',unlockSound,{passive:true});
-  // REV44: Quiet Halloween feedback for intentional site UI clicks/selections.
+  // Quiet Halloween feedback for intentional site UI clicks/selections.
   // Delegated listeners cover dynamically loaded toolbar, menus and header controls.
   // Exclude player/video controls and media links; never change the click behavior.
   var lastUiChime=0;
@@ -114,12 +114,12 @@
   // Capture clicks before navigation; changes cover keyboard-driven select controls.
   document.addEventListener('click',uiChime,true);
   document.addEventListener('change',uiChime,true);
-  // REV47: Licensed site-hosted MP3 recordings replace REV46 synthesized creature tones.
-  // Existing REV44 UI chimes and REV33 bat flyby remain untouched.
+  // Licensed site-hosted MP3 recordings replace previous synthesized creature tones.
+  // Existing previous UI chimes and previous bat flyby remain untouched.
   var soundBase='audio/halloween/';
   var creatureFiles={ghost:'ghost.mp3',bat:'bat.mp3',spider:'spider.mp3',eyes:'eyes.mp3',pumpkin:'pumpkin.mp3'};
   var playingSounds=[];
-  // REV50: Per-creature click cooldown must be initialized before first click.
+  // Per-creature click cooldown must be initialized before first click.
   var lastCreatureClick=0;
   function stopAudio(el){
     if(!el)return;
@@ -128,12 +128,12 @@
   function stopAllHalloweenAudio(){
     playingSounds.forEach(stopAudio);playingSounds=[];
   }
-  // REV49: Deliberately no creature-tap audio in mobile portrait.
+  // Deliberately no creature-tap audio in mobile portrait.
   // Existing flyby sound and approved interface clicks remain unchanged.
   function mobilePortrait(){
     return matchMedia('(max-width:700px) and (orientation:portrait) and (pointer:coarse)').matches;
   }
-  // REV50: A visible video thumbnail/player is not proof that media is playing.
+  // A visible video thumbnail/player is not proof that media is playing.
   // Keep the existing conservative visibility check for automatic bat flybys;
   // only creature sounds use this narrower, observable media-state check.
   function mediaActuallyPlaying(){
@@ -171,7 +171,7 @@
     var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 48 22');svg.setAttribute('aria-hidden','true');
     svg.style.cssText='width:100%;height:100%;fill:currentColor';
-    // REV28: independent wings; retain the same flyby container and trigger logic.
+    // independent wings; retain the same flyby container and trigger logic.
     // The left/right wings flap around their shoulder joints; body stays centered.
     var ns='http://www.w3.org/2000/svg';
     function part(cls,path){
@@ -183,11 +183,11 @@
     part('ml-bat-body','M22 8 L21 5 L23 6 L24 8 L25 6 L27 5 L26 8 L28 12 L25 18 L24 16 L23 18 L20 12 Z');
     return svg;
   }
-  // REV34: Silent, decorative ghosts and spiders. Independent of REV33 bat/audio logic.
+  // Silent, decorative ghosts and spiders. Independent of previous bat/audio logic.
   function ghostSvg(){
     return '<svg viewBox="0 0 100 116" aria-hidden="true"><path d="M12 105 V47 C12 19 30 7 50 7 S88 19 88 47 V105 L74 95 L61 108 L49 96 L36 108 L24 96 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><ellipse cx="37" cy="54" rx="6" ry="10" fill="#25102d"/><ellipse cx="63" cy="54" rx="6" ry="10" fill="#25102d"/><ellipse cx="50" cy="79" rx="7" ry="10" fill="#25102d"/></svg>';
   }
-  // REV38: Eight separately articulated legs. Alternating groups step while
+  // Eight separately articulated legs. Alternating groups step while
   // the body climbs, and twitch gently when it is stationary.
   function spiderSvg(){
     return '<svg viewBox="0 0 80 80" aria-hidden="true">'+
@@ -204,7 +204,7 @@
       '<circle cx="35" cy="39" r="2.5" fill="#ffbe65"/>'+
       '<circle cx="45" cy="39" r="2.5" fill="#ffbe65"/></svg>';
   }
-  // REV35: Use the actual sticky toolbar bottom/divider geometry, not viewport percentages.
+  // Use the actual sticky toolbar bottom/divider geometry, not viewport percentages.
   // The toolbar is loaded asynchronously by the existing main module.
   function decorationBoundary(){
     var toolbar=document.querySelector('.toolbar');
@@ -215,7 +215,7 @@
     return {bottom:Math.max(0,Math.min(innerHeight,r.bottom)),
       left:r.left+(r.width-width)/2,right:r.left+(r.width+width)/2};
   }
-  // REV36: independent scroll-responsive and idle climbing; the web always joins the body.
+  // independent scroll-responsive and idle climbing; the web always joins the body.
   // Movement is confined to the viewport space below the real toolbar divider.
   var spiderStates=[],spiderFrame=0,spiderLastTick=0;
   function spiderRange(){
@@ -230,7 +230,7 @@
     if(!layer||!active())return;
     var dt=spiderLastTick?Math.min(0.06,(time-spiderLastTick)/1000):0;
     spiderLastTick=time;
-    // REV37: The toolbar is inserted/reflowed asynchronously after mount.
+    // The toolbar is inserted/reflowed asynchronously after mount.
     // Recheck its actual divider each animation frame, including before any scroll.
     // positionSpiders writes only when geometry changes (see below).
     positionSpiders();
@@ -253,7 +253,7 @@
         }
         st.current+=(st.target-st.current)*Math.min(1,dt*5.8);
       }
-      // REV38: Animate legs in proportion to actual vertical travel. Idle
+      // Animate legs in proportion to actual vertical travel. Idle
       // twitching remains gentle, and reduced-motion users get no leg motion.
       var speed=dt>0?Math.abs(st.current-(st.lastLegPosition===undefined?st.current:st.lastLegPosition))/dt:0;
       st.lastLegPosition=st.current;
@@ -331,7 +331,7 @@
     });
     resumeSpiders();
   }
-  // REV42: Full-width rolling fog, visually behind the pumpkins.
+  // Full-width rolling fog, visually behind the pumpkins.
   // Three staggered layers create distinct wisps, without handling input.
   function addFog(){
     var fog=document.createElement('div');
@@ -339,7 +339,7 @@
     fog.innerHTML='<span class="ml-fog-wisp a"></span><span class="ml-fog-wisp b"></span><span class="ml-fog-wisp c"></span>';
     layer.appendChild(fog);
   }
-  // REV43: Quiet, occasional blinking eyes in the side shadows.
+  // Quiet, occasional blinking eyes in the side shadows.
   // No sound, input, storage, or site-state changes. Timer removed on OFF.
   var eyesTimer=null,eyesCount=0;
   function spawnEyes(){
@@ -360,7 +360,7 @@
     if(eyesTimer!==null)clearTimeout(eyesTimer);
     eyesTimer=setTimeout(function(){eyesTimer=null;if(!layer)return;spawnEyes();scheduleEyes();},11000+Math.round(Math.random()*8000));
   }
-  // REV40: Silent decorative jack-o'-lanterns. Isolated from bat audio and
+  // Silent decorative jack-o'-lanterns. Isolated from bat audio and
   // spider/ghost timing. Their glow flickers independently, never blocks input.
   function pumpkinSvg(){
     return '<svg viewBox="0 0 100 94" aria-hidden="true" focusable="false">'+
@@ -396,7 +396,7 @@
       if(el.style.display!==(show?'':'none'))el.style.display=show?'':'none';
     });
   }
-  // REV39: Header cobwebs scroll away with the banner, while the overlay
+  // Header cobwebs scroll away with the banner, while the overlay
   // (spiders, ghosts and bats) stays viewport-fixed. No layout changes.
   function positionCornerWebs(){
     if(!layer)return;

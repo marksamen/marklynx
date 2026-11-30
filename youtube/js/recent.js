@@ -118,7 +118,7 @@
     values.forEach(([kind, value]) => {
       // Match the known-good normal Videos LIST behavior for Genre only:
       // always render the Genre pill, using an em dash when the source value is empty.
-      // REV40 scope: do not change any other Recent metadata behavior.
+      // scope: do not change any other Recent metadata behavior.
       if (!value && kind !== 'type') return;
       if (!value && kind === 'type') value = '—';
 

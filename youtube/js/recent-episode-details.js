@@ -1,4 +1,4 @@
-/* PROD REV01 — additive Recent episode details; frozen renderer untouched. */
+/* additive Recent episode details; frozen renderer untouched. */
 (() => {
   'use strict';
   const mount = document.getElementById('mainModuleMount');

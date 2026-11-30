@@ -1,4 +1,4 @@
-/* Mark Lynx What's New — PROD REV01. Public, read-only, no Firebase. */
+/* Mark Lynx What's New — PROD previous. Public, read-only, no Firebase. */
 (() => {
   'use strict';
   const ROOT = 'https://igmunmyxaskizltdvvti.supabase.co/rest/v1/';
@@ -22,7 +22,7 @@
       // allow Admin-managed Supabase translations to override individual keys.
       // An empty successful Supabase response must not erase recovery labels.
       try {
-        const response=await fetch('data/translations.json?v=WHATS-NEW-PROD-REV02',{cache:'no-store'});
+        const response=await fetch('data/translations.json?v=1dbd26f5',{cache:'no-store'});
         if(response.ok) next=(await response.json())[lang]||{};
       } catch(err) { console.warn('[WHATS NEW PROD] Translation recovery unavailable',err); }
       try {

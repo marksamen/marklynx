@@ -13,7 +13,7 @@
   const developerCards = overlay.querySelector('.developer-cards');
 
   // Replace the legacy hard-coded public cards with the sanitized database showcase feed.
-  // Developer Provided REV12: the Admin "Provided by Developer" relationship is
+  // the Admin "Provided by Developer" relationship is
   // the single source of truth for this rail. Join those relationships to the
   // already-loaded game records; no game/company IDs are hard-coded here.
   const providedRows = Array.isArray(window.PUBLIC_DEVELOPER_PROVIDED_GAMES)
@@ -107,7 +107,7 @@
 
       const meta = document.createElement('div');
       meta.className = 'developer-card-meta';
-      // TP REV12: use the same metric precedence as Game Guides.
+      // TP previous: use the same metric precedence as Game Guides.
       const gs = String(game.g ?? '').trim();
       const hasTP = Number.isInteger(game.tp) && game.tp >= 0;
       const ct = String(game.completion_type ?? '').trim();
@@ -154,7 +154,7 @@
     developerCards.replaceChildren(fragment);
   }
 
-  // TEST REV23: permanent mobile Developer Showcase indicator ABOVE the card rail.
+  // permanent mobile Developer Showcase indicator ABOVE the card rail.
   // Recalculate when the hidden Developer overlay becomes visible so the bar exists before the first swipe.
   if (developerCards) {
     const indicator = document.createElement('div');
@@ -280,7 +280,7 @@
   openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
 
-  // TEST REV16: iOS uses a smaller/panned visual viewport while the keyboard is open.
+  // iOS uses a smaller/panned visual viewport while the keyboard is open.
   // Keep the already-fixed mobile close button inside that visible viewport when a form field has focus.
   const syncCloseToVisualViewport = () => {
     if (!window.visualViewport || !window.matchMedia('(max-width: 900px)').matches) {
@@ -322,7 +322,7 @@
   // immediate path; this observer is the device-independent safety net.
   const sharedMediaOverlay = document.getElementById('videoModalOverlay');
   if (sharedMediaOverlay) {
-    // TEST REV01: while Developer media is open on a phone in landscape,
+    // while Developer media is open on a phone in landscape,
     // backdrop taps must not close the shared player. The X remains the close control.
     sharedMediaOverlay.addEventListener('click', event => {
       const landscapePhone = window.matchMedia('(orientation: landscape) and (max-height: 500px)').matches;
@@ -366,7 +366,7 @@
       opener(playlistId || videoId, title, restoreAfterMedia);
     });
   });
-  // TEST REV14: Developer closes deliberately via the persistent X (or Escape), not by clicking the backdrop.
+  // Developer closes deliberately via the persistent X (or Escape), not by clicking the backdrop.
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && overlay.classList.contains('open')) close();
   });

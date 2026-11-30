@@ -148,7 +148,7 @@ function handleVideoResumeState(event){
 
   if(state === YT.PlayerState.PLAYING){
     const playingVideoId = currentPlayerVideoId(player);
-    // REV07 diagnostics proved this embedded playlist does NOT reliably emit ENDED
+    // diagnostics proved this embedded playlist does NOT reliably emit ENDED
     // for the previous item during natural auto-advance. The reliable completion
     // signal is PLAYING with a different playlist video ID while an active ID still
     // exists. Manual playlist clicks call resetVideoResumeSelection() before

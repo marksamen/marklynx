@@ -94,7 +94,7 @@
   openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
 
-  // TEST REV18: Keep Suggest X inside the panel corner while following the visible viewport.
+  // Keep Suggest X inside the panel corner while following the visible viewport.
   const syncCloseToVisualViewport = () => {
     if (!panel) return;
     const rect = panel.getBoundingClientRect();
@@ -194,7 +194,7 @@
       sendBtn.disabled = true;
       sendBtn.textContent = '✓ Submitted';
 
-      // Preserve REV66: phone landscape success state returns to the visible top.
+      // Preserve previous: phone landscape success state returns to the visible top.
       if (panel && window.matchMedia('(orientation: landscape) and (max-height: 500px)').matches) {
         panel.scrollTop = 0;
       }
