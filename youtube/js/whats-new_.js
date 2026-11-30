@@ -1,4 +1,4 @@
-/* Mark Lynx What's New — TEST REV17. Public, read-only, no Firebase. */
+/* Mark Lynx What's New — public, read-only, no Firebase. */
 (() => {
   'use strict';
   const ROOT = 'https://aikifibkcjibubqegvmb.supabase.co/rest/v1/';
@@ -22,7 +22,7 @@
       // allow Admin-managed Supabase translations to override individual keys.
       // An empty successful Supabase response must not erase recovery labels.
       try {
-        const response=await fetch('data/translations_.json?v=WHATS-NEW-TEST-REV21',{cache:'no-store'});
+        const response=await fetch('data/translations_.json?v=8c3c0f20',{cache:'no-store'});
         if(response.ok) next=(await response.json())[lang]||{};
       } catch(err) { console.warn('[WHATS NEW TEST] Translation recovery unavailable',err); }
       try {

@@ -1,4 +1,4 @@
-/* MARKLYNX PUBLIC LANGUAGE — TEST REV09 targeted smoke QA fixes. Additive layer; never alters game data or frozen Recent scripts. */
+/* MARKLYNX PUBLIC LANGUAGE — additive language layer; does not alter game data or Recent scripts. */
 (() => {
   'use strict';
   const ROOT = 'https://aikifibkcjibubqegvmb.supabase.co/rest/v1/';
@@ -104,7 +104,7 @@
       if (template && template.includes('{developer}'))
         return template.replaceAll('{developer}', provided[1]);
     }
-    // REV08: The existing game data stores Gamerscore plus the English Update
+    // The existing game data stores Gamerscore plus the English Update
     // suffix in one value (e.g. 7,000G Update). Translate only that suffix;
     // leave the numeric Gamerscore and the original game record untouched.
     if (language !== 'en') {
@@ -118,7 +118,7 @@
       const prefix = String(source).match(/^(\s*[⚡🚫📄🎁×✕✖]\s*)/u);
       return prefix ? prefix[1] + getTranslation(key,source.replace(prefix[1],'')) : getTranslation(key,source);
     }
-    // REV19: Completion-time formats in the TEST game inventory include
+    // Completion-time formats in the TEST game inventory include
     // single values, numeric ranges, "Under N Unit", and "Recompletion".
     // Translate the displayed value only; never change its English source.
     if (language !== 'en') {
@@ -148,7 +148,7 @@
       return translations['main.count_template'].replace('{shown}',m[1]).replace('{total}',m[2]);
     return source;
   };
-  // REV16: Translate split Text Guide badges by their complete stable-ID label.
+  // Translate split Text Guide badges by their complete stable-ID label.
   // The public renderer separates the parenthetical detail into a nested span;
   // translating those two text nodes independently cannot match text_guide.<id>.
   const badgeOriginals = new WeakMap();
@@ -302,7 +302,7 @@
       } catch (err) {
         console.warn('[LANG TEST] Supabase translations unavailable; trying TEST JSON:',err);
         try {
-          const response = await fetch('data/translations_.json?v=LANG-REV03',{cache:'no-store'});
+          const response = await fetch('data/translations_.json?v=8c3c0f20',{cache:'no-store'});
           if (!response.ok) throw Error('HTTP ' + response.status);
           translations = (await response.json())[language] || {};
         } catch (jsonError) {console.warn('[LANG TEST] Translation recovery unavailable; English fallback:',jsonError);}
@@ -318,7 +318,7 @@
   const start = async () => {
     insertSelector();
     try {
-      const response = await fetch('data/language-english_.json?v=CT-LABEL-TEST-REV05',{cache:'no-store'});
+      const response = await fetch('data/language-english_.json?v=bfa7272f',{cache:'no-store'});
       if (!response.ok) throw Error('English inventory HTTP ' + response.status);
       Object.entries(await response.json()).forEach(([k,v]) => addEnglish(k,v));
     } catch (e) {console.warn('[LANG TEST] English inventory unavailable:',e);}
@@ -338,7 +338,7 @@
     } catch (err) {
       console.warn('[LANG TEST] Completion Types unavailable; trying TEST JSON:',err);
       try {
-        const response = await fetch('data/completion-types_.json?v=CT-LANGUAGE-TEST-REV04',{cache:'no-store'});
+        const response = await fetch('data/completion-types_.json?v=39bf4b6e',{cache:'no-store'});
         if (!response.ok) throw Error('HTTP '+response.status);
         const rows = await response.json();
         if (!Array.isArray(rows)) throw Error('Invalid Completion Type recovery JSON');
@@ -353,7 +353,7 @@
     catch (e) {
       console.warn('[LANG TEST] Language registry unavailable; trying TEST JSON:',e);
       try {
-        const response=await fetch('data/languages_.json?v=LANG-REV03',{cache:'no-store'});
+        const response=await fetch('data/languages_.json?v=8560fe70',{cache:'no-store'});
         if(!response.ok)throw Error('HTTP '+response.status);
         rows=await response.json();
         if(!Array.isArray(rows))throw Error('Invalid language registry JSON');
