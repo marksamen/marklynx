@@ -193,6 +193,7 @@
   let turnstileWidgetId = null;
   let lastFocus = null;
   let submissionSucceeded = false;
+  let submitting = false;
   let developerMediaSuspended = false;
 
   const setStatus = (message, type = '') => {
@@ -201,45 +202,119 @@
     status.className = `developer-form-status${type ? ` ${type}` : ''}`;
   };
 
-  const loadTurnstile = () => new Promise((resolve, reject) => {
-    if (window.turnstile) return resolve();
-    const existing = document.querySelector('script[data-marklynx-turnstile]');
-    if (existing) {
-      existing.addEventListener('load', resolve, { once: true });
-      existing.addEventListener('error', reject, { once: true });
-      return;
+  const loadTurnstile = () => {
+    if (typeof window.turnstile?.render === 'function') {
+      return Promise.resolve();
     }
+    if (window.mlTurnstileLoadPromise) {
+      return window.mlTurnstileLoadPromise;
+    }
+    // Recover from an orphaned or failed script left by a previous attempt.
+    document.querySelector('script[data-marklynx-turnstile]')?.remove();
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     script.async = true;
     script.defer = true;
     script.dataset.marklynxTurnstile = '1';
-    script.onload = resolve;
-    script.onerror = reject;
-    document.head.appendChild(script);
-  });
+    const pending = new Promise((resolve, reject) => {
+      const finish = (failure) => {
+        clearTimeout(timer);
+        script.onload = script.onerror = null;
+        if (failure) {
+          script.remove();
+          reject(new Error(failure));
+        } else resolve();
+      };
+      const timer = setTimeout(() => {
+        finish('Verification API load timed out');
+      }, 20000);
+      script.onload = () => {
+        if (typeof window.turnstile?.render === 'function') {
+          finish();
+        } else {
+          finish('Verification API unavailable');
+        }
+      };
+      script.onerror = () => {
+        finish('Verification API could not load');
+      };
+      try { document.head.appendChild(script); }
+      catch (_) { finish('Verification script could not be attached'); }
+    });
+    const shared = pending.finally(() => {
+      if (window.mlTurnstileLoadPromise === shared) delete window.mlTurnstileLoadPromise;
+    });
+    window.mlTurnstileLoadPromise = shared;
+    return shared;
+  };
 
+  let verificationGeneration = 0;
+  let widgetGeneration = -1;
+  let renderingGeneration = null;
+  const verificationVisible = () => overlay.classList.contains('open') && !submissionSucceeded && !submitting;
+  const removeTurnstile = () => {
+    verificationGeneration++;
+    renderingGeneration = null;
+    turnstileToken = '';
+    if (turnstileWidgetId === null) return true;
+    try {
+      window.turnstile.remove(turnstileWidgetId);
+      turnstileWidgetId = null;
+      widgetGeneration = -1;
+      return true;
+    } catch (_) {
+      // Do not create another widget if the existing widget could not be removed.
+      return false;
+    }
+  };
   const renderTurnstile = async () => {
-    if (!turnstileMount || turnstileWidgetId !== null) return;
+    if (!turnstileMount || !verificationVisible() || renderingGeneration !== null) return;
+    if (turnstileWidgetId !== null) {
+      if (widgetGeneration === verificationGeneration) return;
+      if (!removeTurnstile()) {
+        setStatus('Human verification could not restart. Please refresh this page and try again.', 'error');
+        return;
+      }
+    }
+    const generation = verificationGeneration;
+    renderingGeneration = generation;
+    const isCurrent = () => generation === verificationGeneration && verificationVisible();
     try {
       await loadTurnstile();
+      if (!isCurrent()) { return; }
       turnstileWidgetId = window.turnstile.render(turnstileMount, {
         sitekey: TURNSTILE_SITE_KEY,
         theme: 'dark',
         action: 'developer_contact',
         callback: token => {
+          if (!isCurrent()) return;
           turnstileToken = token;
           setStatus('');
         },
-        'expired-callback': () => { turnstileToken = ''; },
-        'error-callback': () => {
+        'expired-callback': () => {
+          if (!isCurrent()) return;
           turnstileToken = '';
-          setStatus('Human verification could not load. Please try again.', 'error');
+          setStatus('Human verification expired. Please complete it again.', 'error');
+        },
+        'timeout-callback': () => {
+          if (!isCurrent()) return;
+          turnstileToken = '';
+          setStatus('Human verification timed out. Please try again or reopen this form.', 'error');
+        },
+        'error-callback': code => {
+          if (!isCurrent()) return;
+          turnstileToken = '';
+          setStatus('Human verification could not load. Please try again or reopen this form.', 'error');
         }
       });
+      widgetGeneration = generation;
     } catch (error) {
+      if (!isCurrent()) return;
+      turnstileToken = '';
       console.error('Turnstile failed to load:', error);
-      setStatus('Human verification could not load. Please try again.', 'error');
+      setStatus('Human verification could not load. Close and reopen this form to retry.', 'error');
+    } finally {
+      if (renderingGeneration === generation) renderingGeneration = null;
     }
   };
 
@@ -254,9 +329,6 @@
     if (sendBtn) {
       sendBtn.disabled = false;
       sendBtn.textContent = 'Send Message';
-    }
-    if (window.turnstile && turnstileWidgetId !== null) {
-      window.turnstile.reset(turnstileWidgetId);
     }
   };
 
@@ -273,6 +345,7 @@
   };
 
   const close = () => {
+    removeTurnstile();
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('developer-modal-open');
@@ -360,8 +433,9 @@
 
   // Keep developer-supported media inside the Mark Lynx player.
   // Hide (rather than close/reset) the Developer overlay while media is open,
-  // then restore the exact existing Developer state when the media modal closes.
+  // then restore the existing form state with fresh verification when the media modal closes.
   const suspendForMedia = () => {
+    removeTurnstile();
     developerMediaSuspended = true;
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
@@ -375,6 +449,7 @@
     document.body.classList.add('developer-modal-open');
     if (closeBtn) closeBtn.focus();
     scheduleDesktopClose();
+    renderTurnstile();
   };
 
   // Mobile browsers can lose the media modal's JavaScript close callback while
@@ -436,6 +511,7 @@
   if (form) {
     form.addEventListener('submit', async event => {
       event.preventDefault();
+      if (submitting || submissionSucceeded || !overlay.classList.contains('open')) return;
       setStatus('');
 
       if (!form.reportValidity()) return;
@@ -466,6 +542,8 @@
         turnstileToken
       };
 
+      submitting = true;
+      turnstileToken = '';
       sendBtn.disabled = true;
       sendBtn.textContent = 'Sending…';
       setStatus('Sending your message…', 'sending');
@@ -482,7 +560,7 @@
         if (!result.ok) throw new Error(result.message || 'Message could not be sent.');
 
         submissionSucceeded = true;
-        turnstileToken = '';
+        removeTurnstile();
         setStatus('');
         if (formStage) formStage.hidden = true;
         if (successPanel) successPanel.hidden = false;
@@ -492,10 +570,11 @@
       } catch (error) {
         console.error('Developer contact submission failed:', error);
         setStatus(error.message || 'Your message could not be sent. Please try again.', 'error');
-        turnstileToken = '';
-        if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+        removeTurnstile();
       } finally {
+        submitting = false;
         if (!submissionSucceeded) {
+          renderTurnstile();
           sendBtn.disabled = false;
           sendBtn.textContent = 'Send Message';
         }
