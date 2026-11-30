@@ -25,12 +25,55 @@
   var copyBtn=document.createElement('button');
   copyBtn.type='button';copyBtn.textContent='Copy';copyBtn.style.cssText=btn.style.cssText;
   head.insertBefore(copyBtn,btn);
+  // TEST-only Turnstile trace: bounded, local, no tokens, form values, widget IDs or full remote URLs.
+  var cfEvents=[], cfCounts=Object.create(null), cfLastState='', cfStarted=performance.now();
+  var cfOwners=['developer','suggest','page'];
+  var cfTypes=['api-request','api-already-ready','api-existing-script','api-load','api-error','render-request','render-start','render-return','verified','expired','widget-error','render-or-load-failed','open','close','submit-check','submit-success','submit-failed','reset','media-suspend','media-restore','state','resource','resource-error','parent-csp','visibility'];
+  function cfRecord(owner,event,detail){
+    if(cfOwners.indexOf(owner)<0||cfTypes.indexOf(event)<0)return;
+    var safe='';
+    if(typeof detail==='boolean')safe=String(detail);
+    else if(event==='widget-error'&&/^\d{1,9}$/.test(String(detail)))safe=String(detail);
+    else if(owner==='page'&&typeof detail==='string')safe=detail.slice(0,450);
+    var key=owner+'/'+event;cfCounts[key]=(cfCounts[key]||0)+1;
+    cfEvents.push(Math.round(performance.now()-cfStarted)+'ms '+key+(safe?' '+safe:''));
+    if(cfEvents.length>80)cfEvents.shift();
+  }
+  window.mlTurnstileTrace=function(owner,event,detail){
+    if(owner==='developer'||owner==='suggest')cfRecord(owner,event,detail);
+  };
+  function cfHost(url){try{return new URL(url,location.href).hostname==='challenges.cloudflare.com';}catch(_){return false;}}
+  function cfState(){
+    function form(prefix,overlayId){
+      var overlay=document.getElementById(overlayId), mount=document.getElementById(prefix+'Turnstile'), stage=document.getElementById(prefix+'FormStage'), success=document.getElementById(prefix+'SuccessPanel');
+      return (overlay?(overlay.classList.contains('open')?'open':'closed'):'missing')+' frames='+(mount?mount.querySelectorAll('iframe').length:0)+' stage='+(stage?(stage.hidden?'hidden':'shown'):'missing')+' success='+(success?!success.hidden:false);
+    }
+    return 'api='+!!window.turnstile+' scripts='+document.querySelectorAll('script[data-marklynx-turnstile]').length+' Developer: '+form('developer','developerShowcaseOverlay')+' | Suggest: '+form('suggestGame','suggestGameOverlay');
+  }
+  function cfSample(){var state=cfState();if(state!==cfLastState){cfLastState=state;cfRecord('page','state',state);}}
+  if(typeof PerformanceObserver==='function'){
+    try{new PerformanceObserver(function(list){list.getEntries().forEach(function(entry){if(cfHost(entry.name))cfRecord('page','resource','type='+entry.initiatorType+' duration='+Math.round(entry.duration)+'ms');});}).observe({type:'resource',buffered:true});}catch(_){}
+  }
+  window.addEventListener('error',function(e){var t=e.target;if(t&&cfHost(t.src||''))cfRecord('page','resource-error',t.tagName||'resource');},true);
+  document.addEventListener('securitypolicyviolation',function(e){
+    var blocked=e.blockedURI||'';
+    if(cfHost(blocked)||blocked==='data'||blocked.indexOf('data:')===0)cfRecord('page','parent-csp',String(e.effectiveDirective||'unknown')+' blocked='+(cfHost(blocked)?'Cloudflare':'data:'));
+  });
+  document.addEventListener('visibilitychange',function(){cfRecord('page','visibility',document.visibilityState);});
+  // Watch only the two widget containers and their ancestors' visibility via periodic snapshots.
+  // This is read-only; no iframe contents, API hooks, retry/reset/remove, or security overrides.
+  setInterval(cfSample,500);
+  function turnstileReport(){
+    cfSample();return 'TURNSTILE TRACE (parent page only; last 80 events)\n'+cfLastState+'\nCounts: '+JSON.stringify(cfCounts)+'\n'+(cfEvents.join('\n')||'No events');
+  }
+
   function capture(reason){
     var root=document.documentElement; label.textContent='YouTube TEST · '+(matchMedia('(orientation: portrait)').matches?'PORTRAIT':'LANDSCAPE');
     var lines=['YouTube TEST GRID OVERLAYS ('+reason+') t='+Math.round(performance.now())+'ms',
       'viewport='+innerWidth+'x'+innerHeight+' '+(matchMedia('(orientation:portrait)').matches?'P':'L')+
       ' seasonal='+root.getAttribute('data-seasonal-theme')+' theme='+root.getAttribute('data-theme')];
 
+    lines.push(turnstileReport());
     lines.push('CHRISTMAS CSS fingerprint='+getComputedStyle(root).getPropertyValue('--ml-christmas-test-revision').trim());
     lines.push('SANTA: '+(typeof window.mlChristmasSantaDiagnostics==='function'?JSON.stringify(window.mlChristmasSantaDiagnostics()):'scheduler not loaded'));
     lines.push('TRAIN: '+(typeof window.mlChristmasTrainDiagnostics==='function'?JSON.stringify(window.mlChristmasTrainDiagnostics()):'not loaded'));

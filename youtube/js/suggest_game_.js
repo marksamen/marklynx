@@ -24,10 +24,16 @@
     status.className = `suggest-form-status${type ? ` ${type}` : ''}`;
   };
 
+  // Optional TEST diagnostics; no verification or submission behavior is changed.
+  const traceTurnstile = (event, detail) => {
+    try { window.mlTurnstileTrace?.('suggest', event, detail); } catch (_) {}
+  };
   const loadTurnstile = () => new Promise((resolve, reject) => {
-    if (window.turnstile) return resolve();
+    traceTurnstile('api-request');
+    if (window.turnstile) { traceTurnstile('api-already-ready'); return resolve(); }
     const existing = document.querySelector('script[data-marklynx-turnstile]');
     if (existing) {
+      traceTurnstile('api-existing-script');
       existing.addEventListener('load', resolve, { once:true });
       existing.addEventListener('error', reject, { once:true });
       return;
@@ -37,24 +43,28 @@
     script.async = true;
     script.defer = true;
     script.dataset.marklynxTurnstile = '1';
-    script.onload = resolve;
-    script.onerror = reject;
+    script.onload = event => { traceTurnstile('api-load'); resolve(event); };
+    script.onerror = event => { traceTurnstile('api-error'); reject(event); };
     document.head.appendChild(script);
   });
 
   const renderTurnstile = async () => {
+    traceTurnstile('render-request', turnstileWidgetId !== null);
     if (!turnstileMount || turnstileWidgetId !== null) return;
     try {
       await loadTurnstile();
+      traceTurnstile('render-start');
       turnstileWidgetId = window.turnstile.render(turnstileMount, {
         sitekey: TURNSTILE_SITE_KEY,
         theme: 'dark',
         action: 'suggest_game',
-        callback: token => { turnstileToken = token; setStatus(''); },
-        'expired-callback': () => { turnstileToken = ''; },
-        'error-callback': () => { turnstileToken = ''; setStatus('Human verification could not load. Please try again.', 'error'); }
+        callback: token => { traceTurnstile('verified', !!token); turnstileToken = token; setStatus(''); },
+        'expired-callback': () => { traceTurnstile('expired'); turnstileToken = ''; },
+        'error-callback': code => { traceTurnstile('widget-error', code); turnstileToken = ''; setStatus('Human verification could not load. Please try again.', 'error'); }
       });
+      traceTurnstile('render-return', turnstileWidgetId !== null);
     } catch (error) {
+      traceTurnstile('render-or-load-failed');
       console.error('Suggest A Game Turnstile failed to load:', error);
       setStatus('Human verification could not load. Please try again.', 'error');
     }
@@ -71,10 +81,11 @@
     successPanel.hidden = true;
     sendBtn.disabled = false;
     sendBtn.textContent = 'Submit Suggestion';
-    if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+    if (window.turnstile && turnstileWidgetId !== null) (traceTurnstile('reset'), window.turnstile.reset(turnstileWidgetId));
   };
 
   const open = () => {
+    traceTurnstile('open', !!turnstileToken);
     lastFocus = document.activeElement;
     reset();
     overlay.classList.add('open');
@@ -85,6 +96,7 @@
     renderTurnstile();
   };
   const close = () => {
+    traceTurnstile('close', !!turnstileToken);
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden','true');
     document.body.classList.remove('suggest-modal-open');
@@ -153,6 +165,7 @@
       setStatus('Please select at least one platform.', 'error');
       return;
     }
+    traceTurnstile('submit-check', !!turnstileToken);
     if (!turnstileToken) {
       setStatus('Please complete the human verification first.', 'error');
       return;
@@ -187,6 +200,7 @@
 
       submitting = false;
       submissionSucceeded = true;
+        traceTurnstile('submit-success');
       turnstileToken = '';
       setStatus('');
       formStage.hidden = true;
@@ -199,11 +213,12 @@
         panel.scrollTop = 0;
       }
     } catch (error) {
-      console.error('Suggest A Game submission failed:', error);
+      traceTurnstile('submit-failed');
+        console.error('Suggest A Game submission failed:', error);
       submitting = false;
       setStatus(error.message || 'Your suggestion could not be received. Please try again.', 'error');
       turnstileToken = '';
-      if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+      if (window.turnstile && turnstileWidgetId !== null) (traceTurnstile('reset'), window.turnstile.reset(turnstileWidgetId));
       sendBtn.disabled = false;
       sendBtn.textContent = 'Submit Suggestion';
     }
