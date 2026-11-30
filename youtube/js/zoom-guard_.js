@@ -7,7 +7,7 @@
   var vv = window.visualViewport;
   var meta = document.querySelector('meta[name="viewport"]');
   var originalMeta = meta ? meta.getAttribute('content') : '';
-  var stats = window.__mlZoomSnapRev04 = {
+  var stats = window.__mlZoomSnapStats = {
     loaded: true, baseline: vv ? vv.scale : 1,
     fingers: 0, multiTouchSeen: false, gestureActive: false,
     detected: 0, attempts: 0, successes: 0, failures: 0,

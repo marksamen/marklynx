@@ -332,7 +332,7 @@
       window.SITE_TOTAL_VIDEOS = totalVideos;
 
       await loadScript('js/youtube_.js?v=95f00447');
-      await loadScript('js/site_.js?v=18c281cc');
+      await loadScript('js/site_.js?v=f1b6d78d');
       await loadScript('js/mobile-filter-popup_.js?v=be2f463f');
       await loadScript('js/developer_.js?v=3f88b32a');
       await loadScript('js/recent_.js?v=027edd29');

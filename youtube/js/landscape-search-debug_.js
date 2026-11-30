@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const ID = 'rev25-landscape-debug';
+  const ID = 'landscape-search-debug';
   let panel = null, peakTop = 0, peakLeft = 0, peakScale = 0, peakMinH = Infinity;
 
   function install() {
