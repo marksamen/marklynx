@@ -193,6 +193,7 @@
   let turnstileWidgetId = null;
   let lastFocus = null;
   let submissionSucceeded = false;
+  let submitting = false;
   let developerMediaSuspended = false;
 
   const setStatus = (message, type = '') => {
@@ -205,51 +206,136 @@
   const traceTurnstile = (event, detail) => {
     try { window.mlTurnstileTrace?.('developer', event, detail); } catch (_) {}
   };
-  const loadTurnstile = () => new Promise((resolve, reject) => {
+  const loadTurnstile = () => {
     traceTurnstile('api-request');
-    if (window.turnstile) { traceTurnstile('api-already-ready'); return resolve(); }
-    const existing = document.querySelector('script[data-marklynx-turnstile]');
-    if (existing) {
-      traceTurnstile('api-existing-script');
-      existing.addEventListener('load', resolve, { once: true });
-      existing.addEventListener('error', reject, { once: true });
-      return;
+    if (typeof window.turnstile?.render === 'function') {
+      traceTurnstile('api-already-ready');
+      return Promise.resolve();
     }
+    if (window.mlTurnstileLoadPromise) {
+      traceTurnstile('api-existing-script');
+      return window.mlTurnstileLoadPromise;
+    }
+    // Recover from an orphaned or failed script left by a previous attempt.
+    document.querySelector('script[data-marklynx-turnstile]')?.remove();
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     script.async = true;
     script.defer = true;
     script.dataset.marklynxTurnstile = '1';
-    script.onload = event => { traceTurnstile('api-load'); resolve(event); };
-    script.onerror = event => { traceTurnstile('api-error'); reject(event); };
-    document.head.appendChild(script);
-  });
+    const pending = new Promise((resolve, reject) => {
+      const finish = (failure) => {
+        clearTimeout(timer);
+        script.onload = script.onerror = null;
+        if (failure) {
+          script.remove();
+          reject(new Error(failure));
+        } else resolve();
+      };
+      const timer = setTimeout(() => {
+        traceTurnstile('api-timeout');
+        finish('Verification API load timed out');
+      }, 20000);
+      script.onload = () => {
+        if (typeof window.turnstile?.render === 'function') {
+          traceTurnstile('api-load');
+          finish();
+        } else {
+          traceTurnstile('api-error');
+          finish('Verification API unavailable');
+        }
+      };
+      script.onerror = () => {
+        traceTurnstile('api-error');
+        finish('Verification API could not load');
+      };
+      try { document.head.appendChild(script); }
+      catch (_) { traceTurnstile('api-error'); finish('Verification script could not be attached'); }
+    });
+    const shared = pending.finally(() => {
+      if (window.mlTurnstileLoadPromise === shared) delete window.mlTurnstileLoadPromise;
+    });
+    window.mlTurnstileLoadPromise = shared;
+    return shared;
+  };
 
+  let verificationGeneration = 0;
+  let widgetGeneration = -1;
+  let renderingGeneration = null;
+  const verificationVisible = () => overlay.classList.contains('open') && !submissionSucceeded && !submitting;
+  const removeTurnstile = () => {
+    verificationGeneration++;
+    renderingGeneration = null;
+    turnstileToken = '';
+    if (turnstileWidgetId === null) return true;
+    try {
+      window.turnstile.remove(turnstileWidgetId);
+      turnstileWidgetId = null;
+      widgetGeneration = -1;
+      traceTurnstile('removed');
+      return true;
+    } catch (_) {
+      traceTurnstile('remove-failed');
+      // Do not create another widget if the existing widget could not be removed.
+      return false;
+    }
+  };
   const renderTurnstile = async () => {
     traceTurnstile('render-request', turnstileWidgetId !== null);
-    if (!turnstileMount || turnstileWidgetId !== null) return;
+    if (!turnstileMount || !verificationVisible() || renderingGeneration !== null) return;
+    if (turnstileWidgetId !== null) {
+      if (widgetGeneration === verificationGeneration) return;
+      if (!removeTurnstile()) {
+        setStatus('Human verification could not restart. Please refresh this page and try again.', 'error');
+        return;
+      }
+    }
+    const generation = verificationGeneration;
+    renderingGeneration = generation;
+    const isCurrent = () => generation === verificationGeneration && verificationVisible();
     try {
       await loadTurnstile();
+      if (!isCurrent()) { traceTurnstile('render-cancelled'); return; }
       traceTurnstile('render-start');
       turnstileWidgetId = window.turnstile.render(turnstileMount, {
         sitekey: TURNSTILE_SITE_KEY,
         theme: 'dark',
         action: 'developer_contact',
         callback: token => {
-          traceTurnstile('verified', !!token); turnstileToken = token;
+          if (!isCurrent()) return;
+          traceTurnstile('verified', !!token);
+          turnstileToken = token;
           setStatus('');
         },
-        'expired-callback': () => { traceTurnstile('expired'); turnstileToken = ''; },
-        'error-callback': code => { traceTurnstile('widget-error', code);
+        'expired-callback': () => {
+          if (!isCurrent()) return;
+          traceTurnstile('expired');
           turnstileToken = '';
-          setStatus('Human verification could not load. Please try again.', 'error');
+          setStatus('Human verification expired. Please complete it again.', 'error');
+        },
+        'timeout-callback': () => {
+          if (!isCurrent()) return;
+          traceTurnstile('widget-timeout');
+          turnstileToken = '';
+          setStatus('Human verification timed out. Please try again or reopen this form.', 'error');
+        },
+        'error-callback': code => {
+          if (!isCurrent()) return;
+          traceTurnstile('widget-error', code);
+          turnstileToken = '';
+          setStatus('Human verification could not load. Please try again or reopen this form.', 'error');
         }
       });
+      widgetGeneration = generation;
       traceTurnstile('render-return', turnstileWidgetId !== null);
     } catch (error) {
+      if (!isCurrent()) return;
+      turnstileToken = '';
       traceTurnstile('render-or-load-failed');
       console.error('Turnstile failed to load:', error);
-      setStatus('Human verification could not load. Please try again.', 'error');
+      setStatus('Human verification could not load. Close and reopen this form to retry.', 'error');
+    } finally {
+      if (renderingGeneration === generation) renderingGeneration = null;
     }
   };
 
@@ -264,9 +350,6 @@
     if (sendBtn) {
       sendBtn.disabled = false;
       sendBtn.textContent = 'Send Message';
-    }
-    if (window.turnstile && turnstileWidgetId !== null) {
-      (traceTurnstile('reset'), window.turnstile.reset(turnstileWidgetId));
     }
   };
 
@@ -285,6 +368,7 @@
 
   const close = () => {
     traceTurnstile('close', !!turnstileToken);
+    removeTurnstile();
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('developer-modal-open');
@@ -372,9 +456,10 @@
 
   // Keep developer-supported media inside the Mark Lynx player.
   // Hide (rather than close/reset) the Developer overlay while media is open,
-  // then restore the exact existing Developer state when the media modal closes.
+  // then restore the existing form state with fresh verification when the media modal closes.
   const suspendForMedia = () => {
     traceTurnstile('media-suspend');
+    removeTurnstile();
     developerMediaSuspended = true;
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
@@ -389,6 +474,7 @@
     document.body.classList.add('developer-modal-open');
     if (closeBtn) closeBtn.focus();
     scheduleDesktopClose();
+    renderTurnstile();
   };
 
   // Mobile browsers can lose the media modal's JavaScript close callback while
@@ -450,6 +536,7 @@
   if (form) {
     form.addEventListener('submit', async event => {
       event.preventDefault();
+      if (submitting || submissionSucceeded || !overlay.classList.contains('open')) return;
       setStatus('');
 
       if (!form.reportValidity()) return;
@@ -481,6 +568,8 @@
         turnstileToken
       };
 
+      submitting = true;
+      turnstileToken = '';
       sendBtn.disabled = true;
       sendBtn.textContent = 'Sending…';
       setStatus('Sending your message…', 'sending');
@@ -498,7 +587,7 @@
 
         submissionSucceeded = true;
         traceTurnstile('submit-success');
-        turnstileToken = '';
+        removeTurnstile();
         setStatus('');
         if (formStage) formStage.hidden = true;
         if (successPanel) successPanel.hidden = false;
@@ -509,10 +598,11 @@
         traceTurnstile('submit-failed');
         console.error('Developer contact submission failed:', error);
         setStatus(error.message || 'Your message could not be sent. Please try again.', 'error');
-        turnstileToken = '';
-        if (window.turnstile && turnstileWidgetId !== null) (traceTurnstile('reset'), window.turnstile.reset(turnstileWidgetId));
+        removeTurnstile();
       } finally {
+        submitting = false;
         if (!submissionSucceeded) {
+          renderTurnstile();
           sendBtn.disabled = false;
           sendBtn.textContent = 'Send Message';
         }

@@ -3,7 +3,7 @@
   'use strict';
   if (document.getElementById('ml-recent-diag')) return;
   var diagnosticResource=document.currentScript?document.currentScript.src:'unknown';
-  var projectRevision='PRIORITY 1 BUG FIXES — REV03';
+  var projectRevision='AUTHENTICATION & CLOUDFLARE — REV02';
   var panel = document.createElement('div');
   panel.id = 'ml-recent-diag';
   panel.setAttribute('role', 'region');
@@ -65,7 +65,7 @@
   var cfEvents=[], cfCounts=Object.create(null), cfLastState='', cfStarted=performance.now();
   var cfOwners=['developer','suggest','page'];
   var cfRegistration={developer:'not observed',suggest:'not observed'};
-  var cfTypes=['api-request','api-already-ready','api-existing-script','api-load','api-error','render-request','render-start','render-return','verified','expired','widget-error','render-or-load-failed','open','close','submit-check','submit-success','submit-failed','reset','media-suspend','media-restore','state','resource','resource-error','parent-csp','visibility'];
+  var cfTypes=['api-request','api-already-ready','api-existing-script','api-load','api-error','api-timeout','render-request','render-start','render-return','verified','expired','widget-error','render-or-load-failed','render-cancelled','removed','remove-failed','widget-timeout','open','close','submit-check','submit-success','submit-failed','reset','media-suspend','media-restore','state','resource','resource-error','parent-csp','visibility'];
   function cfRecord(owner,event,detail){
     if(cfOwners.indexOf(owner)<0||cfTypes.indexOf(event)<0)return;
     var safe='';
@@ -73,6 +73,8 @@
     else if(event==='widget-error'&&/^\d{1,9}$/.test(String(detail)))safe=String(detail);
     else if(owner==='page'&&typeof detail==='string')safe=detail.slice(0,450);
     if(owner!=='page'&&event==='render-return')cfRegistration[owner]=detail===true?'returned':'not returned';
+    if(owner!=='page'&&event==='removed')cfRegistration[owner]='removed';
+    if(owner!=='page'&&event==='remove-failed')cfRegistration[owner]='remove failed';
     if(owner!=='page'&&event==='render-or-load-failed'&&cfRegistration[owner]!=='returned')cfRegistration[owner]='failed';
     var key=owner+'/'+event;cfCounts[key]=(cfCounts[key]||0)+1;
     cfEvents.push(Math.round(performance.now()-cfStarted)+'ms '+key+(safe?' '+safe:''));

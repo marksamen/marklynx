@@ -334,9 +334,9 @@
       await loadScript('js/youtube_.js?v=95f00447');
       await loadScript('js/site_.js?v=f1b6d78d');
       await loadScript('js/mobile-filter-popup_.js?v=be2f463f');
-      await loadScript('js/developer_.js?v=d9825454');
+      await loadScript('js/developer_.js?v=6b531c30');
       await loadScript('js/recent_.js?v=027edd29');
-      await loadScript('js/suggest_game_.js?v=b2328211');
+      await loadScript('js/suggest_game_.js?v=a22b0c62');
     } catch (error) {
       console.error('Modular site startup failed:', error);
       const empty = document.getElementById('emptyState');
