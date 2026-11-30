@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV05 — mobile theme-matched controls. */
+/* mobile theme-matched controls. */
 #mlMusicLaunch[hidden], #mlMusicPanel[hidden], #mlMusicPanel [hidden] { display:none!important; }
 #mlMusicLaunch, #mlMusicPanel { display:none; }
 @media (min-width:900px) and (min-height:501px) and (pointer:fine) {
@@ -101,7 +101,7 @@ html[data-seasonal-theme="christmas"][data-ml-music-dock] {scroll-padding-bottom
   #mlMusicPanel[data-layout="mobile"][data-collapsed="false"] #mlMusicStatus {grid-column:3;grid-row:2;text-align:right;}
 }
 
-/* REV07: credits share the existing track row; no additional dock row. */
+/* credits share the existing track row; no additional dock row. */
 #mlMusicPanel #mlMusicTrackRow {display:flex;align-items:center;gap:6px;min-width:0;}
 #mlMusicPanel #mlMusicTrack {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 #mlMusicPanel #mlMusicCredits {flex:none;color:inherit;font-size:11px;text-decoration:underline;white-space:nowrap;}
