@@ -1,4 +1,4 @@
-/* PROD REV01 — all six mobile filter popups. Desktop stays native. */
+                                                                      
 .ml-filter-popup-menu[hidden] { display: none !important; }
 @media (max-width: 900px), (orientation: landscape) and (max-height: 500px) {
   .toolbar-inner > .ml-filter-popup-anchor {
@@ -97,7 +97,7 @@
 .ml-filter-popup-option:focus-visible { outline: 2px solid var(--red); }
 .ml-filter-popup-group { padding: 8px 10px 3px; font-size: 11px; color: var(--text-dim); }
 
-/* TROPHY POINTS TEST REV10: persistent, non-interactive overflow indicator. */
+                                                                               
 .ml-filter-scroll-rail[hidden] { display: none !important; }
 .ml-filter-scroll-rail {
   position: fixed; z-index: 10001; width: 4px; border-radius: 4px;

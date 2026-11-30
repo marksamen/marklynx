@@ -1,7 +1,7 @@
-/* REV28 — test-only shared video modal geometry.
-   Keep REV25's approved removal of the obsolete title/X bar.
-   Desktop: make the playlist sidebar exactly the same height as the 16:9 video player.
-   The modal height is now determined by the player; the sidebar fills that height and scrolls internally. */
+                                                 
+                                                             
+                                                                                       
+                                                                                                             
 .video-modal-info {
   display: none;
 }
@@ -12,8 +12,8 @@
     display: block;
   }
 
-  /* REV46: reserve the right column only when the playlist sidebar is actually open.
-     Single videos keep the full modal width; playlist geometry remains unchanged. */
+                                                                                     
+                                                                                     
   .video-modal:has(.video-modal-sidebar[style*="display: block"]) {
     padding-right: 280px;
   }
@@ -33,9 +33,9 @@
   }
 }
 
-/* REV05 — TEST ONLY: restore a standalone close control without restoring
-   the obsolete title/info bar. The existing close button remains wired to
-   the shared closeVideoModal() path (click / backdrop / Escape). */
+                                                                          
+                                                                          
+                                                                    
 .video-modal {
   position: relative;
 }

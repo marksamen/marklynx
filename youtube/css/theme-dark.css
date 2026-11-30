@@ -1,6 +1,6 @@
-/* Dark visual facelift — REV18 TEST
-   Dark-only paint layer. No geometry, sizing, positioning, markup, or renderer rules.
-   Banner intentionally remains unchanged for the separate banner stage. */
+                                    
+                                                                                      
+                                                                           
 
 html[data-theme="dark"] body {
   background:#080808;
@@ -32,14 +32,14 @@ html[data-theme="dark"] .recent-uploads-grid.list-mode .recent-upload-card:hover
   background:#181212;
 }
 
-/* REV25 — matched banner artwork TEST only. Visual source swap only; no layout/geometry changes. */
+                                                                                                    
 html[data-theme="dark"] .banner-wrap img {
   content:url("../banner-dark.png");
 }
 
-/* REV27 — Dark banner integration corrections only.
-   Paint only: match the banner field to the Dark page and replace the
-   banner's red lower separator with the established Dark gray divider. */
+                                                    
+                                                                      
+                                                                          
 html[data-theme="dark"] .banner-wrap,
 html[data-theme="dark"] .banner-wrap::before {
   background:#080808;
@@ -48,9 +48,9 @@ html[data-theme="dark"] .banner-wrap::after {
   border-bottom-color:#1f1f1f;
 }
 
-/* REV30 — modern section-heading treatment.
-   Paint only: Recent Uploads and Game Guides keep their existing geometry,
-   responsive positioning, markup, and renderer behavior. */
+                                            
+                                                                           
+                                                            
 html[data-theme="dark"] .recent-uploads-head h2 {
   position:relative;
   color:#f2f2f0;
@@ -70,9 +70,9 @@ html[data-theme="dark"] .recent-uploads-head h2::after {
   pointer-events:none;
 }
 
-/* REV31 — mobile portrait Game Guides alignment correction only.
-   Match the established 14px portrait content inset used by Recent Uploads.
-   Recent, desktop, and landscape remain untouched. */
+                                                                 
+                                                                            
+                                                      
 @media (orientation:portrait) and (max-width:700px) {
   html[data-theme="dark"] .game-guides-section {
     padding-left:14px;

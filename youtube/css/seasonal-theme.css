@@ -1,4 +1,4 @@
-/* SEASONAL PROD REV02 — header and banner surround ONLY.
+/* header and banner surround ONLY.
    No banner geometry, images, body palette, controls, cards, or layout changes.
    All paint requires Admin's halloween flag; no effect when OFF. */
 html[data-seasonal-theme="halloween"][data-theme="bright"] .site-preferences,
@@ -26,9 +26,9 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] .site-preferences-inner
 html[data-seasonal-theme="halloween"][data-theme="bright"] .banner-wrap::after { border-bottom-color:#622477; }
 html[data-seasonal-theme="halloween"][data-theme="dark"] .banner-wrap::after { border-bottom-color:#ed912a; }
 
-/* REV04: reintroduce the previously approved Halloween DARK palette only.
-   Source: isolated REV08 dark rules. No banner geometry/artwork or extra lines.
-   Bright styling below the header/banner remains unchanged from REV02. */
+/* reintroduce the previously approved Halloween DARK palette only.
+   Source: isolated previous dark rules. No banner geometry/artwork or extra lines.
+   Bright styling below the header/banner remains unchanged from previous. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] {
   --bg:#180d23;
   --bg-raised:#271432;
@@ -91,7 +91,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] #resultsGrid .card-meta
   color:#ffb45d!important;
 }
 
-/* REV05: Dark-only banner surround paint correction.
+/* Dark-only banner surround paint correction.
    Use the existing banner wrapper and its existing top pseudo-element.
    No new elements, overlays, separators, dimensions, or image adjustments.
    A background shorthand resets all layers inherited from earlier themes. */
@@ -100,7 +100,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] .banner-wrap::before {
   background:#180d23!important;
 }
 
-/* REV06 — Halloween DARK only: existing header, language, What's New,
+/* Halloween DARK only: existing header, language, What's New,
    Developer and Suggest surfaces. No banner geometry or generic selectors. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] .site-preferences {
   background:#180d23;
@@ -166,7 +166,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] .wn-tabs button[aria-se
 }
 
 
-/* REV07 — Halloween Dark ONLY. Match the established orange controls,
+/* Halloween Dark ONLY. Match the established orange controls,
    and bring Developer's contact section in line with Suggest's form. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] #siteLanguageControl #siteLanguageSelect {
   background:#e88424!important;
@@ -193,7 +193,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] .subscribe-strip-inner 
 html[data-seasonal-theme="halloween"][data-theme="dark"] .subscribe-strip-inner > .developer-showcase-btn {
   color:#fff!important;
 }
-/* Existing Developer contact block was omitted in REV06; Suggest's
+/* Existing Developer contact block was omitted in previous; Suggest's
    matching .suggest-game-form already has the intended purple surface. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] .developer-contact {
   background:#30183b;
@@ -210,7 +210,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] .developer-card:hover {
   border-color:#e88424;
 }
 
-/* REV08: Halloween Dark orange controls use near-black text instead of white.
+/* Halloween Dark orange controls use near-black text instead of white.
    Paint only: no backgrounds, dimensions, layout or other theme changes. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] #siteLanguageControl #siteLanguageSelect,
 html[data-seasonal-theme="halloween"][data-theme="dark"] .subscribe-strip-inner > #whatsNewPublicBtn,
@@ -231,7 +231,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] .view-toggle button.act
   color:#151015!important;
 }
 
-/* REV09: Halloween Dark only — black YouTube action icon and unread dot.
+/* Halloween Dark only — black YouTube action icon and unread dot.
    Preserve icon geometry and unread visibility logic. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] .subscribe-strip-inner > .youtube-subscribe-btn svg {
   fill:#151015!important;
@@ -240,7 +240,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] .wn-dot {
   background:#151015!important;
 }
 
-/* REV10: Halloween Dark ONLY — section heading lettering, not game titles.
+/* Halloween Dark ONLY — section heading lettering, not game titles.
    Preserve existing heading layout, pseudo-element underline, and game data. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] .recent-uploads-head h2,
 html[data-seasonal-theme="halloween"][data-theme="dark"] .game-guides-section .game-guides-head h2 {
@@ -249,7 +249,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] .game-guides-section .g
 }
 
 
-/* REV11 — Halloween BRIGHT counterpart to approved Dark REV10.
+/* Halloween BRIGHT counterpart to approved Dark previous.
    Only applies while Admin's Halloween flag and Bright mode are BOTH active.
    Paint only. Leave banners, layout, game cards, badges, titles and video UI alone. */
 html[data-seasonal-theme="halloween"][data-theme="bright"] {
@@ -381,7 +381,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] .developer-card:hover
   border-color:#30143f!important;
 }
 
-/* REV12 — Halloween Bright only: unread dot and Grid/List visibility.
+/* Halloween Bright only: unread dot and Grid/List visibility.
    Preserve existing active-state behavior, sizing and layout. */
 html[data-seasonal-theme="halloween"][data-theme="bright"] .wn-dot {
   background:#f39827!important;
@@ -403,7 +403,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] .view-toggle button:n
   color:#ffcf85!important;
 }
 
-/* REV13 — Halloween DARK only: game titles and metadata paint.
+/* Halloween DARK only: game titles and metadata paint.
    Keep layout, values, completion-type meanings, quality badges, and Bright untouched. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] :is(#resultsList .list-name, #resultsGrid .card-title, .recent-uploads-grid .recent-upload-title) {
   color:#ffac40!important;
@@ -428,7 +428,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] :is(#resultsList .list-
   color:#d5a9e4;
 }
 
-/* REV14 — Halloween DARK LIST ONLY. Recent metadata and Recent/Normal platform
+/* Halloween DARK LIST ONLY. Recent metadata and Recent/Normal platform
    paint. No JS changes, no GRID changes, no Text Guide/Developer badges. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] .recent-uploads-grid.list-mode :is(.recent-upload-meta.type, .recent-upload-meta.time, .recent-upload-meta.diff) {
   background:#4c245b!important;
@@ -446,7 +446,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] #resultsList .list-row 
   color:#d5a9e4!important;
 }
 
-/* REV15 — Halloween DARK GRID ONLY. Match approved REV14 LIST colors.
+/* Halloween DARK GRID ONLY. Match approved previous LIST colors.
    Metadata, Recent platform, Normal platform; preserve geometry and all special badges.
    No Recent JS modifications. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] .recent-uploads-grid.grid-mode :is(.recent-upload-meta.type, .recent-upload-meta.time, .recent-upload-meta.diff) {
@@ -471,14 +471,14 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] #resultsGrid .card .gri
   color:#d5a9e4!important;
 }
 
-/* REV16 — Halloween DARK Recent GRID card background only.
+/* Halloween DARK Recent GRID card background only.
    Blend with the existing page background; no layout, spacing, or JS changes. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] .recent-uploads-grid.grid-mode .recent-upload-card,
 html[data-seasonal-theme="halloween"][data-theme="dark"] .recent-uploads-grid.grid-mode .recent-upload-card:hover {
   background-color:#180d23!important;
 }
 
-/* REV17 — Halloween BRIGHT game-area counterpart to approved Dark REV16.
+/* Halloween BRIGHT game-area counterpart to approved Dark previous.
    Visual paint only. Scope: Recent + Normal, LIST + GRID.
    Preserve layouts, JS, special Text Guide/Developer Provided badges and Dark. */
 /* Game titles: deep purple against orange page and neutral card surfaces. */
@@ -544,7 +544,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] .recent-uploads-grid.
   background-color:#ef9a32!important;
 }
 
-/* REV18/REV19 — Halloween BRIGHT background paint only.
+/* Halloween BRIGHT background paint only.
    Recent LIST and Normal LIST rows, Normal GRID cards.
    Preserve Recent GRID, layout, metadata, badges, titles and special flags. */
 html[data-seasonal-theme="halloween"][data-theme="bright"] .recent-uploads-grid.list-mode .recent-upload-card,
@@ -558,7 +558,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #resultsGrid .card:ho
   background:#f8b65f!important;
 }
 
-/* REV20 — Halloween BRIGHT LIST separators only.
+/* Halloween BRIGHT LIST separators only.
    Existing 1px flex gap is colored by the list container background.
    Change the container background and its existing outer border, without
    altering geometry, row backgrounds, or GRID. */
@@ -568,7 +568,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #resultsList {
   border-color:#704179!important;
 }
 
-/* REV21 — Halloween BRIGHT mobile action buttons only.
+/* Halloween BRIGHT mobile action buttons only.
    Reinforce the approved desktop purple/orange paint on touch/mobile viewports.
    No geometry, layout, Dark-mode or non-seasonal changes. */
 @media (max-width: 700px), (pointer: coarse) {
@@ -592,7 +592,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #resultsList {
   }
 }
 
-/* REV24: Halloween Bright mobile popup trigger PAINT ONLY.
+/* Halloween Bright mobile popup trigger PAINT ONLY.
    These are visible replacement buttons for the six native select controls.
    Keep native selects, popup sizing, click/keyboard behavior and existing mobile fixes unchanged. */
 @media (max-width: 900px), (orientation: landscape) and (max-height: 500px) {
@@ -605,7 +605,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #resultsList {
   }
 }
 
-/* REV25 — Halloween Recent Uploads Gamerscore PAINT ONLY.
+/* Halloween Recent Uploads Gamerscore PAINT ONLY.
    Recent uses .recent-upload-meta.gs, not Normal .list-col.gs/.gs-pill.
    Keep all historical desktop/mobile LIST/GRID sizing, positioning, display,
    and completion-type badge rules intact. Do not modify recent_.js.
@@ -630,7 +630,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"]
   color:inherit!important;
 }
 
-/* REV26 — Halloween-only scrollbars and noninteractive decorations.
+/* Halloween-only scrollbars and noninteractive decorations.
    DO NOT edit historical mobile filter, LIST/GRID or Recent fixes.
    Firefox uses scrollbar-color; Chromium/WebKit use ::-webkit-scrollbar.
    iOS Safari may retain OS-controlled overlay scroll indicators. */
@@ -661,7 +661,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] #ml-halloween-fx .ml-ha
 #ml-halloween-fx .ml-halloween-bat {position:absolute;left:calc(-1 * clamp(76px, 4.4vw, 190px));top:0;width:clamp(76px, 4.4vw, 190px);height:auto;aspect-ratio:48 / 28;will-change:transform,opacity;opacity:0}
 #ml-halloween-fx .ml-halloween-bat.fly {animation:ml-halloween-bat-fly 5.8s linear forwards}
 
-/* REV28: independent SVG wing flap. Container flight remains unchanged.
+/* independent SVG wing flap. Container flight remains unchanged.
    Scoped to the Halloween overlay; never affects game cards or mobile controls. */
 #ml-halloween-fx .ml-bat-wing-left,
 #ml-halloween-fx .ml-bat-wing-right {transform-box:view-box;will-change:transform}
@@ -683,7 +683,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] #ml-halloween-fx .ml-ha
 @media(prefers-reduced-motion:reduce){#ml-halloween-fx .ml-halloween-bat {animation:none!important;display:none} #ml-halloween-fx .ml-bat-wing-left,#ml-halloween-fx .ml-bat-wing-right {animation:none!important}}
 
 
-/* REV34: Halloween-only hanging spiders and side-peeking ghosts.
+/* Halloween-only hanging spiders and side-peeking ghosts.
    Noninteractive, contained overlay. No layout or filter changes. */
 #ml-halloween-fx .ml-halloween-spider-hang {position:absolute;top:0;width:74px;height:210px;transform-origin:50% 0;animation:ml-spider-sway 6.4s ease-in-out infinite alternate;color:#291333;opacity:.84}
 #ml-halloween-fx .ml-halloween-spider-hang.left {left:clamp(100px,11vw,310px)}
@@ -709,11 +709,11 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #ml-halloween-fx .ml-
 }
 @media(prefers-reduced-motion:reduce){#ml-halloween-fx .ml-halloween-spider-hang{animation:none!important}#ml-halloween-fx .ml-halloween-ghost{display:none!important}}
 
-/* REV36: thread height is controlled by the independent spider climb animation.
+/* thread height is controlled by the independent spider climb animation.
    Existing left/right sway, body SVG and ghost/bat styling remain unchanged. */
 #ml-halloween-fx .ml-halloween-spider-thread {will-change:height}
 
-/* REV38: independent articulated eight-leg gait. No changes to climb geometry,
+/* independent articulated eight-leg gait. No changes to climb geometry,
    scroll steering, body sway, or other Halloween decorations. */
 #ml-halloween-fx .ml-spider-leg {transform-box:view-box;transform-origin:40px 44px;animation-duration:var(--ml-spider-step-period,1.45s);animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
 #ml-halloween-fx .ml-spider-leg-a {animation-name:ml-spider-leg-a}
@@ -724,7 +724,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #ml-halloween-fx .ml-
 @keyframes ml-spider-leg-b {from{transform:rotate(8deg)}to{transform:rotate(-6deg)}}
 @media(prefers-reduced-motion:reduce){#ml-halloween-fx .ml-spider-leg{animation:none!important}}
 
-/* REV40: Two silent jack-o'-lanterns, independently flickering at lower edges.
+/* Two silent jack-o'-lanterns, independently flickering at lower edges.
    Noninteractive; responsive and hidden on very short viewports via JS. */
 #ml-halloween-fx .ml-halloween-pumpkin {position:absolute;bottom:12px;width:clamp(62px,6.6vw,116px);height:auto;aspect-ratio:100/94;opacity:.94;filter:drop-shadow(0 0 12px rgba(255,118,14,.40));animation:ml-pumpkin-glow-left 4.9s ease-in-out infinite;pointer-events:none}
 #ml-halloween-fx .ml-halloween-pumpkin.left {left:clamp(5px,1vw,24px)}
@@ -738,7 +738,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #ml-halloween-fx .ml-
 @media(max-width:700px){#ml-halloween-fx .ml-halloween-pumpkin{width:42px;bottom:8px;opacity:.82}}
 @media(prefers-reduced-motion:reduce){#ml-halloween-fx .ml-halloween-pumpkin,#ml-halloween-fx .ml-pumpkin-light{animation:none!important}}
 
-/* REV42: Rolling full-width Halloween fog; soft cloud silhouettes and
+/* Rolling full-width Halloween fog; soft cloud silhouettes and
    visible purple haze in both Bright and Dark. Entirely decorative.
    Kept below controls with no pointer or touch interception. */
 #ml-halloween-fx .ml-halloween-fog {
@@ -772,7 +772,7 @@ html[data-seasonal-theme="halloween"][data-theme="dark"] #ml-halloween-fx .ml-fo
 @media(prefers-reduced-motion:reduce){#ml-halloween-fx .ml-fog-wisp{animation:none!important}}
 
 
-/* REV45: Double-size, high-contrast glowing green eyes with black slit pupils. */
+/* Double-size, high-contrast glowing green eyes with black slit pupils. */
 #ml-halloween-fx .ml-halloween-eyes {
   position:absolute;display:flex;gap:20px;align-items:center;
   width:140px;height:70px;justify-content:center;pointer-events:none;
@@ -803,7 +803,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #ml-halloween-fx .ml-
 @media(prefers-reduced-motion:reduce){#ml-halloween-fx .ml-halloween-eyes{display:none!important}}
 
 
-/* REV46: Only visible creatures accept pointer clicks/taps. The overlay,
+/* Only visible creatures accept pointer clicks/taps. The overlay,
    fog, cobwebs, spider threads and all empty space remain click-through. */
 #ml-halloween-fx .ml-halloween-ghost,
 #ml-halloween-fx .ml-halloween-bat,
@@ -818,7 +818,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #ml-halloween-fx .ml-
 #ml-halloween-fx .ml-halloween-spider-thread {pointer-events:none}
 #ml-halloween-fx .ml-halloween-spider-body {pointer-events:auto}
 
-/* REV48 — Halloween mobile What's New unread dot contrast ONLY.
+/* Halloween mobile What's New unread dot contrast ONLY.
    Keep mobile bell borderless, dot position/size, desktop, and unread logic unchanged. */
 @media (max-width:950px) and (pointer:coarse) {
   html[data-seasonal-theme="halloween"][data-theme="bright"] #whatsNewMobileBtn .wn-dot {
@@ -831,7 +831,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #ml-halloween-fx .ml-
   }
 }
 
-/* REV49: Mobile portrait creatures are visual-only; allow underlying site taps.
+/* Mobile portrait creatures are visual-only; allow underlying site taps.
    The existing automatic bat flyby audio is deliberately preserved. */
 @media (max-width:700px) and (orientation:portrait) and (pointer:coarse) {
   #ml-halloween-fx .ml-halloween-ghost,
@@ -841,7 +841,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #ml-halloween-fx .ml-
   #ml-halloween-fx .ml-halloween-pumpkin {pointer-events:none}
 }
 
-/* REV52: Halloween Bright modal form fields — readable cream, not purple.
+/* Halloween Bright modal form fields — readable cream, not purple.
    Scoped to visitor forms only; Dark and non-Halloween themes are unchanged. */
 html[data-seasonal-theme="halloween"][data-theme="bright"] .developer-contact-form input::placeholder,
 html[data-seasonal-theme="halloween"][data-theme="bright"] .developer-contact-form textarea::placeholder,
@@ -856,7 +856,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] .suggest-game-form te
   outline:2px solid #763177!important; outline-offset:1px;
 }
 
-/* PRIORITY-1 PROD REV01 — B3: Halloween Recent Trophy Points paint only.
+/* B3: Halloween Recent Trophy Points paint only.
    Match the existing Halloween Recent Gamerscore palette; retain TP label,
    geometry, dual-metric stack and all non-Halloween styles. */
 html[data-seasonal-theme="halloween"][data-theme="dark"]
@@ -872,7 +872,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"]
   color:#ffbe65!important;
 }
 
-/* PRIORITY-1 PROD REV01 — B3 owner-approved scope extension: Game Guides TP.
+/* B3 owner-approved scope extension: Game Guides TP.
    Explicit TP selectors override normal and portrait GRID TP paint.
    Retain GS/TP geometry and all other seasonal styling. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] #resultsGrid .gs-pill.guide-tp-pill,
@@ -888,7 +888,7 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #resultsList .list-co
   color:#ffbe65!important;
 }
 
-/* PRIORITY-1 PROD REV01 / B4: Halloween dropdown paint and desktop picker.
+/* / B4: Halloween dropdown paint and desktop picker.
    Keep native values, existing mobile filter behavior and other themes intact. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] {
   --ml-halloween-menu-bg:#30183b; --ml-halloween-menu-text:#ffbe65; --ml-halloween-menu-edge:#6d3e76;
@@ -931,7 +931,7 @@ html[data-seasonal-theme="halloween"] :is(.toolbar select,#siteLanguageSelect) o
   }
 }
 
-/* PRIORITY-1 PROD REV01 - Halloween dual GS/TP LIST badge correction.
+/* Halloween dual GS/TP LIST badge correction.
    The stack is layout-only, not a third painted badge. Preserve its geometry.
    Bright's ordinary GS child override must not leak into Halloween. */
 html[data-seasonal-theme="halloween"][data-theme] #resultsList .list-row > .list-col.gs.guide-list-points {
@@ -944,9 +944,9 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] #resultsList .list-ro
   color:#ffbe65!important;
 }
 
-/* PRIORITY-1 PROD REV01 / B5: Halloween feature badges and Dark seasonal badge
-   consistency. REV06 Dark matched existing Genre/Time/Difficulty palette for
-   feature badges; REV07 extends that same Dark palette to GS, TP and Completion
+/* / B5: Halloween feature badges and Dark seasonal badge
+   consistency. previous Dark matched existing Genre/Time/Difficulty palette for
+   feature badges; previous extends that same Dark palette to GS, TP and Completion
    badges across Recent and Game Guides. Approved Bright remains unchanged. Paint only. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] :is(#recentUploadsSection,#resultsGrid,#resultsList) :is(.kinect-badge,.text-guide-badge,.developer-provided-badge) {
   background:#4c245b!important;
@@ -971,7 +971,7 @@ html[data-seasonal-theme="halloween"][data-theme] :is(#recentUploadsSection,#res
 }
 
 
-/* PRIORITY-1 PROD REV01 — Halloween DARK seasonal badge consistency.
+/* Halloween DARK seasonal badge consistency.
    Owner approved seasonal-only consistency standard: all Halloween Dark badges
    now use the established purple/orange palette, including GS, TP and
    Completion Type, while Normal/Christmas remain unchanged. */
@@ -1045,7 +1045,7 @@ html[data-seasonal-theme="halloween"][data-theme] :is(#recentUploadsSection .rec
 }
 
 
-/* PRIORITY-1 PROD REV01 / V1: connect Halloween ribbons to their content.
+/* / V1: connect Halloween ribbons to their content.
    Adapt the approved Christmas frame geometry, not its palette. No art,
    renderer, card paint, or heading typography changes. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] {--ml-hw-panel-edge:#f39827;}
@@ -1092,7 +1092,7 @@ html[data-seasonal-theme="halloween"][data-theme] .game-guides-section + .contai
 }
 
 
-/* NORMAL-LANGUAGE PROD REV01 — approved Normal section presentation. */
+/* approved Normal section presentation. */
 html[data-seasonal-theme="none"][data-theme] {
   --ml-normal-frame-side:10px;
   --ml-normal-frame-corner:24px;
@@ -1220,10 +1220,10 @@ html[data-seasonal-theme="none"][data-theme] #recentUploadsSection .recent-uploa
   }
 }
 
-/* SEASONAL-GRID PROD REV01 - approved seasonal spacing, rails, count and Normal surface paint. */
+/* approved seasonal spacing, rails, count and Normal surface paint. */
 
 
-/* reuse owner-approved Normal REV12 GRID spacing
+/* reuse owner-approved Normal previous GRID spacing
    and overlay scales for Halloween and Christmas only. Preserve LIST,
    Normal, existing frames, seasonal paints and runtime. */
 @media (min-width:901px) and (hover:hover) and (pointer:fine) {
@@ -1324,8 +1324,8 @@ html[data-seasonal-theme="none"][data-theme="dark"] .site-preferences {
 }
 
 
-/* SEASONAL-HALLOWEEN-REFINEMENT PROD REV01 — Halloween panel perimeter only.
-   Normal REV07's nine-slice principle; slimmer rail/corner dimensions,
+/* Halloween panel perimeter only.
+   Normal previous's nine-slice principle; slimmer rail/corner dimensions,
    independent inline artwork. Keep existing ribbon art, palette and layout. */
 html[data-seasonal-theme="halloween"][data-theme] {
   --ml-hw-frame-corner:12px;
@@ -1390,7 +1390,7 @@ html[data-seasonal-theme="halloween"][data-theme] .game-guides-section .game-gui
 }
 
 
-/* SEASONAL-HALLOWEEN-REFINEMENT PROD REV01: GRID panel paint only.
+/* GRID panel paint only.
    Preserve exterior, LIST, guide cards and original hover behavior. */
 html[data-seasonal-theme="halloween"][data-theme="dark"] {--ml-hw-grid-surface:#100719;}
 html[data-seasonal-theme="halloween"][data-theme="bright"] {--ml-hw-grid-surface:#d78022;}

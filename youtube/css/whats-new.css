@@ -1,4 +1,4 @@
-/* Mark Lynx What's New — TEST REV17; isolated styles */
+                                                        
 .wn-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid #66809b;border-radius:8px;background:#253d52;color:#fff;font:inherit;cursor:pointer;white-space:nowrap}
 .wn-button[hidden],.wn-overlay[hidden],.wn-dot[hidden],.wn-body[hidden]{display:none!important}
 .wn-button svg{width:20px;height:20px;flex:none}.wn-dot{position:absolute;right:5px;top:3px;width:9px;height:9px;border-radius:50%;background:#e93445;box-shadow:0 0 0 2px #253d52}
@@ -22,7 +22,7 @@ html[data-theme="bright"] .wn-tabs button[aria-selected="true"],html[data-theme=
 html[data-theme="bright"] .wn-close,html[data-theme="light"] .wn-close{background:#e5ebf1;color:#182331;border-color:#98aabc}
 .wn-entry:focus-visible,.wn-close:focus-visible,.wn-tabs button:focus-visible,.wn-button:focus-visible{outline:3px solid #e6ad2e;outline-offset:2px}
 
-/* TEST REV18 — public appearance correction; no behavior/backend changes. */
+                                                                             
 @media (min-width:761px) {
   .subscribe-strip-inner > #whatsNewPublicBtn { margin-right:auto; }
 }
@@ -54,7 +54,7 @@ html[data-theme="bright"] .wn-tabs button[aria-selected="true"],html[data-theme=
 html[data-theme="bright"] .wn-close,html[data-theme="light"] .wn-close {background:#f3e9e7;color:#272020;border-color:#bca6a2;}
 @media(max-width:760px){.subscribe-strip-inner > #whatsNewPublicBtn{margin-right:0;}}
 
-/* TEST REV19 — bright desktop neutral action; compact mobile bell for both orientations. */
+                                                                                            
 html[data-theme="bright"] .subscribe-strip-inner > #whatsNewPublicBtn,
 html[data-theme="light"] .subscribe-strip-inner > #whatsNewPublicBtn {
   background:#efebea; border-color:#a9a19f; color:#282322;
@@ -86,7 +86,7 @@ html[data-theme="light"] .subscribe-strip-inner > #whatsNewPublicBtn .wn-dot {bo
   html[data-theme="dark"] #whatsNewMobileBtn {color:#f4f4f4!important;}
 }
 
-/* TEST REV20 — desktop Bright only: gentle red tint and clearer contrast. */
+                                                                             
 @media (min-width:951px) {
   html[data-theme="bright"] .subscribe-strip-inner > #whatsNewPublicBtn,
   html[data-theme="light"] .subscribe-strip-inner > #whatsNewPublicBtn {
@@ -103,5 +103,5 @@ html[data-theme="light"] .subscribe-strip-inner > #whatsNewPublicBtn .wn-dot {bo
   }
 }
 
-/* PROD ESMX REV01: consistent country flags in announcements. */
+                                                                 
 .wn-entry strong .wn-title-flag{display:inline-block;width:1.25em;height:0.9em;object-fit:cover;vertical-align:-0.12em;margin-left:0.18em;border-radius:2px;}

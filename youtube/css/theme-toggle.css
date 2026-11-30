@@ -1,6 +1,6 @@
-/* Dark / Bright public toggle — REV12
-   Self-contained utility strip above the existing banner.
-   No persistence in this stage. */
+                                      
+                                                          
+                                   
 .site-preferences {
   width:100%;
   background:#080808;
@@ -69,7 +69,7 @@ html[data-theme="bright"] .theme-toggle-btn:hover {
   }
 }
 
-/* REV13 — Bright utility control is intentionally quieter than Dark. */
+                                                                        
 html[data-theme="bright"] .theme-toggle-btn {
   border-color:#aaa9a4;
   background:#e8e8e4;
@@ -82,9 +82,9 @@ html[data-theme="bright"] .theme-toggle-btn:hover {
   color:#292927;
 }
 
-/* REV14 — toggle appearance correction only.
-   Dark: reduce the heavy/bubbly treatment.
-   Bright: restore clear button definition without making it dominant. */
+                                             
+                                           
+                                                                         
 html[data-theme="dark"] .theme-toggle-btn {
   border-color:#555;
   background:#151515;
@@ -109,8 +109,8 @@ html[data-theme="bright"] .theme-toggle-btn:hover {
 }
 
 
-/* REV15 — Bright toggle surface only.
-   Match the established Bright inactive control surface; no geometry/behavior changes. */
+                                      
+                                                                                          
 html[data-theme="bright"] .theme-toggle-btn {
   background:#cec7c5;
 }
@@ -118,8 +118,8 @@ html[data-theme="bright"] .theme-toggle-btn:hover {
   background:#c5bcba;
 }
 
-/* REV24 — top utility divider width correction only.
-   Paint only: no size, position, responsive, banner, or page geometry changes. */
+                                                     
+                                                                                  
 .site-preferences {
   border-bottom:0;
 }
@@ -130,8 +130,8 @@ html[data-theme="bright"] .site-preferences-inner {
   border-bottom-color:#b8b8b3;
 }
 
-/* REV28 — Mobile landscape theme-toggle alignment only.
-   Match the existing landscape toolbar/content inset. Portrait and desktop untouched. */
+                                                        
+                                                                                         
 @media (orientation:landscape) and (max-height:500px) {
   .site-preferences-inner {
     padding-left:28px;
@@ -139,9 +139,9 @@ html[data-theme="bright"] .site-preferences-inner {
   }
 }
 
-/* PROD MOBILE TOP REV01: existing utility-strip divider paint only.
-   Preserve header/control geometry; align its divider to toolbar separator.
-   No new border or pseudo-element. */
+                                                                    
+                                                                            
+                                      
 @media (pointer: coarse) {
   .site-preferences-inner {
     border-bottom: 0;

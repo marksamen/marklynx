@@ -21,7 +21,7 @@ html[data-theme="bright"] .mlm-close,html[data-theme="bright"] .mlm-hub-close,ht
 .mlm-button:focus-visible,.mlm-mobile-hub:focus-visible,.mlm-close:focus-visible,.mlm-hub-close:focus-visible,.mlm-tabs button:focus-visible,.mlm-hub-options button:focus-visible{outline:3px solid #e6ad2e;outline-offset:2px}
 .mlm-mobile-hub{display:none}
 @media(max-width:650px){.mlm-dialog{max-height:90dvh}.mlm-head h2{font-size:18px}}
-/* REV14: retain the original mobile What's New bell and add a separate chat icon. */
+                                                                                     
 @media(max-width:950px) and (pointer:coarse){
   .subscribe-strip-inner>#markLynxMessagePublicBtn{display:none!important}
   #markLynxMobileHubBtn:not([hidden]){display:inline-flex!important;position:relative;width:34px;height:34px;min-width:34px;min-height:34px;margin-left:20px;padding:5px;box-sizing:border-box;align-items:center;justify-content:center;flex:none;background:transparent;border:0;border-radius:3px;color:var(--text,#eee);cursor:pointer}
@@ -29,7 +29,7 @@ html[data-theme="bright"] .mlm-close,html[data-theme="bright"] .mlm-hub-close,ht
   html[data-theme="bright"] #markLynxMobileHubBtn,html[data-theme="light"] #markLynxMobileHubBtn{color:#222}
 }
 
-/* REV14: preserve identical desktop box heights; no change to What's New handlers. */
+                                                                                      
 @media (min-width:951px), (min-width:761px) and (pointer:fine){
  .subscribe-strip-inner>#whatsNewPublicBtn:not([hidden]),
  .subscribe-strip-inner>#markLynxMessagePublicBtn:not([hidden]){
@@ -43,8 +43,8 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] .subscribe-strip-inne
 html[data-seasonal-theme="halloween"][data-theme="dark"] .subscribe-strip-inner>#markLynxMessagePublicBtn:not([hidden]){background:#e88424!important;border-color:#ffad52!important;color:#151015!important}
 html[data-seasonal-theme="halloween"][data-theme="dark"] .subscribe-strip-inner>#markLynxMessagePublicBtn:not([hidden]):hover{background:#ffa63e!important;border-color:#ffc47a!important;color:#151015!important}
 
-/* REV13: Halloween Bright popup ONLY. Values copied from the established
-   What's New rules in youtube/css/seasonal-theme_.css. */
+                                                                         
+                                                          
 html[data-seasonal-theme="halloween"][data-theme="bright"] .mlm-dialog,
 html[data-seasonal-theme="halloween"][data-theme="bright"] .mlm-hub-dialog {
   background:#f6ac50!important; color:#30143f!important;
@@ -63,14 +63,14 @@ html[data-seasonal-theme="halloween"][data-theme="bright"] .mlm-tabs button[aria
   background:#30143f!important;color:#ffbe65!important;
 }
 
-/* REV15: portrait-only spacing correction. Landscape retains REV14 spacing. */
+                                                                               
 @media (max-width:950px) and (pointer:coarse) and (orientation:portrait) {
   #markLynxMobileHubBtn:not([hidden]) { margin-left:4px; }
 }
 
-/* REV16: Match the existing What's New unread dot. Preserve button/icon geometry,
-   portrait/landscape margins, independent unread state and all popup styling.
-   Reference: youtube/css/whats-new_.css and seasonal-theme_.css. */
+                                                                                  
+                                                                              
+                                                                    
 .mlm-button .mlm-dot {right:5px;top:3px;width:9px;height:9px;background:#e93445;box-shadow:0 0 0 2px #251313;}
 html[data-theme="bright"] .subscribe-strip-inner > #markLynxMessagePublicBtn .mlm-dot,
 html[data-theme="light"] .subscribe-strip-inner > #markLynxMessagePublicBtn .mlm-dot {box-shadow:0 0 0 2px #f2dcd8;}
@@ -80,14 +80,14 @@ html[data-theme="light"] .subscribe-strip-inner > #markLynxMessagePublicBtn .mlm
 /* Halloween desktop dot palette copied from established What's New rules. */
 html[data-seasonal-theme="halloween"][data-theme="bright"] .mlm-dot {background:#f39827!important;box-shadow:0 0 0 2px #502268!important;}
 html[data-seasonal-theme="halloween"][data-theme="dark"] .mlm-dot {background:#151015!important;box-shadow:0 0 0 2px #e88424;}
-/* Halloween mobile contrast: established What's New REV48 palette. */
+                                                                      
 @media (max-width:950px) and (pointer:coarse) {
   html[data-seasonal-theme="halloween"][data-theme="bright"] #markLynxMobileHubBtn .mlm-dot {background:#c90028!important;box-shadow:0 0 0 2px #30143f!important;}
   html[data-seasonal-theme="halloween"][data-theme="dark"] #markLynxMobileHubBtn .mlm-dot {background:#ff3658!important;box-shadow:0 0 0 2px #30143f!important;}
 }
 
-/* REV17: desktop ONLY — top-left unread dots on both notification buttons.
-   Preserve established dot palette, size, shadow, and mobile placement. */
+                                                                           
+                                                                           
 @media (min-width:951px), (min-width:761px) and (pointer:fine) {
   .subscribe-strip-inner > #whatsNewPublicBtn .wn-dot,
   .subscribe-strip-inner > #markLynxMessagePublicBtn .mlm-dot {

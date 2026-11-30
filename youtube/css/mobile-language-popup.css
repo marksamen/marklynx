@@ -1,4 +1,4 @@
-/* NORMAL-LANGUAGE PROD REV01 — independent language popup; reuse filter-menu paint. */
+                                                                                       
 .ml-language-popup-anchor {display:contents;}
 .ml-language-popup-trigger[hidden],.ml-language-popup-menu[hidden] {display:none!important;}
 .ml-language-popup-anchor.is-mobile {display:inline-flex;position:relative;flex:0 1 auto;min-width:0;max-width:100%;}
