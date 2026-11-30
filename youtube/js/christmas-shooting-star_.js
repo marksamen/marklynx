@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV51 — coordinated shooting-star event. */
+/* coordinated shooting-star event. */
 (function () {
   'use strict';
   var root = document.documentElement;

@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV51 — single foreground event scheduler. */
+/* single foreground event scheduler. */
 (function(){
  'use strict';
  var root=document.documentElement,motion=matchMedia('(prefers-reduced-motion: reduce)'),mount=document.getElementById('mainModuleMount');
@@ -62,6 +62,6 @@
  window.addEventListener('beforeprint',function(){printing=true;reconcile();});window.addEventListener('afterprint',function(){printing=false;reconcile();});
  window.addEventListener('pagehide',function(){hiddenPage=true;reconcile();});window.addEventListener('pageshow',function(){hiddenPage=false;reconcile();});
  window.mlChristmasCoordinator=Object.freeze({request:request,cancel:cancel,done:done});
- window.mlChristmasCoordinatorDiagnostics=function(){return {revision:'REV51',blocked:blocked(),active:active?active.key:null,waiting:Array.from(waiting.keys()),last:last,nextInMs:due===null?null:Math.max(0,due-Date.now()),counts:Object.assign({},counts),lastError:lastError};};
+ window.mlChristmasCoordinatorDiagnostics=function(){return {revision:'3432bbfc',blocked:blocked(),active:active?active.key:null,waiting:Array.from(waiting.keys()),last:last,nextInMs:due===null?null:Math.max(0,due-Date.now()),counts:Object.assign({},counts),lastError:lastError};};
  bindModal();
 })();

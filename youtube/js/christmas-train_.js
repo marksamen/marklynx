@@ -1,8 +1,8 @@
-/* CHRISTMAS TEST REV58 — coordinated Christmas train. */
+/* coordinated Christmas train. */
 (function(){
  'use strict';
  var root=document.documentElement,motion=matchMedia('(prefers-reduced-motion: reduce)'),mount=document.getElementById('mainModuleMount');
- var url='images/christmas-train_.svg?v=CHRISTMAS-TEST-REV49',image=null,asset='idle',timer=null,finish=null,node=null,release=null,modal=null,printing=false,hiddenPage=false,lastDirection=null,due=null,completed=0,launches=0,cancelled=0,postponed=0,last=null;
+ var url='images/christmas-train_.svg?v=d10857cf',image=null,asset='idle',timer=null,finish=null,node=null,release=null,modal=null,printing=false,hiddenPage=false,lastDirection=null,due=null,completed=0,launches=0,cancelled=0,postponed=0,last=null;
  function random(min,max){return min+Math.random()*(max-min);}
  function blocked(){var v=document.getElementById('videoModalOverlay');return root.getAttribute('data-seasonal-theme')!=='christmas'||['new_year','pending'].includes(root.getAttribute('data-ml-celebration-mode'))||motion.matches||document.hidden||printing||hiddenPage||!!(v&&v.classList.contains('open'));}
  function clearTimer(){if(timer!==null)clearTimeout(timer);timer=null;due=null;if(window.mlChristmasCoordinator)window.mlChristmasCoordinator.cancel('train');}
@@ -36,6 +36,6 @@
  if(motion.addEventListener)motion.addEventListener('change',reconcile);else if(motion.addListener)motion.addListener(reconcile);
  document.addEventListener('visibilitychange',reconcile);window.addEventListener('beforeprint',function(){printing=true;reconcile();});window.addEventListener('afterprint',function(){printing=false;reconcile();});window.addEventListener('pagehide',function(){hiddenPage=true;reconcile();});window.addEventListener('pageshow',function(){hiddenPage=false;reconcile();});
  window.addEventListener('resize',function(){if(node){cancelled++;clearNode();}reconcile();});
- window.mlChristmasTrainDiagnostics=function(){return {revision:'REV58',asset:asset,blocked:blocked(),active:!!node,nextInMs:due===null?null:Math.max(0,due-Date.now()),launches:launches,completed:completed,cancelled:cancelled,postponed:postponed,lastFlight:last};};
+ window.mlChristmasTrainDiagnostics=function(){return {revision:'b2e08374',asset:asset,blocked:blocked(),active:!!node,nextInMs:due===null?null:Math.max(0,due-Date.now()),launches:launches,completed:completed,cancelled:cancelled,postponed:postponed,lastFlight:last};};
  bindModal();
 })();

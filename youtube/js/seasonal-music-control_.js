@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV08 — fail-closed master control and approximate usage. */
+/* fail-closed master control and approximate usage. */
 (function(){
  'use strict';
  var db='https://aikifibkcjibubqegvmb.supabase.co/rest/v1/',key='sb_publishable_AMeGQySg9vDaKqkZRz_7HQ_yveiHHV_';

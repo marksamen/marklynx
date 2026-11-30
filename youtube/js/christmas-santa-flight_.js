@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV58 — coordinated Santa flight and rooftop delivery. */
+/* coordinated Santa flight and rooftop delivery. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -8,8 +8,8 @@
   var releaseBoundary=null;
   var artwork = null, loadTimer = null, loadAttempt = 0;
   var printing = false, suspended = false, started = false;
-  var assetURL = 'images/christmas-santa-flight_.svg?v=CHRISTMAS-TEST-REV48';
-  var deliveryURL='images/christmas-santa-delivery_.svg?v=CHRISTMAS-TEST-REV44';
+  var assetURL = 'images/christmas-santa-flight_.svg?v=70ab592f';
+  var deliveryURL='images/christmas-santa-delivery_.svg?v=bc07ecd2';
   var deliveryState='not requested', deliveryDoc=null, deliveryError='', deliveryNextAttempt=0, ordinarySinceDelivery=0;
   var assetState = 'not requested', status = 'initializing', lastError = '', nextAt = null;
   var counts = {requests:0,loads:0,errors:0,flights:0,completed:0,cancelled:0,geometrySkips:0,deliveries:0,deliveriesCompleted:0,deliveryErrors:0};
@@ -31,7 +31,7 @@
   // TEST-only, read-only snapshot. No global controls and no polling timers.
   window.mlChristmasSantaDiagnostics = function () {
     var actor=santa&&santa.firstElementChild, r=actor&&actor.getBoundingClientRect();
-    return {revision:'REV58',state:status,blocked:blocked()||null,asset:assetState,
+    return {revision:'47ad67c7',state:status,blocked:blocked()||null,asset:assetState,
       deliveryAsset:deliveryState,deliveryError:deliveryError||null,assetURL:assetURL,assetWidth:artwork?artwork.naturalWidth:0,lastError:lastError||null,
       nextInMs:nextAt===null?null:Math.max(0,nextAt-Date.now()),counts:Object.assign({},counts),
       safeArea:window.mlChristmasSafeArea?window.mlChristmasSafeArea.measure():null,

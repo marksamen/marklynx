@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV10 — bounded, on-demand, TEST-only MP3 cache. */
+/* bounded, on-demand, TEST-only MP3 cache. */
 (function(){
  'use strict';
  var BASE='https://marklynxmusic.github.io/christmas-test/', DB='marklynx-seasonal-music-test-v1', STORE='tracks';

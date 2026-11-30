@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV58 — coordinated snowy bootprints. */
+/* coordinated snowy bootprints. */
 (function(){
  'use strict';
  var root=document.documentElement,motion=matchMedia('(prefers-reduced-motion: reduce)'),mount=document.getElementById('mainModuleMount');
@@ -45,6 +45,6 @@
  if(motion.addEventListener)motion.addEventListener('change',reconcile);else if(motion.addListener)motion.addListener(reconcile);
  document.addEventListener('visibilitychange',reconcile);window.addEventListener('beforeprint',function(){printing=true;reconcile();});window.addEventListener('afterprint',function(){printing=false;reconcile();});window.addEventListener('pagehide',function(){hiddenPage=true;reconcile();});window.addEventListener('pageshow',function(){hiddenPage=false;reconcile();});
  window.addEventListener('resize',function(){if(node){cancelled++;clearNode();}reconcile();});
- window.mlChristmasFootprintsDiagnostics=function(){return {revision:'REV58',blocked:blocked(),active:!!node,launches:launches,completed:completed,cancelled:cancelled,postponed:postponed,lastTrail:last};};
+ window.mlChristmasFootprintsDiagnostics=function(){return {revision:'81574bf0',blocked:blocked(),active:!!node,launches:launches,completed:completed,cancelled:cancelled,postponed:postponed,lastTrail:last};};
  bindModal();
 })();

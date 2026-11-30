@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV58 — coordinated elf-peek event. */
+/* coordinated elf-peek event. */
 (function () {
   'use strict';
   var root = document.documentElement;

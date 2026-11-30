@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV10 — mobile bottom dock; dedicated Christmas TEST recordings. */
+/* mobile bottom dock; dedicated Christmas TEST recordings. */
 (function(){
   'use strict';
   if(!window.mlSeasonalMusicPlayer || document.getElementById('mlMusicPanel'))return;
@@ -76,6 +76,6 @@
   window.addEventListener('pagehide',function(){active=false;if(control)control.setActive(false);engine.stop();});
   if(control)control.subscribe(sync);
   // TEST diagnostic only; read-only state, no exposed player controls.
-  window.mlSeasonalMusicUIDiagnostics=function(){return {revision:'SEASONAL-MUSIC-PLAYER TEST REV10',layout:layout,enabled:enabled,active:active,collapsed:panel.dataset.collapsed==='true',engine:engine.snapshot()};};
+  window.mlSeasonalMusicUIDiagnostics=function(){return {revision:'52bc5590',layout:layout,enabled:enabled,active:active,collapsed:panel.dataset.collapsed==='true',engine:engine.snapshot()};};
   sync();
 })();

@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV61 — coordinated, original canvas New Year champagne toast. */
+/* coordinated, original canvas New Year champagne toast. */
 (function(){
  'use strict';
  const root=document.documentElement, motion=matchMedia('(prefers-reduced-motion: reduce)'),mount=document.getElementById('mainModuleMount');
@@ -62,6 +62,6 @@
  window.addEventListener('beforeprint',()=>{printing=true;reconcile();});window.addEventListener('afterprint',()=>{printing=false;reconcile();});
  window.addEventListener('pagehide',()=>{hiddenPage=true;reconcile();});window.addEventListener('pageshow',()=>{hiddenPage=false;reconcile();});
  window.addEventListener('resize',()=>{cancel();reconcile();});
- window.mlChristmasToastDiagnostics=()=>({revision:'REV61',blocked:blocked(),active:!!node,launches,completed,cancelled,postponed,last});
+ window.mlChristmasToastDiagnostics=()=>({revision:'ef3bbd95',blocked:blocked(),active:!!node,launches,completed,cancelled,postponed,last});
  bindModal();
 })();

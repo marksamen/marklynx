@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV08 — local catalogue byte sizes; estimates only. */
+/* local catalogue byte sizes; estimates only. */
 window.mlChristmasMusicTestCatalogue = Object.freeze([
   {
     "id": "christmas-001",

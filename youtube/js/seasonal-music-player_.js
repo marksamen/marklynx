@@ -1,4 +1,4 @@
-/* SEASONAL-MUSIC-PLAYER TEST REV10 — gain-controlled playback engine; isolated external music host. */
+/* gain-controlled playback engine; isolated external music host. */
 (function () {
   'use strict';
   // No requests or audio are created until the caller explicitly starts playback.
@@ -118,5 +118,5 @@
     function destroy() {stop();if(context&&context.state!=='closed'){try{Promise.resolve(context.close()).catch(function(){});}catch(e){}}context=null;disposed=true;provider='off';tracks=[];remaining=[];history=[];position=-1;emit();}
     return Object.freeze({setProvider:setProvider,play:play,pause:pause,stop:stop,next:next,previous:previous,setVolume:setVolume,snapshot:snapshot,destroy:destroy});
   }
-  window.mlSeasonalMusicPlayer=Object.freeze({create:create,revision:'SEASONAL-MUSIC-PLAYER TEST REV10'});
+  window.mlSeasonalMusicPlayer=Object.freeze({create:create,revision:'0954bd2d'});
 })();

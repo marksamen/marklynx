@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV45 — shared viewport clearance for occasional events. */
+/* shared viewport clearance for occasional events. */
 (function(){
   'use strict';
   var root=document.documentElement, gap=12;

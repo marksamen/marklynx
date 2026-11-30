@@ -1,4 +1,4 @@
-/* CHRISTMAS YOUTUBE TEST REV04. Public read-only; never modifies visitor theme preference. */
+/* Public read-only; never modifies visitor theme preference. */
 (function(){
   'use strict';
   var root=document.documentElement;
@@ -10,7 +10,7 @@
       var value=rows.length ? rows[0].value : 'none';
       if(value!=='none' && value!=='halloween' && value!=='christmas')throw new Error('Unsupported seasonal theme');
       root.setAttribute('data-seasonal-theme',value);
-      console.info('[CHRISTMAS YOUTUBE TEST REV04] '+value);
+      console.info('[Seasonal theme] '+value);
     })
-    .catch(function(error){console.error('[CHRISTMAS YOUTUBE TEST REV04] Seasonal setting unavailable; original theme retained',error);});
+    .catch(function(error){console.error('[Seasonal theme] Seasonal setting unavailable; original theme retained',error);});
 })();

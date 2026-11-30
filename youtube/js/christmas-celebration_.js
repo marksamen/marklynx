@@ -1,4 +1,4 @@
-/* CHRISTMAS TEST REV58 — read-only presentation; REV55 settings are sole celebration authority. */
+/* read-only presentation; previous settings are sole celebration authority. */
 (function(){
   'use strict';
   const root=document.documentElement, mount=document.getElementById('mainModuleMount');
@@ -104,6 +104,6 @@
   new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-seasonal-theme','data-theme','lang']});
   if(mount)new MutationObserver(()=>{if(state&&state.mode!=='none')render();}).observe(mount,{childList:true,subtree:true});
   document.addEventListener('visibilitychange',resume);window.addEventListener('focus',resume);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',()=>{start();resume();});
-  window.mlChristmasCelebrationDiagnostics=()=>({revision:'REV58',status,mode:state?state.mode:null,year:state?state.year:null,visible:!!(host&&host.isConnected&&!host.hidden),lastRead,lastError,pollMs:POLL_MS,season:root.getAttribute('data-seasonal-theme')});
+  window.mlChristmasCelebrationDiagnostics=()=>({revision:'9089832e',status,mode:state?state.mode:null,year:state?state.year:null,visible:!!(host&&host.isConnected&&!host.hidden),lastRead,lastError,pollMs:POLL_MS,season:root.getAttribute('data-seasonal-theme')});
   start();
 })();
