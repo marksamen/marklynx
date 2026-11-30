@@ -279,7 +279,7 @@
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     document.body.classList.add('developer-modal-open');
     closeBtn.focus();
-    requestAnimationFrame(syncCloseToVisualViewport);
+    scheduleDesktopClose();
     renderTurnstile();
   };
 
@@ -294,8 +294,20 @@
   openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
 
-  // Keep the persistent close button inside the panel and visible viewport as content changes.
+  // iOS uses a smaller/panned visual viewport while the keyboard is open.
+  // Keep the already-fixed mobile close button inside that visible viewport when a form field has focus.
   const syncCloseToVisualViewport = () => {
+    if (!window.visualViewport || !window.matchMedia('(max-width: 900px)').matches) {
+      closeBtn.style.removeProperty('top');
+      return;
+    }
+    closeBtn.style.top = `${Math.round(window.visualViewport.offsetTop + 16)}px`;
+  };
+
+  // Use the existing mobile layout criteria; preserve the original mobile positioning.
+  const mobileCloseLayout = window.matchMedia('(max-width: 900px), (orientation: landscape) and (max-height: 500px), (pointer: coarse)');
+  let desktopPositionApplied = false;
+  const syncDesktopClose = () => {
     if (!panel || !overlay.classList.contains('open')) return;
     const rect = panel.getBoundingClientRect();
     const vv = window.visualViewport;
@@ -313,18 +325,50 @@
     closeBtn.style.left = `${Math.round(left)}px`;
     closeBtn.style.right = 'auto';
     closeBtn.style.top = `${Math.round(top)}px`;
+    desktopPositionApplied = true;
   };
+  const syncCloseForLayout = () => {
+    if (!mobileCloseLayout.matches) {
+      syncDesktopClose();
+      return;
+    }
+    if (desktopPositionApplied) {
+      // Remove desktop-only inline offsets when changing into a mobile layout.
+      for (const property of ['left', 'right', 'top']) closeBtn.style.removeProperty(property);
+      desktopPositionApplied = false;
+    }
+    syncCloseToVisualViewport();
+  };
+  const scheduleDesktopClose = () => {
+    if (!mobileCloseLayout.matches) requestAnimationFrame(() => {
+      if (!mobileCloseLayout.matches) syncDesktopClose();
+    });
+  };
+  const desktopPanelObserver = panel && window.ResizeObserver ? new ResizeObserver(() => {
+    if (!mobileCloseLayout.matches) syncDesktopClose();
+  }) : null;
+  const syncDesktopObserver = () => {
+    if (desktopPanelObserver) {
+      if (mobileCloseLayout.matches) desktopPanelObserver.disconnect();
+      else desktopPanelObserver.observe(panel);
+    }
+  };
+  syncDesktopObserver();
+  mobileCloseLayout.addEventListener('change', () => {
+    syncDesktopObserver();
+    syncCloseForLayout();
+  });
+
 
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', syncCloseToVisualViewport);
-    window.visualViewport.addEventListener('scroll', syncCloseToVisualViewport);
+    window.visualViewport.addEventListener('resize', syncCloseForLayout);
+    window.visualViewport.addEventListener('scroll', syncCloseForLayout);
   }
-  window.addEventListener('resize', syncCloseToVisualViewport);
-  if (panel && window.ResizeObserver) {
-    new ResizeObserver(syncCloseToVisualViewport).observe(panel);
-  }
-  overlay.addEventListener('focusin', syncCloseToVisualViewport);
-  overlay.addEventListener('focusout', () => requestAnimationFrame(syncCloseToVisualViewport));
+  window.addEventListener('resize', () => {
+    if (!mobileCloseLayout.matches || desktopPositionApplied) syncCloseForLayout();
+  });
+  overlay.addEventListener('focusin', syncCloseForLayout);
+  overlay.addEventListener('focusout', () => requestAnimationFrame(syncCloseForLayout));
 
   // Keep developer-supported media inside the Mark Lynx player.
   // Hide (rather than close/reset) the Developer overlay while media is open,
@@ -344,7 +388,7 @@
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('developer-modal-open');
     if (closeBtn) closeBtn.focus();
-    requestAnimationFrame(syncCloseToVisualViewport);
+    scheduleDesktopClose();
   };
 
   // Mobile browsers can lose the media modal's JavaScript close callback while
@@ -458,7 +502,7 @@
         setStatus('');
         if (formStage) formStage.hidden = true;
         if (successPanel) successPanel.hidden = false;
-        requestAnimationFrame(syncCloseToVisualViewport);
+        scheduleDesktopClose();
         sendBtn.disabled = true;
         sendBtn.textContent = '✓ Message Sent';
       } catch (error) {

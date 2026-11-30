@@ -92,7 +92,7 @@
     overlay.setAttribute('aria-hidden','false');
     document.body.classList.add('suggest-modal-open');
     closeBtn.focus();
-    requestAnimationFrame(syncCloseToVisualViewport);
+    requestAnimationFrame(syncCloseForLayout);
     renderTurnstile();
   };
   const close = () => {
@@ -106,8 +106,29 @@
   openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
 
-  // Keep the persistent close button inside the panel and visible viewport as content changes.
+  // Keep Suggest X inside the panel corner while following the visible viewport.
   const syncCloseToVisualViewport = () => {
+    if (!panel) return;
+    const rect = panel.getBoundingClientRect();
+    const vv = window.visualViewport;
+    const viewportTop = vv ? vv.offsetTop : 0;
+    const viewportLeft = vv ? vv.offsetLeft : 0;
+    const viewportWidth = vv ? vv.width : window.innerWidth;
+    const buttonWidth = closeBtn.offsetWidth || 38;
+    const inset = 16;
+    const left = Math.min(
+      rect.right - buttonWidth - inset,
+      viewportLeft + viewportWidth - buttonWidth - inset
+    );
+    closeBtn.style.left = `${Math.round(left)}px`;
+    closeBtn.style.right = 'auto';
+    closeBtn.style.top = `${Math.round(Math.max(rect.top + inset, viewportTop + inset))}px`;
+  };
+
+  // Use the existing mobile layout criteria; preserve the original mobile positioning.
+  const mobileCloseLayout = window.matchMedia('(max-width: 900px), (orientation: landscape) and (max-height: 500px), (pointer: coarse)');
+  let desktopPositionApplied = false;
+  const syncDesktopClose = () => {
     if (!panel || !overlay.classList.contains('open')) return;
     const rect = panel.getBoundingClientRect();
     const vv = window.visualViewport;
@@ -125,18 +146,48 @@
     closeBtn.style.left = `${Math.round(left)}px`;
     closeBtn.style.right = 'auto';
     closeBtn.style.top = `${Math.round(top)}px`;
+    desktopPositionApplied = true;
   };
+  const syncCloseForLayout = () => {
+    if (!mobileCloseLayout.matches) {
+      syncDesktopClose();
+      return;
+    }
+    if (desktopPositionApplied) {
+      // Remove desktop-only inline offsets when changing into a mobile layout.
+      for (const property of ['left', 'right', 'top']) closeBtn.style.removeProperty(property);
+      desktopPositionApplied = false;
+    }
+    syncCloseToVisualViewport();
+  };
+  const scheduleDesktopClose = () => {
+    if (!mobileCloseLayout.matches) requestAnimationFrame(() => {
+      if (!mobileCloseLayout.matches) syncDesktopClose();
+    });
+  };
+  const desktopPanelObserver = panel && window.ResizeObserver ? new ResizeObserver(() => {
+    if (!mobileCloseLayout.matches) syncDesktopClose();
+  }) : null;
+  const syncDesktopObserver = () => {
+    if (desktopPanelObserver) {
+      if (mobileCloseLayout.matches) desktopPanelObserver.disconnect();
+      else desktopPanelObserver.observe(panel);
+    }
+  };
+  syncDesktopObserver();
+  mobileCloseLayout.addEventListener('change', () => {
+    syncDesktopObserver();
+    syncCloseForLayout();
+  });
+
 
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', syncCloseToVisualViewport);
-    window.visualViewport.addEventListener('scroll', syncCloseToVisualViewport);
+    window.visualViewport.addEventListener('resize', syncCloseForLayout);
+    window.visualViewport.addEventListener('scroll', syncCloseForLayout);
   }
-  window.addEventListener('resize', syncCloseToVisualViewport);
-  if (panel && window.ResizeObserver) {
-    new ResizeObserver(syncCloseToVisualViewport).observe(panel);
-  }
-  overlay.addEventListener('focusin', syncCloseToVisualViewport);
-  overlay.addEventListener('focusout', () => requestAnimationFrame(syncCloseToVisualViewport));
+  window.addEventListener('resize', syncCloseForLayout);
+  overlay.addEventListener('focusin', syncCloseForLayout);
+  overlay.addEventListener('focusout', () => requestAnimationFrame(syncCloseForLayout));
 
   // Block any legacy backdrop-click close path before it can fire.
   overlay.addEventListener('click', event => {
@@ -210,7 +261,7 @@
       setStatus('');
       formStage.hidden = true;
       successPanel.hidden = false;
-      requestAnimationFrame(syncCloseToVisualViewport);
+      scheduleDesktopClose();
       sendBtn.disabled = true;
       sendBtn.textContent = '✓ Submitted';
 
