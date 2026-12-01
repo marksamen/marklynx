@@ -3,7 +3,7 @@
   'use strict';
   if (document.getElementById('ml-recent-diag')) return;
   var diagnosticResource=document.currentScript?document.currentScript.src:'unknown';
-  var projectRevision='AUTHENTICATION & CLOUDFLARE — REV02';
+  var projectRevision='CHRISTMAS EFFECT MANAGEMENT — REV01';
   var panel = document.createElement('div');
   panel.id = 'ml-recent-diag';
   panel.setAttribute('role', 'region');
