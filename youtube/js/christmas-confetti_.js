@@ -5,7 +5,7 @@
  const id='ml-christmas-confetti',key='confetti',duration=5800;
  const palette=['#ffd34d','#ff5258','#e8e9ef','#56d477','#ffb93e','#e84952','#f8f4e8','#33b96a'];
  let node=null,release=null,frame=null,finish=null,modal=null,printing=false,hiddenPage=false,launches=0,completed=0,cancelled=0,postponed=0,last=null;
- function blocked(){const v=document.getElementById('videoModalOverlay');return root.getAttribute('data-seasonal-theme')!=='christmas'||root.getAttribute('data-ml-celebration-mode')!=='new_year'||motion.matches||document.hidden||printing||hiddenPage||!!(v&&v.classList.contains('open'));}
+ function blocked(){const v=document.getElementById('videoModalOverlay');return (window.mlChristmasEffectEnabled&&!window.mlChristmasEffectEnabled('confetti'))||root.getAttribute('data-seasonal-theme')!=='christmas'||root.getAttribute('data-ml-celebration-mode')!=='new_year'||motion.matches||document.hidden||printing||hiddenPage||!!(v&&v.classList.contains('open'));}
  function schedule(){if(!blocked()&&!node&&window.mlChristmasCoordinator)window.mlChristmasCoordinator.request(key,id,launch,reconcile);}
  function clear(){if(release){release();release=null;}if(frame!==null){cancelAnimationFrame(frame);frame=null;}if(finish!==null){clearTimeout(finish);finish=null;}if(node){if(window.mlChristmasSounds)window.mlChristmasSounds.cancel(node);node.remove();node=null;if(window.mlChristmasCoordinator)window.mlChristmasCoordinator.done(key);}}
  function cancel(){if(node){cancelled++;clear();}}
@@ -54,12 +54,12 @@
  const observer=new MutationObserver(reconcile);
  function bindModal(){const v=document.getElementById('videoModalOverlay');if(v!==modal){observer.disconnect();modal=v;if(v)observer.observe(v,{attributes:true,attributeFilter:['class']});}reconcile();}
  if(mount)new MutationObserver(bindModal).observe(mount,{childList:true,subtree:true});
- new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-seasonal-theme','data-ml-celebration-mode']});
+ new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-ml-effects-off','data-seasonal-theme','data-ml-celebration-mode']});
  if(motion.addEventListener)motion.addEventListener('change',reconcile);else if(motion.addListener)motion.addListener(reconcile);
  document.addEventListener('visibilitychange',reconcile);
  window.addEventListener('beforeprint',()=>{printing=true;reconcile();});window.addEventListener('afterprint',()=>{printing=false;reconcile();});
  window.addEventListener('pagehide',()=>{hiddenPage=true;reconcile();});window.addEventListener('pageshow',()=>{hiddenPage=false;reconcile();});
  window.addEventListener('resize',()=>{cancel();reconcile();});
- window.mlChristmasConfettiDiagnostics=()=>({revision:'61a90405',blocked:blocked(),active:!!node,launches,completed,cancelled,postponed,last});
+ window.mlChristmasConfettiDiagnostics=()=>({revision:'65ea0613',blocked:blocked(),active:!!node,launches,completed,cancelled,postponed,last});
  bindModal();
 })();

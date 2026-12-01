@@ -3,7 +3,7 @@
   'use strict';
   if (document.getElementById('ml-recent-diag')) return;
   var diagnosticResource=document.currentScript?document.currentScript.src:'unknown';
-  var projectRevision='CHRISTMAS EFFECT MANAGEMENT — REV01';
+  var projectRevision='CHRISTMAS EFFECT MANAGEMENT — REV02';
   var panel = document.createElement('div');
   panel.id = 'ml-recent-diag';
   panel.setAttribute('role', 'region');
@@ -124,6 +124,7 @@
       ' seasonal='+root.getAttribute('data-seasonal-theme')+' theme='+root.getAttribute('data-theme')];
 
     lines.push(turnstileReport());
+    lines.push('CHRISTMAS EFFECTS: '+(typeof window.mlChristmasEffectsDiagnostics==='function'?JSON.stringify(window.mlChristmasEffectsDiagnostics()):'not loaded'));
     lines.push('CHRISTMAS CSS fingerprint='+getComputedStyle(root).getPropertyValue('--ml-christmas-test-revision').trim());
     lines.push('SANTA: '+(typeof window.mlChristmasSantaDiagnostics==='function'?JSON.stringify(window.mlChristmasSantaDiagnostics()):'scheduler not loaded'));
     lines.push('TRAIN: '+(typeof window.mlChristmasTrainDiagnostics==='function'?JSON.stringify(window.mlChristmasTrainDiagnostics()):'not loaded'));
