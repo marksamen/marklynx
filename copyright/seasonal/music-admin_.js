@@ -1,5 +1,5 @@
 /* TEST — standard Admin dialog and combined estimates. */
-import {dialog} from './seasonal_.js?v=aae7515c';
+import {dialog} from './seasonal_.js?v=fc19af6d';
 const $=id=>document.getElementById(id), session=crypto.randomUUID();let seq=0,saved=null,draft=false,busy=false;const pending=new Map();
 function request(payload){return new Promise((resolve,reject)=>{if(parent===window){reject(Error('Open from authenticated TEST Admin.'));return;}const requestId=`m8-${session}-${++seq}`,timer=setTimeout(()=>{pending.delete(requestId);reject(Error('Music request timed out. Refresh before retrying.'));},30000);pending.set(requestId,{resolve,reject,timer});parent.postMessage({type:'ml-music08-request',requestId,payload},location.origin);});}
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='ml-music08-response')return;const p=pending.get(e.data.requestId);if(!p)return;pending.delete(e.data.requestId);clearTimeout(p.timer);if(e.data.ok===true)p.resolve(e.data);else p.reject(Error(e.data.error||'Music request failed'));});
