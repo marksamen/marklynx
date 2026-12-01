@@ -1,5 +1,5 @@
 /* Christmas-only color labels, section frames, trees and presents. */
-:root { --ml-christmas-test-revision: 11ed4119; } /* TEST diagnostic fingerprint only */
+:root { --ml-christmas-test-revision: 1b38a05a; } /* TEST diagnostic fingerprint only */
 html[data-seasonal-theme="christmas"][data-theme="dark"] {
   --bg:#031c0c; --bg-raised:#062211; --bg-card:#082713;
   --line:#647d52; --red:#d7493d; --red-bright:#ff7667;
@@ -649,7 +649,7 @@ html[data-seasonal-theme="christmas"] .banner-wrap > img {
 /* static gift clusters in front of the existing trees. The approved
    tree layers, banner geometry and portrait strip are unchanged. */
 html[data-seasonal-theme="christmas"] .banner-wrap {
-  background-image:url("../images/christmas-presents_.png?v=c9e7df01"),url("../images/christmas-presents_.png?v=c9e7df01"),var(--xmas-tree-art),var(--xmas-tree-art)!important;
+  background-image:var(--xmas-present-art,url("../images/christmas-presents_.png?v=c9e7df01")),var(--xmas-present-art,url("../images/christmas-presents_.png?v=c9e7df01")),var(--xmas-tree-art),var(--xmas-tree-art)!important;
   background-repeat:no-repeat,no-repeat,no-repeat,no-repeat!important;
   background-size:calc((var(--xmas-tree-slot) - 12px)*.82) auto,calc((var(--xmas-tree-slot) - 12px)*.82) auto,calc(var(--xmas-tree-slot) - 12px) auto,calc(var(--xmas-tree-slot) - 12px) auto!important;
   background-position:left max(12px,calc((100vw - 1707px)/2 - var(--xmas-tree-slot) + 12px)) top calc(50% + (var(--xmas-tree-slot) - 12px)*.54),right max(12px,calc((100vw - 1707px)/2 - var(--xmas-tree-slot) + 12px)) top calc(50% + (var(--xmas-tree-slot) - 12px)*.54),left max(6px,calc((100vw - 1707px)/2 - var(--xmas-tree-slot) + 6px)) center,right max(6px,calc((100vw - 1707px)/2 - var(--xmas-tree-slot) + 6px)) center!important;
@@ -711,7 +711,7 @@ html[data-seasonal-theme="christmas"] .banner-wrap::before {
 @media (max-width:1439px) {
   html[data-seasonal-theme="christmas"] .banner-wrap {
     padding-bottom:62px;
-    background-image:var(--xmas-snowman-art),url("../images/christmas-presents_.png?v=c9e7df01"),url("../images/christmas-presents_.png?v=c9e7df01"),var(--xmas-tree-art),var(--xmas-tree-art)!important;
+    background-image:var(--xmas-snowman-art),var(--xmas-present-art,url("../images/christmas-presents_.png?v=c9e7df01")),var(--xmas-present-art,url("../images/christmas-presents_.png?v=c9e7df01")),var(--xmas-tree-art),var(--xmas-tree-art)!important;
     background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat!important;
     background-size:auto 56px,calc((var(--xmas-tree-slot) - 12px)*.82) auto,calc((var(--xmas-tree-slot) - 12px)*.82) auto,calc(var(--xmas-tree-slot) - 12px) auto,calc(var(--xmas-tree-slot) - 12px) auto!important;
     background-position:center bottom 3px,left max(12px,calc((100vw - 1707px)/2 - var(--xmas-tree-slot) + 12px)) top calc(50% + (var(--xmas-tree-slot) - 12px)*.54 + var(--xmas-banner-garland-height)/2 - 31px),right max(12px,calc((100vw - 1707px)/2 - var(--xmas-tree-slot) + 12px)) top calc(50% + (var(--xmas-tree-slot) - 12px)*.54 + var(--xmas-banner-garland-height)/2 - 31px),left max(6px,calc((100vw - 1707px)/2 - var(--xmas-tree-slot) + 6px)) top calc(50% + var(--xmas-banner-garland-height)/2 - 31px),right max(6px,calc((100vw - 1707px)/2 - var(--xmas-tree-slot) + 6px)) top calc(50% + var(--xmas-banner-garland-height)/2 - 31px)!important;
@@ -1186,3 +1186,10 @@ html[data-seasonal-theme="christmas"][data-theme] .game-guides-section .game-gui
     background-size:min(135px,calc(((100% - 1400px)/2 + 14px)*1.25),calc((100% - 1400px)/2 + 22px - max(7px,calc((100% - 1400px)/4 - 40px)))) auto!important;
   }
 }
+
+/* Individual decorative visibility; preserve all existing layout dimensions. */
+html[data-seasonal-theme="christmas"][data-ml-effects-off~="trees"] .banner-wrap {--xmas-tree-art:none!important;--xmas-present-art:none;}
+html[data-seasonal-theme="christmas"][data-ml-effects-off~="snowman"] body {--xmas-snowman-art:none!important;}
+html[data-seasonal-theme="christmas"][data-ml-effects-off~="lights"] .banner-wrap {--xmas-garland-lights:none!important;}
+html[data-seasonal-theme="christmas"][data-ml-effects-off~="ribbons"][data-theme] :is(#recentUploadsSection .recent-uploads-head,.game-guides-section .game-guides-head) {background-image:none!important;background-color:var(--xmas-control)!important;}
+html[data-seasonal-theme="christmas"][data-ml-effects-off~="snow"] #ml-christmas-snow {display:none!important;}
