@@ -7,12 +7,12 @@
   css.textContent = '\n#wnDiag{position:fixed;bottom:10px;right:10px;z-index:2147483647;width:min(380px,calc(100vw - 20px));max-height:45vh;overflow:auto;background:#111827;color:#e5e7eb;border:2px solid #facc15;border-radius:9px;padding:9px;font:11px/1.45 Consolas,monospace;box-shadow:0 5px 24px #000a}\n#wnDiag button{background:#facc15;color:#111;border:0;border-radius:4px;padding:3px 7px;cursor:pointer;font-weight:bold}\n#wnDiag pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;font:inherit}\n#wnDiag .head{position:sticky;top:0;background:#111827;z-index:1;display:flex;justify-content:space-between;gap:8px;align-items:center}\n';
   document.head.appendChild(css);
   const host = document.createElement('div');
-  host.innerHTML = '<div id="wnDiag" aria-label="TEST Admin diagnostics"><div class="head"><strong>TEST — ADMIN DIAGNOSTICS<br>AUTHENTICATION &amp; CLOUDFLARE — REV01</strong><span><button id="wnDiagHide" type="button" aria-expanded="true">HIDE</button> <button id="wnDiagCopy" type="button">Copy log</button></span></div><pre id="wnDiagText">Starting…</pre></div>';
+  host.innerHTML = '<div id="wnDiag" aria-label="TEST Admin diagnostics"><div class="head"><strong>TEST — ADMIN DIAGNOSTICS<br>CHRISTMAS EFFECT MANAGEMENT — REV02</strong><span><button id="wnDiagHide" type="button" aria-expanded="true">HIDE</button> <button id="wnDiagCopy" type="button">Copy log</button></span></div><pre id="wnDiagText">Starting…</pre></div>';
   document.body.appendChild(host.firstElementChild);
 })();
 (function(){
  const panel=document.getElementById('wnDiagText'), logs=[];
- const revisionLabel='AUTHENTICATION & CLOUDFLARE — REV01';
+ const revisionLabel='CHRISTMAS EFFECT MANAGEMENT — REV02';
  const $=id=>document.getElementById(id);
  const visible=id=>{const el=$(id);return el?getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden':'missing';};
  const state=()=>({loginVisible:visible('login'),adminVisible:visible('admin'),modalOpen:$('adminPageModal')?.classList.contains('open'),iframeSrc:$('adminPageModalFrame')?.getAttribute('src'),viewport:innerWidth+'x'+innerHeight,visualViewport:window.visualViewport?Math.round(visualViewport.width)+'x'+Math.round(visualViewport.height)+' @'+visualViewport.scale:'n/a',devicePixelRatio:devicePixelRatio,visibility:document.visibilityState});
