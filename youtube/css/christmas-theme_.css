@@ -1,5 +1,5 @@
 /* Christmas-only color labels, section frames, trees and presents. */
-:root { --ml-christmas-test-revision: 88d9a497; } /* TEST diagnostic fingerprint only */
+:root { --ml-christmas-test-revision: 11ed4119; } /* TEST diagnostic fingerprint only */
 html[data-seasonal-theme="christmas"][data-theme="dark"] {
   --bg:#031c0c; --bg-raised:#062211; --bg-card:#082713;
   --line:#647d52; --red:#d7493d; --red-bright:#ff7667;
@@ -1172,4 +1172,17 @@ html[data-seasonal-theme="christmas"][data-theme] :is(#recentUploadsSection #rec
 html[data-seasonal-theme="christmas"][data-theme] .game-guides-section .game-guides-count::after {
   content:""; position:absolute; bottom:-1px; left:0; right:0; height:2px;
   background:var(--xmas-panel-surface); pointer-events:none; z-index:1;
+}
+
+/* Give desktop decorations more room without changing touch layouts. */
+@media (min-width:1440px) and (hover:hover) and (pointer:fine) {
+  html[data-seasonal-theme="christmas"] .banner-wrap {
+    --xmas-original-tree-slot:clamp(48px,8vw,148px);
+    --xmas-tree-slot:calc((var(--xmas-original-tree-slot) - 12px)*1.15 + 12px);
+    background-size:calc((var(--xmas-original-tree-slot) - 12px)*.82) auto,calc((var(--xmas-original-tree-slot) - 12px)*.82) auto,calc(var(--xmas-tree-slot) - 12px) auto,calc(var(--xmas-tree-slot) - 12px) auto!important;
+  }
+  html[data-seasonal-theme="christmas"] #recentUploadsSection {
+    /* Keep a gap between the snowman and the content edge at narrower widths. */
+    background-size:min(135px,calc(((100% - 1400px)/2 + 14px)*1.25),calc((100% - 1400px)/2 + 22px - max(7px,calc((100% - 1400px)/4 - 40px)))) auto!important;
+  }
 }
