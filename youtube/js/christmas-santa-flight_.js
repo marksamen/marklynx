@@ -33,7 +33,7 @@
   // TEST-only, read-only snapshot. No global controls and no polling timers.
   window.mlChristmasSantaDiagnostics = function () {
     var actor=santa&&santa.firstElementChild, r=actor&&actor.getBoundingClientRect();
-    return {revision:'dedcc500',state:status,blocked:blocked()||null,asset:assetState,
+    return {revision:'e51d4139',state:status,blocked:blocked()||null,asset:assetState,
       deliveryAsset:deliveryState,deliveryError:deliveryError||null,assetURL:assetURL,assetWidth:artwork?artwork.naturalWidth:0,lastError:lastError||null,
       nextInMs:nextAt===null?null:Math.max(0,nextAt-Date.now()),counts:Object.assign({},counts),
       safeArea:window.mlChristmasSafeArea?window.mlChristmasSafeArea.measure():null,
@@ -122,9 +122,10 @@
     status='waiting for coordinator';
     if(window.mlChristmasCoordinator)window.mlChristmasCoordinator.request('santa','ml-christmas-santa',fly,reconcile);
   }
-  function fly() {
+  function fly(manualMode) {
     if (!allowed() || santa) {reconcile();return;}
-    if(effectOn('santa')&&(assetState!=='ready'||!artwork||!artwork.complete||!artwork.naturalWidth)){
+    if(manualMode==='flyby'&&!effectOn('santa')||manualMode==='delivery'&&!effectOn('delivery')){schedule();return;}
+    if(manualMode!=='delivery'&&effectOn('santa')&&(assetState!=='ready'||!artwork||!artwork.complete||!artwork.naturalWidth)){
       assetState='error';artwork=null;lastError='artwork not ready at launch';counts.errors++;reconcile();return;
     }
     var boundary=window.mlChristmasSafeArea,area=boundary&&boundary.measure();
@@ -135,9 +136,9 @@
     var minY=Math.ceil(Math.max(vh*.10,area.top+rise));
     var maxHeight=Math.min(vh*.72,area.bottom-minY);
     if(maxHeight<24){counts.geometrySkips++;schedule();return;}
-    if(!effectOn('santa')){if(!delivery(vw,vh,minY,pad)){counts.geometrySkips++;schedule();}return;}
+    if(manualMode==='delivery'||!effectOn('santa')){if(!delivery(vw,vh,minY,pad)){counts.geometrySkips++;schedule();}return;}
     // First event is an ordinary flyby. Ensure a delivery after at most two ordinary flights when artwork and geometry permit it.
-    if(started && ordinarySinceDelivery>0 && (ordinarySinceDelivery>=2 || Math.random()<.5) && delivery(vw,vh,minY,pad))return;
+    if(manualMode!=='flyby' && started && ordinarySinceDelivery>0 && (ordinarySinceDelivery>=2 || Math.random()<.5) && delivery(vw,vh,minY,pad))return;
     var w=Math.floor(Math.min(vw*.90,940,maxHeight*940/260));
     var h=w*260/940;
     if(w<100||h<24){counts.geometrySkips++;schedule();return;}

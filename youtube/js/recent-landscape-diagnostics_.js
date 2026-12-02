@@ -3,7 +3,7 @@
   'use strict';
   if (document.getElementById('ml-recent-diag')) return;
   var diagnosticResource=document.currentScript?document.currentScript.src:'unknown';
-  var projectRevision='CHRISTMAS EFFECT MANAGEMENT — REV02';
+  var projectRevision='CHRISTMAS EFFECT MANAGEMENT — REV03';
   var panel = document.createElement('div');
   panel.id = 'ml-recent-diag';
   panel.setAttribute('role', 'region');
@@ -27,6 +27,17 @@
   [refreshBtn,copyBtn,downloadBtn,resetBtn].forEach(function(b){controls.appendChild(b);});
   var copyStatus=document.createElement('span');copyStatus.setAttribute('aria-live','polite');controls.appendChild(copyStatus);
   var manual=document.createElement('textarea');manual.hidden=true;manual.readOnly=true;manual.setAttribute('aria-label','Diagnostic report for manual copy');manual.style.cssText='width:100%;height:100px;box-sizing:border-box';content.appendChild(manual);
+  var triggerPanel=document.createElement('details');triggerPanel.style.cssText='margin:6px 0;border:1px solid #ffcc00;padding:5px';
+  var triggerSummary=document.createElement('summary');triggerSummary.textContent='Christmas animation testing';triggerSummary.style.cursor='pointer';triggerPanel.appendChild(triggerSummary);
+  var triggerFeedback=document.createElement('div');triggerFeedback.setAttribute('aria-live','polite');triggerFeedback.textContent='Requests respect settings and the normal animation lock.';triggerPanel.appendChild(triggerFeedback);
+  var triggerRows=[];
+  [['santa','Santa flyby'],['delivery','Chimney delivery'],['train','Train'],['star','Shooting star'],['elf','Peeking elf'],['footprints','Footprints'],['gingerbread','Gingerbread man'],['fireworks','Fireworks'],['confetti','Confetti'],['toast','Celebration toast']].forEach(function(pair){
+    var row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:5px 0';
+    var b=button(pair[1]+' — trigger');b.style.whiteSpace='normal';b.setAttribute('aria-label','Trigger '+pair[1]);var state=document.createElement('span');state.style.flex='1';row.appendChild(b);row.appendChild(state);triggerPanel.appendChild(row);triggerRows.push({key:pair[0],state:state});
+    b.addEventListener('click',function(){var api=window.mlChristmasTestTriggers;triggerFeedback.textContent=pair[1]+': '+(api?api.trigger(pair[0]):'Coordinator not loaded');render('Manual trigger');});
+  });content.appendChild(triggerPanel);
+  function updateTriggerStates(){if(!triggerPanel.open)return;var api=window.mlChristmasTestTriggers;triggerRows.forEach(function(r){r.state.textContent=api?api.status(r.key):'Not loaded';});}
+  triggerPanel.addEventListener('toggle',updateTriggerStates);
   var body=document.createElement('div');content.appendChild(body);
   var minimized=false;
   // The stored coordinates are normalized across available travel, separately for each layout.
@@ -124,6 +135,7 @@
       ' seasonal='+root.getAttribute('data-seasonal-theme')+' theme='+root.getAttribute('data-theme')];
 
     lines.push(turnstileReport());
+    lines.push('MANUAL CHRISTMAS TRIGGERS: '+(window.mlChristmasTestTriggers?JSON.stringify(window.mlChristmasTestTriggers.diagnostics()):'not loaded'));
     lines.push('CHRISTMAS EFFECTS: '+(typeof window.mlChristmasEffectsDiagnostics==='function'?JSON.stringify(window.mlChristmasEffectsDiagnostics()):'not loaded'));
     lines.push('CHRISTMAS CSS fingerprint='+getComputedStyle(root).getPropertyValue('--ml-christmas-test-revision').trim());
     lines.push('SANTA: '+(typeof window.mlChristmasSantaDiagnostics==='function'?JSON.stringify(window.mlChristmasSantaDiagnostics()):'scheduler not loaded'));
@@ -173,7 +185,7 @@
     return lines.join('\n');
   }
   function render(reason){
-    var report=capture(reason);
+    updateTriggerStates();var report=capture(reason);
     var state=report.split('\n').slice(1).join('\n');
     if(state!==previous){previous=state;trace.push(report);if(trace.length>3)trace.shift();}
     body.textContent=trace.join('\n---\n');

@@ -26,15 +26,20 @@
   if(candidates.length===1&&candidates[0]===last&&waiting.size>1){
    served.clear();candidates=Array.from(waiting.keys()).filter(function(k){return k!==last;});
   }
-  var key=candidates[Math.floor(Math.random()*candidates.length)],entry=waiting.get(key);
+  var key=candidates[Math.floor(Math.random()*candidates.length)];
+  launchEntry(key);
+ }
+ function launchEntry(key,variant){
+  var entry=waiting.get(key);
   waiting.delete(key);served.add(key);last=key;active=entry;launching=true;counts.attempts++;
-  try{entry.launch();}catch(e){counts.errors++;lastError=String(e&&e.message||e);}
+  try{entry.launch(variant);}catch(e){counts.errors++;lastError=String(e&&e.message||e);}
   launching=false;
   // Launches are synchronous. A geometry skip must not reserve the screen.
   // An existing node retains the lock even if its launch threw an exception.
   if(document.getElementById(entry.id)){counts.launches++;}
   else{active=null;counts.skips++;}
-  arm();
+  var launched=!!document.getElementById(entry.id);
+  arm();return launched;
  }
  function request(key,id,launch,recover){
   if(blocked()||!enabled(key)||typeof launch!=='function')return;
@@ -62,7 +67,29 @@
  document.addEventListener('visibilitychange',reconcile);
  window.addEventListener('beforeprint',function(){printing=true;reconcile();});window.addEventListener('afterprint',function(){printing=false;reconcile();});
  window.addEventListener('pagehide',function(){hiddenPage=true;reconcile();});window.addEventListener('pageshow',function(){hiddenPage=false;reconcile();});
+ // Manual requests use the same lock and launch path as scheduled events.
+ var manualLast=null,manualCount=0;
+ function manualStatus(effect){
+  var key=effect==='delivery'?'santa':effect;
+  if(!['santa','delivery','train','star','elf','footprints','gingerbread','fireworks','confetti','toast'].includes(effect))return 'Unknown effect';
+  if(window.mlChristmasEffectEnabled&&!window.mlChristmasEffectEnabled(effect))return 'Disabled / settings pending';
+  if(blocked())return 'Blocked by page state';
+  var mode=root.getAttribute('data-ml-celebration-mode'),ny=['fireworks','confetti','toast'].includes(effect);
+  if(ny&&mode!=='new_year')return 'Requires New Year mode';
+  if(!ny&&['santa','delivery','train','footprints'].includes(effect)&&['new_year','pending'].includes(mode))return 'Blocked by celebration mode';
+  if(active||launching){var node=active&&document.getElementById(active.id);return active&&active.key===key&&(key!=='santa'||node&&node.dataset.santaMode===(effect==='delivery'?'delivery':'flyby'))?'Running':'Another effect running';}
+  if(key==='santa'&&typeof window.mlChristmasSantaDiagnostics==='function'){
+   var d=window.mlChristmasSantaDiagnostics();if(effect==='delivery'&&d.deliveryAsset!=='ready'||effect==='santa'&&d.asset!=='ready')return 'Artwork not ready';
+  }
+  return waiting.has(key)?'Ready':'Not queued / actor blocked';
+ }
+ function trigger(effect){
+  var state=manualStatus(effect),key=effect==='delivery'?'santa':effect;
+  if(state==='Ready'){stopTimer();state=launchEntry(key,key==='santa'?(effect==='delivery'?'delivery':'flyby'):undefined)?'Started':'Launch skipped (check geometry / actor diagnostics)';}
+  manualCount++;manualLast={effect:effect,result:state,at:new Date().toISOString()};return state;
+ }
+ window.mlChristmasTestTriggers=Object.freeze({status:manualStatus,trigger:trigger,diagnostics:function(){return {count:manualCount,last:manualLast};}});
  window.mlChristmasCoordinator=Object.freeze({request:request,cancel:cancel,done:done});
- window.mlChristmasCoordinatorDiagnostics=function(){return {revision:'aaab2365',blocked:blocked(),active:active?active.key:null,waiting:Array.from(waiting.keys()),last:last,nextInMs:due===null?null:Math.max(0,due-Date.now()),counts:Object.assign({},counts),lastError:lastError};};
+ window.mlChristmasCoordinatorDiagnostics=function(){return {revision:'03bd93c9',blocked:blocked(),active:active?active.key:null,waiting:Array.from(waiting.keys()),last:last,nextInMs:due===null?null:Math.max(0,due-Date.now()),counts:Object.assign({},counts),lastError:lastError};};
  bindModal();
 })();
