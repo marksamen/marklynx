@@ -2,6 +2,9 @@
 const $=id=>document.getElementById(id);
 let theme=null,saved=null,draft="none",busy=false,dialogActive=false,sequence=0;
 const session=crypto.randomUUID(), pending=new Map();
+const effectKeys=["trees","snowman","lights","ribbons","snow","santa","delivery","train","star","elf","footprints","gingerbread","fireworks","confetti","toast","garland"];
+const validEffects=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===effectKeys.length&&effectKeys.every(k=>Object.prototype.hasOwnProperty.call(v,k)&&typeof v[k]==='boolean');
+let effectsSaved=null,effectsDraft=null,effectsVersion=null;
 const validYear=y=>Number.isInteger(y)&&y>=2000&&y<=9999;
 const label=m=>({none:"OFF",christmas:"Christmas",new_year:"New Year",halloween:"Halloween"}[m]);
 function status(id,message,state=""){ $(id).textContent=message;$(id).dataset.state=state; }
@@ -20,6 +23,10 @@ window.addEventListener("message",e=>{
 });
 function render(){
  const locked=busy||dialogActive;
+ const effectsLocked=locked||!effectsSaved;
+ for(const k of effectKeys){const b=$("effect-"+k);const on=effectsDraft?.[k]===true;b.textContent=effectsDraft?(on?"ON":"OFF"):"—";b.setAttribute("aria-checked",String(on));b.disabled=effectsLocked;}
+ $("effectsOn").disabled=effectsLocked;$("effectsOff").disabled=effectsLocked;$("effectsReload").disabled=locked;
+ $("effectsSave").disabled=effectsLocked||!effectKeys.some(k=>effectsSaved[k]!==effectsDraft[k]);
  const celebrationLocked=locked||theme!=="christmas"||saved===null;
  $("theme").disabled=locked||theme===null;$("themeSave").disabled=locked||theme===null||$("theme").value===theme;
  for(const [id,mode] of [["christmas","christmas"],["newYear","new_year"]]){
@@ -46,12 +53,21 @@ function showDialog(title,message,confirm=false,error=false){
 }
 function adoptTheme(r){theme=r.theme;$("theme").value=theme;status("themeStatus","Saved PROD theme: "+label(theme),"ok");}
 function adoptCelebration(r){saved={mode:r.mode,year:r.year};draft=r.mode;$("year").value=String(r.year);status("celebrationStatus",`Saved PROD celebration: ${label(r.mode)} · New Year ${r.year}`,"ok");}
+function adoptEffects(r){
+ if(!validEffects(r.effects)||!Number.isInteger(r.version)||r.version<1||r.version>2147483647)throw new Error("Invalid saved effects response");
+ effectsSaved={...r.effects};effectsDraft={...r.effects};effectsVersion=r.version;
+ status("effectsStatus",`Saved PROD effects: ${effectKeys.filter(k=>effectsSaved[k]).length}/${effectKeys.length} enabled`,"ok");
+}
+async function readEffects(){
+ effectsSaved=effectsDraft=effectsVersion=null;render();status("effectsStatus","Reading PROD Christmas effects…");
+ try{adoptEffects(await request({action:"get-christmas-effects"}));}catch(e){status("effectsStatus",e.message,"error");}
+}
 async function load(){
  if(busy||dialogActive)return;busy=true;theme=null;saved=null;draft="none";$("year").value="";render();
  status("themeStatus","Reading PROD theme…");status("celebrationStatus","Reading PROD celebration settings…");
  try{adoptTheme(await request({action:"get-seasonal-theme"}));}catch(e){status("themeStatus",e.message,"error");}
  try{adoptCelebration(await request({action:"get-seasonal-celebration"}));}catch(e){status("celebrationStatus",e.message,"error");}
- busy=false;render();
+ await readEffects();busy=false;render();
 }
 $("theme").onchange=render;$("year").oninput=render;$("reload").onclick=load;
 for(const [id,mode] of [["christmas","christmas"],["newYear","new_year"]])$(id).onclick=()=>{if($(id).disabled)return;draft=draft===mode?"none":mode;render();};
@@ -68,5 +84,16 @@ $("celebrationSave").onclick=async()=>{
  busy=true;render();status("celebrationStatus","Saving PROD celebration settings…");
  try{adoptCelebration(await request({action:"set-seasonal-celebration",...value}));busy=false;await dialog("Celebration Settings Saved",`PROD celebration: ${label(saved.mode)}. New Year ${saved.year}.`);}
  catch(e){saved=null;draft="none";status("celebrationStatus",e.message+" Reload Settings before retrying.","error");busy=false;await dialog("Celebration Save Failed",e.message,false,true);}finally{busy=false;render();}
+};
+for(const k of effectKeys)$("effect-"+k).onclick=()=>{if($("effect-"+k).disabled)return;effectsDraft[k]=!effectsDraft[k];render();};
+for(const [id,on] of [["effectsOn",true],["effectsOff",false]])$(id).onclick=()=>{if($(id).disabled)return;effectsDraft=Object.fromEntries(effectKeys.map(k=>[k,on]));render();};
+$("effectsReload").onclick=async()=>{if(busy||dialogActive)return;busy=true;try{await readEffects();}finally{busy=false;render();}};
+$("effectsSave").onclick=async()=>{
+ if($("effectsSave").disabled)return;
+ const value={effects:{...effectsDraft},expected_version:effectsVersion};
+ if(!await dialog("Save Christmas Effects?",`Apply ${effectKeys.filter(k=>value.effects[k]).length}/${effectKeys.length} enabled effects to PROD?`,true))return;
+ busy=true;render();status("effectsStatus","Saving PROD Christmas effects…");
+ try{adoptEffects(await request({action:"set-christmas-effects",...value}));busy=false;await dialog("Christmas Effects Saved","Open public PROD pages apply the new settings on their next check.");}
+ catch(e){effectsSaved=effectsDraft=effectsVersion=null;status("effectsStatus",e.message+" Reload Effects before retrying.","error");busy=false;await dialog("Effects Save Failed",e.message,false,true);}finally{busy=false;render();}
 };
 render();load();
