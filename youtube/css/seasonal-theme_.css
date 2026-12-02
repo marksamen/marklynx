@@ -1583,3 +1583,8 @@ html[data-seasonal-theme="halloween"][data-theme] #recentUploadsSection #recentU
 html[data-seasonal-theme="halloween"][data-theme]:has(#gridBtn.active) .game-guides-section .game-guides-count::after {
   background:var(--ml-hw-grid-surface)!important;
 }
+
+/* Independent Halloween ribbon artwork visibility; retain seasonal color and geometry. */
+html[data-seasonal-theme="halloween"][data-theme][data-ml-halloween-off~="ribbons"] {
+  --ml-hw-heading-left:none; --ml-hw-heading-right:none; --ml-hw-heading-horizon:none;
+}
