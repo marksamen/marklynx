@@ -1,5 +1,5 @@
 /* Christmas-only color labels, section frames, trees and presents. */
-:root { --ml-christmas-test-revision: 1b38a05a; } /* TEST diagnostic fingerprint only */
+:root { --ml-christmas-test-revision: 3b818c18; } /* TEST diagnostic fingerprint only */
 html[data-seasonal-theme="christmas"][data-theme="dark"] {
   --bg:#031c0c; --bg-raised:#062211; --bg-card:#082713;
   --line:#647d52; --red:#d7493d; --red-bright:#ff7667;
@@ -697,7 +697,7 @@ html[data-seasonal-theme="christmas"] .banner-wrap::before {
    Place the repeating light string behind the two bows, above the garland.
    Reuse its existing height, width and pointer-events behavior. */
 html[data-seasonal-theme="christmas"] .banner-wrap::before {
-  background-image:var(--xmas-banner-bow),var(--xmas-banner-bow),var(--xmas-garland-lights),url("../images/christmas-garland_.png?v=a74707c7")!important;
+  background-image:var(--xmas-banner-bow),var(--xmas-banner-bow),var(--xmas-garland-lights),var(--xmas-banner-garland-art,url("../images/christmas-garland_.png?v=a74707c7"))!important;
   background-size:auto 100%,auto 100%,auto 100%,auto 100%!important;
   background-position:left 4px center,right 4px center,center,center!important;
   background-repeat:no-repeat,no-repeat,repeat-x,repeat-x!important;
@@ -1193,3 +1193,5 @@ html[data-seasonal-theme="christmas"][data-ml-effects-off~="snowman"] body {--xm
 html[data-seasonal-theme="christmas"][data-ml-effects-off~="lights"] .banner-wrap {--xmas-garland-lights:none!important;}
 html[data-seasonal-theme="christmas"][data-ml-effects-off~="ribbons"][data-theme] :is(#recentUploadsSection .recent-uploads-head,.game-guides-section .game-guides-head) {background-image:none!important;background-color:var(--xmas-control)!important;}
 html[data-seasonal-theme="christmas"][data-ml-effects-off~="snow"] #ml-christmas-snow {display:none!important;}
+
+html[data-seasonal-theme="christmas"][data-ml-effects-off~="garland"] .banner-wrap {--xmas-banner-bow:none!important;--xmas-banner-garland-art:none!important;}
