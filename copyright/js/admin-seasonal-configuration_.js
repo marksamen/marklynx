@@ -12,7 +12,8 @@ export function initSeasonalConfiguration({auth,url}){
     if(busy){send({ok:false,error:"Another seasonal request is in progress. Retry shortly."});return;}
     const a=payload?.action, modes=["none","christmas","new_year"], themes=["none","halloween","christmas"];
     const validYear=y=>Number.isInteger(y)&&y>=2000&&y<=9999;
-    const effectKeys=["trees","snowman","lights","ribbons","snow","santa","delivery","train","star","elf","footprints","gingerbread","fireworks","confetti","toast","garland"], validEffects=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===effectKeys.length&&effectKeys.every(k=>Object.prototype.hasOwnProperty.call(v,k)&&typeof v[k]==='boolean');
+    const christmasKeys=["trees","snowman","lights","ribbons","snow","santa","delivery","train","star","elf","footprints","gingerbread","fireworks","confetti","toast","garland"];
+    const effectKeys=typeof a==='string'&&a.endsWith('halloween-effects')?["webs","spiders","pumpkins","fog","bats","ghosts","eyes","ribbons","sounds","creature_sounds","bat_sound","ui_chimes"]:christmasKeys, validEffects=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===effectKeys.length&&effectKeys.every(k=>Object.prototype.hasOwnProperty.call(v,k)&&typeof v[k]==='boolean');
     const validVersion=v=>Number.isInteger(v)&&v>=1&&v<=2147483647;
     let clean={action:a};
     if(a==="set-seasonal-theme"){
@@ -20,10 +21,10 @@ export function initSeasonalConfiguration({auth,url}){
     }else if(a==="set-seasonal-celebration"){
       if(!modes.includes(payload.mode)||!modes.includes(payload.expected_mode)||!validYear(payload.year)||!validYear(payload.expected_year)){send({ok:false,error:"Invalid celebration settings"});return;}
       clean={action:a,mode:payload.mode,year:payload.year,expected_mode:payload.expected_mode,expected_year:payload.expected_year};
-    }else if(a==="set-christmas-effects"){
-      if(!validEffects(payload.effects)||!validVersion(payload.expected_version)){send({ok:false,error:"Invalid Christmas effect settings"});return;}
+    }else if((a==="set-christmas-effects"||a==="set-halloween-effects")){
+      if(!validEffects(payload.effects)||!validVersion(payload.expected_version)){send({ok:false,error:"Invalid seasonal effect settings"});return;}
       clean={action:a,effects:Object.fromEntries(effectKeys.map(k=>[k,payload.effects[k]])),expected_version:payload.expected_version};
-    }else if(!["get-seasonal-theme","get-seasonal-celebration","get-christmas-effects"].includes(a)){send({ok:false,error:"Action not permitted"});return;}
+    }else if(!["get-seasonal-theme","get-seasonal-celebration","get-christmas-effects","get-halloween-effects"].includes(a)){send({ok:false,error:"Action not permitted"});return;}
     busy=true;
     try{
       const user=auth.currentUser;if(!user)throw new Error("Admin login required");
@@ -32,8 +33,8 @@ export function initSeasonalConfiguration({auth,url}){
       const data=await res.json().catch(()=>({}));
       if(!res.ok||data.ok!==true)throw new Error(String(data.error||("HTTP "+res.status)).slice(0,240));
       if(auth.currentUser!==user)throw new Error("Admin session changed");
-      if(a.endsWith("christmas-effects")){
-        if(!validEffects(data.effects)||!validVersion(data.version))throw new Error("Invalid stored Christmas effects response");send({ok:true,effects:data.effects,version:data.version});
+      if(a.endsWith("christmas-effects")||a.endsWith("halloween-effects")){
+        if(!validEffects(data.effects)||!validVersion(data.version))throw new Error("Invalid stored seasonal effects response");send({ok:true,effects:data.effects,version:data.version});
       }else if(a.endsWith("seasonal-theme")){
         if(!themes.includes(data.theme))throw new Error("Invalid stored theme response");send({ok:true,theme:data.theme});
       }else{
