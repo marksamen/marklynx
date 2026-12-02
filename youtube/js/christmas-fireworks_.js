@@ -51,7 +51,7 @@
  document.addEventListener('visibilitychange',reconcile);
  window.addEventListener('beforeprint',()=>{printing=true;reconcile();});window.addEventListener('afterprint',()=>{printing=false;reconcile();});
  window.addEventListener('pagehide',()=>{hiddenPage=true;reconcile();});window.addEventListener('pageshow',()=>{hiddenPage=false;reconcile();});
- window.addEventListener('resize',()=>{cancel();reconcile();});
+ window.addEventListener('resize',()=>{if(node&&window.mlChristmasSafeArea&&window.mlChristmasSafeArea.preserveOnResize&&window.mlChristmasSafeArea.preserveOnResize(node))return;cancel();reconcile();});
  window.mlChristmasFireworksDiagnostics=()=>({revision:'f1f426f5',blocked:blocked(),active:!!node,launches,completed,cancelled,postponed,last});
  bindModal();
 })();

@@ -79,7 +79,7 @@
  document.addEventListener('visibilitychange',reconcile);
  window.addEventListener('beforeprint',function(){printing=true;reconcile();});window.addEventListener('afterprint',function(){printing=false;reconcile();});
  window.addEventListener('pagehide',function(){hiddenPage=true;reconcile();});window.addEventListener('pageshow',function(){hiddenPage=false;reconcile();});
- window.addEventListener('resize',function(){cancelActive();reconcile();});
+ window.addEventListener('resize',function(){if(node&&window.mlChristmasSafeArea&&window.mlChristmasSafeArea.preserveOnResize&&window.mlChristmasSafeArea.preserveOnResize(node))return;cancelActive();reconcile();});
  window.mlChristmasGingerbreadDiagnostics=function(){return {revision:'5c92051c',blocked:blocked(),active:!!node,launches:launches,completed:completed,cancelled:cancelled,postponed:postponed,lastFlight:last};};
  bindModal();
 })();

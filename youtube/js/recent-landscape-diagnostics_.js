@@ -3,7 +3,7 @@
   'use strict';
   if (document.getElementById('ml-recent-diag')) return;
   var diagnosticResource=document.currentScript?document.currentScript.src:'unknown';
-  var projectRevision='CHRISTMAS SCROLL DIAGNOSTICS — REV02';
+  var projectRevision='CHRISTMAS SCROLL CANCELLATION — REV02';
   // Bounded, local-only trace. No event handlers alter animation state.
   var scrollTrace=[],scrollSequence=0,scrollRun=null,scrollRunId=0,scrollDropped=0,scrollLast={};
   function scrollViewport(){
@@ -34,7 +34,7 @@
   if(window.visualViewport)['scroll','resize'].forEach(function(type){window.visualViewport.addEventListener(type,function(e){recordViewport('visualViewport',e);},{capture:true,passive:true});});
   document.addEventListener('visibilitychange',function(e){recordViewport('document',e);},true);
   function scrollReport(){
-    var resources=Array.from(document.querySelectorAll('script[src]')).map(function(s){return s.getAttribute('src');}).filter(function(s){return /christmas-safe-area_|christmas-coordinator_|recent-landscape-diagnostics_/.test(s);});
+    var resources=Array.from(document.querySelectorAll('script[src]')).map(function(s){return s.getAttribute('src');}).filter(function(s){return /christmas-(safe-area|coordinator|santa-flight|shooting-star|elf|train|footprints|gingerbread|fireworks|confetti|toast)_|recent-landscape-diagnostics_/.test(s);});
     return ['Development: '+projectRevision,'CHRISTMAS SCROLL TRACE — local session, '+scrollTrace.length+' records, '+scrollDropped+' dropped',
       'Resources: '+resources.join(' | '),'Current viewport: '+JSON.stringify(scrollViewport())].concat(scrollTrace.map(function(e){return JSON.stringify(e);})).join('\n');
   }

@@ -182,7 +182,7 @@
   if(motion.addEventListener)motion.addEventListener('change',reconcile);
   else if(motion.addListener)motion.addListener(reconcile);
   document.addEventListener('visibilitychange',reconcile);
-  window.addEventListener('resize',function(){if(santa){clearSanta(false);reconcile();}});
+  window.addEventListener('resize',function(){if(santa&&window.mlChristmasSafeArea&&window.mlChristmasSafeArea.preserveOnResize&&window.mlChristmasSafeArea.preserveOnResize(santa))return;if(santa){clearSanta(false);reconcile();}});
   window.addEventListener('beforeprint',function(){printing=true;reconcile();});
   window.addEventListener('afterprint',function(){printing=false;reconcile();});
   window.addEventListener('pagehide',function(){suspended=true;reconcile();});

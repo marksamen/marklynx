@@ -35,7 +35,7 @@
  new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-ml-effects-off','data-seasonal-theme','data-ml-celebration-mode']});
  if(motion.addEventListener)motion.addEventListener('change',reconcile);else if(motion.addListener)motion.addListener(reconcile);
  document.addEventListener('visibilitychange',reconcile);window.addEventListener('beforeprint',function(){printing=true;reconcile();});window.addEventListener('afterprint',function(){printing=false;reconcile();});window.addEventListener('pagehide',function(){hiddenPage=true;reconcile();});window.addEventListener('pageshow',function(){hiddenPage=false;reconcile();});
- window.addEventListener('resize',function(){if(node){cancelled++;clearNode();}reconcile();});
+ window.addEventListener('resize',function(){if(node&&window.mlChristmasSafeArea&&window.mlChristmasSafeArea.preserveOnResize&&window.mlChristmasSafeArea.preserveOnResize(node))return;if(node){cancelled++;clearNode();}reconcile();});
  window.mlChristmasTrainDiagnostics=function(){return {revision:'6325f474',asset:asset,blocked:blocked(),active:!!node,nextInMs:due===null?null:Math.max(0,due-Date.now()),launches:launches,completed:completed,cancelled:cancelled,postponed:postponed,lastFlight:last};};
  bindModal();
 })();
