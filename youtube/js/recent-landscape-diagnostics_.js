@@ -3,7 +3,43 @@
   'use strict';
   if (document.getElementById('ml-recent-diag')) return;
   var diagnosticResource=document.currentScript?document.currentScript.src:'unknown';
-  var projectRevision='HALLOWEEN EFFECT MANAGEMENT — REV01';
+  var projectRevision='CHRISTMAS SCROLL DIAGNOSTICS — REV02';
+  // Bounded, local-only trace. No event handlers alter animation state.
+  var scrollTrace=[],scrollSequence=0,scrollRun=null,scrollRunId=0,scrollDropped=0,scrollLast={};
+  function scrollViewport(){
+    var v=window.visualViewport,r=document.documentElement,m=document.getElementById('videoModalOverlay');
+    return {inner:[innerWidth,innerHeight],client:[r.clientWidth,r.clientHeight],page:[window.scrollX,window.scrollY],
+      visual:v?{width:v.width,height:v.height,offsetLeft:v.offsetLeft,offsetTop:v.offsetTop,pageLeft:v.pageLeft,pageTop:v.pageTop,scale:v.scale}:null,
+      orientation:matchMedia('(orientation:portrait)').matches?'portrait':'landscape',hidden:document.hidden,
+      theme:r.getAttribute('data-seasonal-theme'),celebration:r.getAttribute('data-ml-celebration-mode'),effectsOff:r.getAttribute('data-ml-effects-off'),videoOpen:!!(m&&m.classList.contains('open'))};
+  }
+  function recordScroll(kind,detail){
+    try{
+      if(kind==='launch-start'){scrollRun={id:++scrollRunId,key:detail.key,started:performance.now()};scrollLast={};}
+      if(!scrollRun)return;
+      var now=performance.now();
+      if(kind==='viewport-event'&&detail.type==='scroll'&&now-(scrollLast[detail.source]??-Infinity)<100)return;
+      if(kind==='viewport-event')scrollLast[detail.source]=now;
+      var entry={seq:++scrollSequence,ms:Math.round(now),run:scrollRun.id,effect:scrollRun.key,elapsedMs:Math.round(now-scrollRun.started),event:kind,detail:detail,viewport:scrollViewport()};
+      if(kind==='ended'||kind==='unexpected-removal')entry.stack=String(new Error().stack||'unavailable').split('\n').slice(0,12).join('\n');
+      scrollTrace.push(entry);if(scrollTrace.length>160){scrollTrace.shift();scrollDropped++;}
+      if(kind==='ended'||kind==='launch-result'&&!detail.launched)scrollRun=null;
+    }catch(_){/* Diagnostics must not interfere with animation execution. */}
+  }
+  function recordViewport(source,e){
+    if(source==='window'&&e.type==='scroll'&&e.target!==window&&e.target!==document&&e.target!==document.documentElement&&e.target!==document.body)return;
+    recordScroll('viewport-event',{source:source,type:e.type,trusted:e.isTrusted});
+  }
+  ['scroll','resize','orientationchange','pagehide','pageshow'].forEach(function(type){window.addEventListener(type,function(e){recordViewport('window',e);},{capture:true,passive:true});});
+  if(window.visualViewport)['scroll','resize'].forEach(function(type){window.visualViewport.addEventListener(type,function(e){recordViewport('visualViewport',e);},{capture:true,passive:true});});
+  document.addEventListener('visibilitychange',function(e){recordViewport('document',e);},true);
+  function scrollReport(){
+    var resources=Array.from(document.querySelectorAll('script[src]')).map(function(s){return s.getAttribute('src');}).filter(function(s){return /christmas-safe-area_|christmas-coordinator_|recent-landscape-diagnostics_/.test(s);});
+    return ['Development: '+projectRevision,'CHRISTMAS SCROLL TRACE — local session, '+scrollTrace.length+' records, '+scrollDropped+' dropped',
+      'Resources: '+resources.join(' | '),'Current viewport: '+JSON.stringify(scrollViewport())].concat(scrollTrace.map(function(e){return JSON.stringify(e);})).join('\n');
+  }
+  window.mlChristmasScrollTrace=Object.freeze({record:recordScroll,report:scrollReport});
+
   var panel = document.createElement('div');
   panel.id = 'ml-recent-diag';
   panel.setAttribute('role', 'region');
@@ -30,6 +66,11 @@
   var triggerPanel=document.createElement('details');triggerPanel.style.cssText='margin:6px 0;border:1px solid #ffcc00;padding:5px';
   var triggerSummary=document.createElement('summary');triggerSummary.textContent='Christmas animation testing';triggerSummary.style.cursor='pointer';triggerPanel.appendChild(triggerSummary);
   var triggerFeedback=document.createElement('div');triggerFeedback.setAttribute('aria-live','polite');triggerFeedback.textContent='Requests respect settings and the normal animation lock.';triggerPanel.appendChild(triggerFeedback);
+  var scrollTools=document.createElement('div');scrollTools.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:5px 0';
+  var copyScrollBtn=button('Copy scroll trace'),clearScrollBtn=button('Clear scroll trace');
+  scrollTools.appendChild(copyScrollBtn);scrollTools.appendChild(clearScrollBtn);triggerPanel.appendChild(scrollTools);
+  copyScrollBtn.addEventListener('click',function(){copyValue(scrollReport());});
+  clearScrollBtn.addEventListener('click',function(){scrollTrace=[];scrollDropped=0;scrollLast={};if(scrollRun)recordScroll('trace-cleared',{active:true});triggerFeedback.textContent='Scroll trace cleared. Trigger an effect, scroll, then copy the trace.';});
   var triggerRows=[];
   [['santa','Santa flyby'],['delivery','Chimney delivery'],['train','Train'],['star','Shooting star'],['elf','Peeking elf'],['footprints','Footprints'],['gingerbread','Gingerbread man'],['fireworks','Fireworks'],['confetti','Confetti'],['toast','Celebration toast']].forEach(function(pair){
     var row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:5px 0';
@@ -146,6 +187,7 @@
       ' seasonal='+root.getAttribute('data-seasonal-theme')+' theme='+root.getAttribute('data-theme')];
 
     lines.push(turnstileReport());
+    lines.push(reason==='Copy snapshot'||reason==='Save snapshot'?scrollReport():'CHRISTMAS SCROLL TRACE: '+scrollTrace.length+' records, '+scrollDropped+' dropped; latest: '+scrollTrace.slice(-4).map(function(e){return e.effect+'/'+e.event+' @'+e.ms+'ms';}).join(' | '));
     lines.push('MANUAL CHRISTMAS TRIGGERS: '+(window.mlChristmasTestTriggers?JSON.stringify(window.mlChristmasTestTriggers.diagnostics()):'not loaded'));
     lines.push('HALLOWEEN EFFECTS: '+(window.mlHalloweenEffectsDiagnostics?JSON.stringify(window.mlHalloweenEffectsDiagnostics()):'not loaded'));
     lines.push('MANUAL HALLOWEEN TRIGGERS: '+(window.mlHalloweenTestTriggers?JSON.stringify(window.mlHalloweenTestTriggers.diagnostics()):'not loaded'));
@@ -204,9 +246,8 @@
     body.textContent=trace.join('\n---\n');
   }
   var copySequence=0;
-  copyBtn.addEventListener('click',function(){
+  function copyValue(value){
     var sequence=++copySequence;
-    var value=capture('Copy snapshot');
     manual.hidden=true;copyStatus.textContent='Copying…';
     function fallback(){
       if(sequence!==copySequence)return;
@@ -220,7 +261,8 @@
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(success,fallback);}
       else fallback();
     }catch(e){fallback();}
-  });
+  }
+  copyBtn.addEventListener('click',function(){copyValue(capture('Copy snapshot'));});
   downloadBtn.addEventListener('click',function(){
     var value=capture('Save snapshot');
     var url=URL.createObjectURL(new Blob([value],{type:'text/plain;charset=utf-8'}));

@@ -4,6 +4,8 @@
  var root=document.documentElement,motion=matchMedia('(prefers-reduced-motion: reduce)'),mount=document.getElementById('mainModuleMount');
  var waiting=new Map(),served=new Set(),active=null,launching=false,last=null,timer=null,due=null,printing=false,hiddenPage=false,modal=null;
  var counts={attempts:0,launches:0,ended:0,skips:0,errors:0},lastError=null;
+  function trace(kind,detail){try{if(window.mlChristmasScrollTrace)window.mlChristmasScrollTrace.record(kind,detail);}catch(_){}}
+
  function blocked(){
   var v=document.getElementById('videoModalOverlay');
   return root.getAttribute('data-seasonal-theme')!=='christmas'||motion.matches||document.hidden||printing||hiddenPage||!document.body||!!(v&&v.classList.contains('open'));
@@ -32,6 +34,7 @@
  function launchEntry(key,variant){
   var entry=waiting.get(key);
   waiting.delete(key);served.add(key);last=key;active=entry;launching=true;counts.attempts++;
+  trace('launch-start',{key:key,id:entry.id,variant:variant||null});
   try{entry.launch(variant);}catch(e){counts.errors++;lastError=String(e&&e.message||e);}
   launching=false;
   // Launches are synchronous. A geometry skip must not reserve the screen.
@@ -39,6 +42,7 @@
   if(document.getElementById(entry.id)){counts.launches++;}
   else{active=null;counts.skips++;}
   var launched=!!document.getElementById(entry.id);
+  trace('launch-result',{key:key,id:entry.id,launched:launched,variant:variant||null});
   arm();return launched;
  }
  function request(key,id,launch,recover){
@@ -49,13 +53,14 @@
  function cancel(key){waiting.delete(key);arm();}
  function done(key){
   if(!active||active.key!==key||document.getElementById(active.id)||launching)return;
+  trace('ended',{key:key,id:active.id});
   active=null;counts.ended++;arm();
  }
  // Recover from unexpected removal (e.g. an application DOM rebuild). Normal
  // completion calls done() synchronously after cancelling sound and removing DOM.
  if(document.body)new MutationObserver(function(){
   if(active&&!launching&&!document.getElementById(active.id)){
-   var old=active;done(old.key);if(typeof old.recover==='function')old.recover();
+   var old=active;trace('unexpected-removal',{key:old.key,id:old.id});done(old.key);if(typeof old.recover==='function')old.recover();
   }
  }).observe(document.body,{childList:true});
  function reconcile(){waiting.forEach(function(entry,key){if(!enabled(key))waiting.delete(key);});if(blocked())stopTimer();else arm();}
