@@ -3,7 +3,7 @@
   'use strict';
   if (document.getElementById('ml-recent-diag')) return;
   var diagnosticResource=document.currentScript?document.currentScript.src:'unknown';
-  var projectRevision='CHRISTMAS SCROLL CANCELLATION — REV02';
+  var projectRevision='CHRISTMAS SCROLL CANCELLATION — REV03';
   // Bounded, local-only trace. No event handlers alter animation state.
   var scrollTrace=[],scrollSequence=0,scrollRun=null,scrollRunId=0,scrollDropped=0,scrollLast={};
   function scrollViewport(){
