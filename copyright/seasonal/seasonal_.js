@@ -5,6 +5,9 @@ const session=crypto.randomUUID(), pending=new Map();
 const effectKeys=["trees","snowman","lights","ribbons","snow","santa","delivery","train","star","elf","footprints","gingerbread","fireworks","confetti","toast","garland"];
 const validEffects=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===effectKeys.length&&effectKeys.every(k=>Object.prototype.hasOwnProperty.call(v,k)&&typeof v[k]==='boolean');
 let effectsSaved=null,effectsDraft=null,effectsVersion=null;
+const hwKeys=["webs","spiders","pumpkins","fog","bats","ghosts","eyes","ribbons","sounds","creature_sounds","bat_sound","ui_chimes"];
+const validHwEffects=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===hwKeys.length&&hwKeys.every(k=>Object.prototype.hasOwnProperty.call(v,k)&&typeof v[k]==='boolean');
+let hwSaved=null,hwDraft=null,hwVersion=null;
 const validYear=y=>Number.isInteger(y)&&y>=2000&&y<=9999;
 const label=m=>({none:"OFF",christmas:"Christmas",new_year:"New Year",halloween:"Halloween"}[m]);
 function status(id,message,state=""){ $(id).textContent=message;$(id).dataset.state=state; }
@@ -27,6 +30,10 @@ function render(){
  for(const k of effectKeys){const b=$("effect-"+k);const on=effectsDraft?.[k]===true;b.textContent=effectsDraft?(on?"ON":"OFF"):"—";b.setAttribute("aria-checked",String(on));b.disabled=effectsLocked;}
  $("effectsOn").disabled=effectsLocked;$("effectsOff").disabled=effectsLocked;$("effectsReload").disabled=locked;
  $("effectsSave").disabled=effectsLocked||!effectKeys.some(k=>effectsSaved[k]!==effectsDraft[k]);
+ const hwLocked=locked||!hwSaved;
+ for(const k of hwKeys){const b=$("hw-effect-"+k);const on=hwDraft?.[k]===true;b.textContent=hwDraft?(on?"ON":"OFF"):"—";b.setAttribute("aria-checked",String(on));b.disabled=hwLocked;}
+ $("hwEffectsOn").disabled=hwLocked;$("hwEffectsOff").disabled=hwLocked;$("hwEffectsReload").disabled=locked;
+ $("hwEffectsSave").disabled=hwLocked||!hwKeys.some(k=>hwSaved[k]!==hwDraft[k]);
  const celebrationLocked=locked||theme!=="christmas"||saved===null;
  $("theme").disabled=locked||theme===null;$("themeSave").disabled=locked||theme===null||$("theme").value===theme;
  for(const [id,mode] of [["christmas","christmas"],["newYear","new_year"]]){
@@ -62,12 +69,21 @@ async function readEffects(){
  effectsSaved=effectsDraft=effectsVersion=null;render();status("effectsStatus","Reading TEST Christmas effects…");
  try{adoptEffects(await request({action:"get-christmas-effects"}));}catch(e){status("effectsStatus",e.message,"error");}
 }
+function adoptHwEffects(r){
+ if(!validHwEffects(r.effects)||!Number.isInteger(r.version)||r.version<1||r.version>2147483647)throw new Error("Invalid saved effects response");
+ hwSaved={...r.effects};hwDraft={...r.effects};hwVersion=r.version;
+ status("hwEffectsStatus",`Saved TEST effects: ${hwKeys.filter(k=>hwSaved[k]).length}/${hwKeys.length} enabled`,"ok");
+}
+async function readHwEffects(){
+ hwSaved=hwDraft=hwVersion=null;render();status("hwEffectsStatus","Reading TEST Halloween effects…");
+ try{adoptHwEffects(await request({action:"get-halloween-effects"}));}catch(e){status("hwEffectsStatus",e.message,"error");}
+}
 async function load(){
  if(busy||dialogActive)return;busy=true;theme=null;saved=null;draft="none";$("year").value="";render();
  status("themeStatus","Reading TEST theme…");status("celebrationStatus","Reading TEST celebration settings…");
  try{adoptTheme(await request({action:"get-seasonal-theme"}));}catch(e){status("themeStatus",e.message,"error");}
  try{adoptCelebration(await request({action:"get-seasonal-celebration"}));}catch(e){status("celebrationStatus",e.message,"error");}
- await readEffects();busy=false;render();
+ await readEffects();await readHwEffects();busy=false;render();
 }
 $("theme").onchange=render;$("year").oninput=render;$("reload").onclick=load;
 for(const [id,mode] of [["christmas","christmas"],["newYear","new_year"]])$(id).onclick=()=>{if($(id).disabled)return;draft=draft===mode?"none":mode;render();};
@@ -95,5 +111,16 @@ $("effectsSave").onclick=async()=>{
  busy=true;render();status("effectsStatus","Saving TEST Christmas effects…");
  try{adoptEffects(await request({action:"set-christmas-effects",...value}));busy=false;await dialog("Christmas Effects Saved","Open public TEST pages apply the new settings on their next check.");}
  catch(e){effectsSaved=effectsDraft=effectsVersion=null;status("effectsStatus",e.message+" Reload Effects before retrying.","error");busy=false;await dialog("Effects Save Failed",e.message,false,true);}finally{busy=false;render();}
+};
+for(const k of hwKeys)$("hw-effect-"+k).onclick=()=>{if($("hw-effect-"+k).disabled)return;hwDraft[k]=!hwDraft[k];render();};
+for(const [id,on] of [["hwEffectsOn",true],["hwEffectsOff",false]])$(id).onclick=()=>{if($(id).disabled)return;hwDraft=Object.fromEntries(hwKeys.map(k=>[k,on]));render();};
+$("hwEffectsReload").onclick=async()=>{if(busy||dialogActive)return;busy=true;try{await readHwEffects();}finally{busy=false;render();}};
+$("hwEffectsSave").onclick=async()=>{
+ if($("hwEffectsSave").disabled)return;
+ const value={effects:{...hwDraft},expected_version:hwVersion};
+ if(!await dialog("Save Halloween Effects?",`Apply ${hwKeys.filter(k=>value.effects[k]).length}/${hwKeys.length} enabled effects to TEST?`,true))return;
+ busy=true;render();status("hwEffectsStatus","Saving TEST Halloween effects…");
+ try{adoptHwEffects(await request({action:"set-halloween-effects",...value}));busy=false;await dialog("Halloween Effects Saved","Open public TEST pages apply the new settings on their next check.");}
+ catch(e){hwSaved=hwDraft=hwVersion=null;status("hwEffectsStatus",e.message+" Reload Effects before retrying.","error");busy=false;await dialog("Effects Save Failed",e.message,false,true);}finally{busy=false;render();}
 };
 render();load();
