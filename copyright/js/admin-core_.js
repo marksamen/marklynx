@@ -5,7 +5,7 @@ import { loadTrafficAnalytics } from "./admin-traffic_.js";
 import { initTestContentControl } from "./admin-test-content_.js?v=7edbc5fc";
 import { initAdminPageModal } from "./admin-page-modal_.js?v=37279295";
 import { initMusicAdmin } from "./admin-music_.js?v=1516c657";
-import { initSeasonalConfiguration } from "./admin-seasonal-configuration_.js?v=c374f21e";
+import { initSeasonalConfiguration } from "./admin-seasonal-configuration_.js?v=6c4c442f";
 import { initDataSourceControl, loadDataSourceStatus, verifyTestDatabaseIdentity } from "./admin-data-source_.js";
 import { initGameManagement, loadGamesTest, loadQualityBadges,loadTextGuideOptions,loadPlatformOptions,loadGenreOptions,loadCompletionTypeOptions } from "./admin-game-management_.js?v=735a0efe";
 import { initRecentRefresh } from "./admin-recent-refresh_.js?v=2dc91dd2";

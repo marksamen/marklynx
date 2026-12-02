@@ -12,7 +12,7 @@ export function initSeasonalConfiguration({auth,url}){
     if(busy){send({ok:false,error:"Another seasonal request is in progress. Retry shortly."});return;}
     const a=payload?.action, modes=["none","christmas","new_year"], themes=["none","halloween","christmas"];
     const validYear=y=>Number.isInteger(y)&&y>=2000&&y<=9999;
-    const effectKeys=["trees","snowman","lights","ribbons","snow","santa","delivery","train","star","elf","footprints","gingerbread","fireworks","confetti","toast"], validEffects=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===effectKeys.length&&effectKeys.every(k=>Object.prototype.hasOwnProperty.call(v,k)&&typeof v[k]==='boolean');
+    const effectKeys=["trees","snowman","lights","ribbons","snow","santa","delivery","train","star","elf","footprints","gingerbread","fireworks","confetti","toast","garland"], validEffects=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===effectKeys.length&&effectKeys.every(k=>Object.prototype.hasOwnProperty.call(v,k)&&typeof v[k]==='boolean');
     const validVersion=v=>Number.isInteger(v)&&v>=1&&v<=2147483647;
     let clean={action:a};
     if(a==="set-seasonal-theme"){
