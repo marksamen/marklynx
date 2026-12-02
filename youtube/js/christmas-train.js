@@ -35,7 +35,7 @@
  new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-ml-effects-off','data-seasonal-theme','data-ml-celebration-mode']});
  if(motion.addEventListener)motion.addEventListener('change',reconcile);else if(motion.addListener)motion.addListener(reconcile);
  document.addEventListener('visibilitychange',reconcile);window.addEventListener('beforeprint',function(){printing=true;reconcile();});window.addEventListener('afterprint',function(){printing=false;reconcile();});window.addEventListener('pagehide',function(){hiddenPage=true;reconcile();});window.addEventListener('pageshow',function(){hiddenPage=false;reconcile();});
- window.addEventListener('resize',function(){if(node){cancelled++;clearNode();}reconcile();});
+ window.addEventListener('resize',function(){if(node&&window.mlChristmasSafeArea&&window.mlChristmasSafeArea.preserveOnResize&&window.mlChristmasSafeArea.preserveOnResize(node))return;if(node){cancelled++;clearNode();}reconcile();});
 
  bindModal();
 })();

@@ -80,7 +80,7 @@
   if(motion.addEventListener)motion.addEventListener('change',reconcile);
   else if(motion.addListener)motion.addListener(reconcile);
   document.addEventListener('visibilitychange',reconcile);
-  window.addEventListener('resize',function(){if(elf){clearElf();reconcile();}});
+  window.addEventListener('resize',function(){if(elf&&window.mlChristmasSafeArea&&window.mlChristmasSafeArea.preserveOnResize&&window.mlChristmasSafeArea.preserveOnResize(elf))return;if(elf){clearElf();reconcile();}});
   window.addEventListener('beforeprint',function(){printing=true;reconcile();});
   window.addEventListener('afterprint',function(){printing=false;reconcile();});
   window.addEventListener('pagehide',function(){suspended=true;reconcile();});
