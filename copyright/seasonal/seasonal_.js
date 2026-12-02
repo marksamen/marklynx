@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 let theme=null,saved=null,draft="none",busy=false,dialogActive=false,sequence=0;
 const session=crypto.randomUUID(), pending=new Map();
-const effectKeys=["trees","snowman","lights","ribbons","snow","santa","delivery","train","star","elf","footprints","gingerbread","fireworks","confetti","toast"];
+const effectKeys=["trees","snowman","lights","ribbons","snow","santa","delivery","train","star","elf","footprints","gingerbread","fireworks","confetti","toast","garland"];
 const validEffects=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===effectKeys.length&&effectKeys.every(k=>Object.prototype.hasOwnProperty.call(v,k)&&typeof v[k]==='boolean');
 let effectsSaved=null,effectsDraft=null,effectsVersion=null;
 const validYear=y=>Number.isInteger(y)&&y>=2000&&y<=9999;
