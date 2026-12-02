@@ -3,7 +3,7 @@
   'use strict';
   if (document.getElementById('ml-recent-diag')) return;
   var diagnosticResource=document.currentScript?document.currentScript.src:'unknown';
-  var projectRevision='CHRISTMAS EFFECT MANAGEMENT — REV03';
+  var projectRevision='HALLOWEEN EFFECT MANAGEMENT — REV01';
   var panel = document.createElement('div');
   panel.id = 'ml-recent-diag';
   panel.setAttribute('role', 'region');
@@ -38,6 +38,17 @@
   });content.appendChild(triggerPanel);
   function updateTriggerStates(){if(!triggerPanel.open)return;var api=window.mlChristmasTestTriggers;triggerRows.forEach(function(r){r.state.textContent=api?api.status(r.key):'Not loaded';});}
   triggerPanel.addEventListener('toggle',updateTriggerStates);
+  var hwPanel=document.createElement('details');hwPanel.style.cssText='margin:6px 0;border:1px solid #ffcc00;padding:5px';
+  var hwSummary=document.createElement('summary');hwSummary.textContent='Halloween animation testing';hwSummary.style.cursor='pointer';hwPanel.appendChild(hwSummary);
+  var hwFeedback=document.createElement('div');hwFeedback.setAttribute('aria-live','polite');hwFeedback.textContent='Requests respect settings and existing animation gates.';hwPanel.appendChild(hwFeedback);
+  var hwRows=[];
+  [['bats','Flying bats'],['ghosts','Ghosts'],['eyes','Glowing eyes']].forEach(function(pair){
+    var row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:5px 0';
+    var b=button(pair[1]+' — trigger');b.style.whiteSpace='normal';b.setAttribute('aria-label','Trigger '+pair[1]);var state=document.createElement('span');state.style.flex='1';row.appendChild(b);row.appendChild(state);hwPanel.appendChild(row);hwRows.push({key:pair[0],state:state});
+    b.addEventListener('click',function(){var api=window.mlHalloweenTestTriggers;hwFeedback.textContent=pair[1]+': '+(api?api.trigger(pair[0]):'Halloween effects not loaded');render('Manual trigger');});
+  });content.appendChild(hwPanel);
+  function updateHwStates(){if(!hwPanel.open)return;var api=window.mlHalloweenTestTriggers;hwRows.forEach(function(r){r.state.textContent=api?api.status(r.key):'Not loaded';});}
+  hwPanel.addEventListener('toggle',updateHwStates);
   var body=document.createElement('div');content.appendChild(body);
   var minimized=false;
   // The stored coordinates are normalized across available travel, separately for each layout.
@@ -136,6 +147,8 @@
 
     lines.push(turnstileReport());
     lines.push('MANUAL CHRISTMAS TRIGGERS: '+(window.mlChristmasTestTriggers?JSON.stringify(window.mlChristmasTestTriggers.diagnostics()):'not loaded'));
+    lines.push('HALLOWEEN EFFECTS: '+(window.mlHalloweenEffectsDiagnostics?JSON.stringify(window.mlHalloweenEffectsDiagnostics()):'not loaded'));
+    lines.push('MANUAL HALLOWEEN TRIGGERS: '+(window.mlHalloweenTestTriggers?JSON.stringify(window.mlHalloweenTestTriggers.diagnostics()):'not loaded'));
     lines.push('CHRISTMAS EFFECTS: '+(typeof window.mlChristmasEffectsDiagnostics==='function'?JSON.stringify(window.mlChristmasEffectsDiagnostics()):'not loaded'));
     lines.push('CHRISTMAS CSS fingerprint='+getComputedStyle(root).getPropertyValue('--ml-christmas-test-revision').trim());
     lines.push('SANTA: '+(typeof window.mlChristmasSantaDiagnostics==='function'?JSON.stringify(window.mlChristmasSantaDiagnostics()):'scheduler not loaded'));
@@ -185,7 +198,7 @@
     return lines.join('\n');
   }
   function render(reason){
-    updateTriggerStates();var report=capture(reason);
+    updateTriggerStates();updateHwStates();var report=capture(reason);
     var state=report.split('\n').slice(1).join('\n');
     if(state!==previous){previous=state;trace.push(report);if(trace.length>3)trace.shift();}
     body.textContent=trace.join('\n---\n');

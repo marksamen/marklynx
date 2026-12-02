@@ -5,6 +5,10 @@
   // Sound is desired ON, but browser requires real user activation. Never alter players.
   // Fail closed: suppress sounds if any visible iframe/video is present.
   var audioContext=null,lastSound=0;
+  function enabled(k){return typeof window.mlHalloweenEffectEnabled==='function'&&window.mlHalloweenEffectEnabled(k);}
+  function soundEnabled(k){return enabled('sounds')&&enabled(k);}
+  var synthSounds=[];
+  function trackSynth(kind,stop){var entry={kind:kind,stop:stop};synthSounds.push(entry);return function(){synthSounds=synthSounds.filter(function(x){return x!==entry;});};}
   function playerPotentiallyVisible(){
     return Array.prototype.some.call(document.querySelectorAll('iframe,video,audio'),function(el){
       if(el.closest('#ml-halloween-fx'))return false;
@@ -21,7 +25,7 @@
   // full-length, controlled bat flutter. Keep audio independent of visuals.
   // 5.8s matches CSS flyby duration. A single shared sound, not one per bat.
   function flutter(){
-    if(!canPlayEffect())return;
+    if(!enabled('bats')||!soundEnabled('bat_sound')||!canPlayEffect())return;
     if(!audioContext||audioContext.state!=='running')return;
     lastSound=performance.now();
     var duration=5.8,rate=audioContext.sampleRate;
@@ -51,12 +55,12 @@
     }
     gain.gain.linearRampToValueAtTime(0,start+duration);
     noise.start(start);noise.stop(start+duration);
-    noise.onended=function(){noise.disconnect();filter.disconnect();gain.disconnect();};
+    var forget=trackSynth('bat_sound',function(){try{noise.stop();}catch(e){}});noise.onended=function(){forget();noise.disconnect();filter.disconnect();gain.disconnect();};
   }
   // First ordinary trusted pointer/keyboard interaction unlocks Web Audio.
   // A simulated click cannot unlock it; no sound is played on activation itself.
   function unlockSound(event){
-    if(!event.isTrusted||!active())return;
+    if(!event.isTrusted||!active()||!enabled('sounds')||(!enabled('bat_sound')&&!enabled('ui_chimes')))return;
     var Ctx=window.AudioContext||window.webkitAudioContext;
     if(!Ctx)return;
     try{
@@ -85,7 +89,7 @@
     return true;
   }
   function uiChime(event){
-    if(!event.isTrusted||!active()||document.hidden||!isSiteControl(event.target))return;
+    if(!event.isTrusted||!active()||!soundEnabled('ui_chimes')||document.hidden||!isSiteControl(event.target))return;
     // No key-repeat/duplicate change+click sounds; keep rapid filter use comfortable.
     var now=performance.now();if(now-lastUiChime<115)return;
     if(!audioContext||audioContext.state!=='running')return;
@@ -94,12 +98,12 @@
       var t=audioContext.currentTime+.008;
       var variant=Math.floor(Math.random()*3);
       var notes=[[523.25,659.25],[392,493.88],[440,587.33]][variant];
-      var volume=audioContext.createGain();volume.gain.setValueAtTime(.0001,t);
+      var voices=[];var volume=audioContext.createGain();volume.gain.setValueAtTime(.0001,t);
       volume.gain.exponentialRampToValueAtTime(matchMedia('(min-width: 1024px) and (pointer: fine)').matches?.074:.037,t+.018);
       volume.gain.exponentialRampToValueAtTime(.0001,t+.27);
       volume.connect(audioContext.destination);
       notes.forEach(function(hz,i){
-        var osc=audioContext.createOscillator();osc.type=i?'sine':'triangle';
+        var osc=audioContext.createOscillator();voices.push(osc);osc.type=i?'sine':'triangle';
         osc.frequency.setValueAtTime(hz,t);
         osc.frequency.exponentialRampToValueAtTime(hz*(variant===1?.84:1.06),t+.24);
         var partial=audioContext.createGain();partial.gain.value=i?.32:.68;
@@ -108,7 +112,7 @@
         osc.onended=function(){osc.disconnect();partial.disconnect();};
       });
       // Clean up envelope after all voices have stopped.
-      setTimeout(function(){volume.disconnect();},450);
+      var forget=trackSynth('ui_chimes',function(){voices.forEach(function(o){try{o.stop();}catch(e){}});});setTimeout(function(){forget();volume.disconnect();},450);
     }catch(e){/* UI interactions always work even when audio is unavailable. */}
   }
   // Capture clicks before navigation; changes cover keyboard-driven select controls.
@@ -117,7 +121,8 @@
   // Licensed site-hosted MP3 recordings replace previous synthesized creature tones.
   // Existing previous UI chimes and previous bat flyby remain untouched.
   var soundBase='audio/halloween/';
-  var creatureFiles={ghost:'ghost.mp3',bat:'bat.mp3',spider:'spider.mp3',eyes:'eyes.mp3',pumpkin:'pumpkin.mp3'};
+  var creatureFiles={ghost:'ghost_.mp3?v=50b1490e',bat:'bat_.mp3?v=213fce83',spider:'spider_.mp3?v=f0673a23',eyes:'eyes_.mp3?v=8d2bdd40',pumpkin:'pumpkin_.mp3?v=1ff654d3'};
+  var creatureKeys={ghost:'ghosts',bat:'bats',spider:'spiders',eyes:'eyes',pumpkin:'pumpkins'};
   var playingSounds=[];
   // Per-creature click cooldown must be initialized before first click.
   var lastCreatureClick=0;
@@ -126,7 +131,7 @@
     try{el.pause();el.currentTime=0;}catch(e){}
   }
   function stopAllHalloweenAudio(){
-    playingSounds.forEach(stopAudio);playingSounds=[];
+    playingSounds.forEach(stopAudio);playingSounds=[];synthSounds.slice().forEach(function(x){x.stop();});synthSounds=[];
   }
   // Deliberately no creature-tap audio in mobile portrait.
   // Existing flyby sound and approved interface clicks remain unchanged.
@@ -142,11 +147,11 @@
     })||!!(document.fullscreenElement&&document.fullscreenElement.querySelector('iframe,video'));
   }
   function creatureSound(kind){
-    if(!active()||document.hidden||mediaActuallyPlaying()||!creatureFiles[kind])return;
+    if(!active()||!soundEnabled('creature_sounds')||!enabled(creatureKeys[kind])||document.hidden||mediaActuallyPlaying()||!creatureFiles[kind])return;
     try{
       var el=new Audio(soundBase+creatureFiles[kind]);
       el.volume=.25;el.preload='auto';
-      playingSounds.push(el);
+      el.mlHalloweenKind=kind;playingSounds.push(el);
       el.addEventListener('ended',function(){playingSounds=playingSounds.filter(function(x){return x!==el;});},{once:true});
       var promise=el.play();
       if(promise&&promise.catch)promise.catch(function(){playingSounds=playingSounds.filter(function(x){return x!==el;});});
@@ -225,9 +230,10 @@
     return {min:mobile?25:38,max:Math.max(mobile?25:38,
       Math.min(mobile?160:260,innerHeight-boundary-bodySize-22))};
   }
+  function needsPositioning(){return enabled('spiders')||enabled('pumpkins')||enabled('fog')||enabled('ghosts');}
   function animateSpiders(time){
     spiderFrame=0;
-    if(!layer||!active())return;
+    if(!layer||!active()||!needsPositioning())return;
     var dt=spiderLastTick?Math.min(0.06,(time-spiderLastTick)/1000):0;
     spiderLastTick=time;
     // The toolbar is inserted/reflowed asynchronously after mount.
@@ -266,7 +272,7 @@
     if(!document.hidden)spiderFrame=requestAnimationFrame(animateSpiders);
   }
   function resumeSpiders(){
-    if(!layer||spiderFrame||document.hidden)return;
+    if(!layer||spiderFrame||document.hidden||!needsPositioning())return;
     spiderLastTick=0;spiderFrame=requestAnimationFrame(animateSpiders);
   }
   function steerSpiders(delta){
@@ -299,10 +305,10 @@
     });
   }
   var ghostTimer=null,lastGhost=0,ghostCount=0;
-  function spawnGhost(force){
-    if(!layer||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function spawnGhost(force,manual){
+    if(!layer||!enabled('ghosts')||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var now=performance.now();
-    if(now-lastGhost<(force?12000:17000))return;
+    if(!manual&&now-lastGhost<(force?12000:17000))return;
     lastGhost=now;ghostCount++;
     var ghost=document.createElement('div');
     var side=ghostCount%2?'left':'right';
@@ -317,13 +323,13 @@
   }
   function scheduleGhost(){
     if(ghostTimer!==null)clearTimeout(ghostTimer);
-    ghostTimer=setTimeout(function(){ghostTimer=null;if(layer)spawnGhost(false);scheduleGhost();},24000);
+    ghostTimer=setTimeout(function(){ghostTimer=null;if(layer&&enabled('ghosts')){spawnGhost(false);scheduleGhost();}},24000);
   }
   function addSpiders(){
     ['left','right'].forEach(function(side){
       var hang=document.createElement('div');hang.className='ml-halloween-spider-hang '+side;
       hang.innerHTML='<div class="ml-halloween-spider-thread"></div><div class="ml-halloween-spider-body">'+spiderSvg()+'</div>';
-      layer.appendChild(hang);
+      layer.insertBefore(hang,layer.querySelector('.ml-halloween-fog,.ml-halloween-pumpkin,.ml-halloween-ghost,.ml-halloween-bat,.ml-halloween-eyes'));
       var min=matchMedia('(max-width: 700px)').matches?25:38;
       spiderStates.push({hang:hang,side:side,base:min+ (side==='left'?50:85),
         current:min+ (side==='left'?50:85),target:min+(side==='left'?50:85),
@@ -337,13 +343,13 @@
     var fog=document.createElement('div');
     fog.className='ml-halloween-fog';
     fog.innerHTML='<span class="ml-fog-wisp a"></span><span class="ml-fog-wisp b"></span><span class="ml-fog-wisp c"></span>';
-    layer.appendChild(fog);
+    layer.insertBefore(fog,layer.querySelector('.ml-halloween-pumpkin,.ml-halloween-ghost,.ml-halloween-bat,.ml-halloween-eyes'));
   }
   // Quiet, occasional blinking eyes in the side shadows.
   // No sound, input, storage, or site-state changes. Timer removed on OFF.
   var eyesTimer=null,eyesCount=0;
   function spawnEyes(){
-    if(!layer||!active()||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!layer||!active()||!enabled('eyes')||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var boundary=decorationBoundary().bottom;
     var available=innerHeight-boundary;
     if(available<165)return;
@@ -358,7 +364,7 @@
   }
   function scheduleEyes(){
     if(eyesTimer!==null)clearTimeout(eyesTimer);
-    eyesTimer=setTimeout(function(){eyesTimer=null;if(!layer)return;spawnEyes();scheduleEyes();},11000+Math.round(Math.random()*8000));
+    eyesTimer=setTimeout(function(){eyesTimer=null;if(!layer||!enabled('eyes'))return;spawnEyes();scheduleEyes();},11000+Math.round(Math.random()*8000));
   }
   // Silent decorative jack-o'-lanterns. Isolated from bat audio and
   // spider/ghost timing. Their glow flickers independently, never blocks input.
@@ -378,7 +384,7 @@
       var el=document.createElement('div');
       el.className='ml-halloween-pumpkin '+side;
       el.innerHTML=pumpkinSvg();
-      layer.appendChild(el);
+      layer.insertBefore(el,layer.querySelector('.ml-halloween-ghost,.ml-halloween-bat,.ml-halloween-eyes'));
     });
     positionPumpkins();
   }
@@ -408,20 +414,32 @@
   function mount(){
     if(layer||!document.body)return;
     layer=document.createElement('div');layer.id='ml-halloween-fx';layer.setAttribute('aria-hidden','true');
-    ['left','right'].forEach(function(side){
-      var web=document.createElement('div');web.className='ml-halloween-corner '+side;
-      web.innerHTML=webSvg;layer.appendChild(web);
-    });
     document.body.appendChild(layer);
     layer.addEventListener('click',creatureClick);
-    positionCornerWebs();
-    addSpiders();positionSpiders();addFog();addPumpkins();scheduleGhost();scheduleEyes();
+    reconcileEffects();resumeSpiders();
     lastScroll=window.scrollY||0;previousSpiderScrollY=lastScroll;accumulated=0;
   }
-  function unmount(){stopAllHalloweenAudio();if(eyesTimer!==null){clearTimeout(eyesTimer);eyesTimer=null;}if(spiderFrame)cancelAnimationFrame(spiderFrame);spiderFrame=0;spiderLastTick=0;spiderStates=[];if(ghostTimer!==null){clearTimeout(ghostTimer);ghostTimer=null;}if(layer){layer.remove();layer=null;}accumulated=0;lastGhost=0;}
-  function sync(){if(active())mount();else unmount();}
+  function unmount(){stopAllHalloweenAudio();if(eyesTimer!==null){clearTimeout(eyesTimer);eyesTimer=null;}if(spiderFrame)cancelAnimationFrame(spiderFrame);spiderFrame=0;spiderLastTick=0;spiderStates=[];if(ghostTimer!==null){clearTimeout(ghostTimer);ghostTimer=null;}if(layer){layer.remove();layer=null;}accumulated=0;lastGhost=0;downwardAccumulated=0;lastScrollDirectionY=window.scrollY||0;}
+  var selectors={webs:'.ml-halloween-corner',spiders:'.ml-halloween-spider-hang',pumpkins:'.ml-halloween-pumpkin',fog:'.ml-halloween-fog',bats:'.ml-halloween-bat',ghosts:'.ml-halloween-ghost',eyes:'.ml-halloween-eyes'};
+  function addWebs(){['left','right'].forEach(function(side){var web=document.createElement('div');web.className='ml-halloween-corner '+side;web.innerHTML=webSvg;layer.insertBefore(web,layer.querySelector('.ml-halloween-spider-hang,.ml-halloween-fog,.ml-halloween-pumpkin,.ml-halloween-ghost,.ml-halloween-bat,.ml-halloween-eyes'));});positionCornerWebs();}
+  function reconcileEffects(){
+    if(!layer)return;
+    Object.keys(selectors).forEach(function(k){if(!enabled(k))layer.querySelectorAll(selectors[k]).forEach(function(el){el.remove();});});
+    if(!enabled('spiders'))spiderStates=[];else if(!layer.querySelector(selectors.spiders)){addSpiders();positionSpiders();}
+    if(enabled('webs')&&!layer.querySelector(selectors.webs))addWebs();
+    if(enabled('fog')&&!layer.querySelector(selectors.fog))addFog();
+    if(enabled('pumpkins')&&!layer.querySelector(selectors.pumpkins))addPumpkins();
+    if(!enabled('ghosts')){if(ghostTimer!==null)clearTimeout(ghostTimer);ghostTimer=null;downwardAccumulated=0;lastGhost=0;}else if(ghostTimer===null)scheduleGhost();
+    if(!enabled('eyes')){if(eyesTimer!==null)clearTimeout(eyesTimer);eyesTimer=null;}else if(eyesTimer===null)scheduleEyes();
+    if(!enabled('bats')){accumulated=0;lastFlight=0;}
+    playingSounds=playingSounds.filter(function(el){if(soundEnabled('creature_sounds')&&enabled(creatureKeys[el.mlHalloweenKind]))return true;stopAudio(el);return false;});
+    synthSounds=synthSounds.filter(function(x){if(soundEnabled(x.kind)&&(x.kind!=='bat_sound'||enabled('bats')))return true;x.stop();return false;});
+    positionPumpkins();
+    if(needsPositioning())resumeSpiders();else if(spiderFrame){cancelAnimationFrame(spiderFrame);spiderFrame=0;spiderLastTick=0;}
+  }
+  function sync(){if(active()){if(layer)reconcileEffects();else mount();}else unmount();}
   function fly(){
-    if(!layer||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!layer||!enabled('bats')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     flutter();
     var n=matchMedia('(max-width: 700px)').matches?2:5;
     var y=Math.round(Math.min(innerHeight*.72,Math.max(90,innerHeight*.49)));
@@ -445,8 +463,8 @@
     if(delta>innerHeight*2)return;
     steerSpiders(y-previousSpiderScrollY);
     previousSpiderScrollY=y;
-    accumulated+=delta;
-    if(y>lastScrollDirectionY&&delta>0)downwardAccumulated+=delta;else if(y<lastScrollDirectionY)downwardAccumulated=0;
+    if(enabled('bats'))accumulated+=delta;
+    if(enabled('ghosts')&&y>lastScrollDirectionY&&delta>0)downwardAccumulated+=delta;else if(y<lastScrollDirectionY)downwardAccumulated=0;
     lastScrollDirectionY=y;
     if(downwardAccumulated>=380){downwardAccumulated=0;spawnGhost(true);}
     var now=performance.now();
@@ -454,9 +472,20 @@
   }
   var downwardAccumulated=0,lastScrollDirectionY=window.scrollY||0,previousSpiderScrollY=window.scrollY||0;
   var observer=new MutationObserver(function(records){
-    if(records.some(function(r){return r.attributeName==='data-seasonal-theme';}))sync();
+    if(records.some(function(r){return r.attributeName==='data-seasonal-theme'||r.attributeName==='data-ml-halloween-off';}))sync();
   });
-  observer.observe(root,{attributes:true,attributeFilter:['data-seasonal-theme']});
+  observer.observe(root,{attributes:true,attributeFilter:['data-seasonal-theme','data-ml-halloween-off']});
+  var manualResults={};
+  function manualStatus(k){
+    if(!['bats','ghosts','eyes'].includes(k))return 'Unknown effect';
+    if(!active()||!layer)return 'Halloween inactive';
+    if(!enabled(k))return 'Disabled';
+    if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||playerPotentiallyVisible())return 'Blocked';
+    if(layer.querySelector(selectors[k]))return 'Running';
+    if(k==='eyes'&&innerHeight-decorationBoundary().bottom<165)return 'Insufficient space';
+    return 'Ready';
+  }
+  window.mlHalloweenTestTriggers={status:manualStatus,trigger:function(k){var state=manualStatus(k);if(state==='Ready'){if(k==='bats'){lastFlight=performance.now();accumulated=0;fly();}else if(k==='ghosts'){downwardAccumulated=0;spawnGhost(true,true);}else spawnEyes();state=manualStatus(k)==='Running'?'Started':'Not started';}manualResults[k]=state;return state;},diagnostics:function(){return {lastRequests:manualResults,states:Object.fromEntries(['bats','ghosts','eyes'].map(function(k){return [k,manualStatus(k)];}))};}};
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',function(){positionSpiders();positionPumpkins();},{passive:true});
   document.addEventListener('visibilitychange',function(){if(document.hidden){stopAllHalloweenAudio();if(spiderFrame)cancelAnimationFrame(spiderFrame);spiderFrame=0;}else resumeSpiders();});
