@@ -45,7 +45,7 @@
    <g class="ml-ginger-profile-limb ml-ginger-profile-arm-near" fill="url(#ml-ginger-cookie)" stroke="#753b20" stroke-width="3"><path d="M77 82 Q86 79 91 87 Q94 93 86 101 L69 117 L91 125 Q101 129 97 137 Q94 144 84 141 L59 131 Q48 126 54 115 L68 91 Q71 84 77 82Z"/><path d="M83 126 Q88 131 86 139" stroke="#fff5db" stroke-width="3.5" fill="none"/></g>
   </g>
  </g></svg>`;
- function blocked(){var v=document.getElementById('videoModalOverlay');return root.getAttribute('data-seasonal-theme')!=='christmas'||motion.matches||document.hidden||printing||hiddenPage||!!(v&&v.classList.contains('open'));}
+ function blocked(){var v=document.getElementById('videoModalOverlay');return (window.mlChristmasEffectEnabled&&!window.mlChristmasEffectEnabled('gingerbread'))||root.getAttribute('data-seasonal-theme')!=='christmas'||motion.matches||document.hidden||printing||hiddenPage||!!(v&&v.classList.contains('open'));}
  function cancelRequest(){if(window.mlChristmasCoordinator)window.mlChristmasCoordinator.cancel(key);}
  function clearNode(){if(release){release();release=null;}if(finish!==null){clearTimeout(finish);finish=null;}if(node){if(window.mlChristmasSounds)window.mlChristmasSounds.cancel(node);node.remove();node=null;if(window.mlChristmasCoordinator)window.mlChristmasCoordinator.done(key);}}
  function cancelActive(){if(node){cancelled++;clearNode();}}
@@ -74,7 +74,7 @@
  var observer=new MutationObserver(reconcile);
  function bindModal(){var n=document.getElementById('videoModalOverlay');if(n!==modal){observer.disconnect();modal=n;if(n)observer.observe(n,{attributes:true,attributeFilter:['class']});}reconcile();}
  if(mount)new MutationObserver(bindModal).observe(mount,{childList:true,subtree:true});
- new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-seasonal-theme']});
+ new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-ml-effects-off','data-seasonal-theme']});
  if(motion.addEventListener)motion.addEventListener('change',reconcile);else if(motion.addListener)motion.addListener(reconcile);
  document.addEventListener('visibilitychange',reconcile);
  window.addEventListener('beforeprint',function(){printing=true;reconcile();});window.addEventListener('afterprint',function(){printing=false;reconcile();});

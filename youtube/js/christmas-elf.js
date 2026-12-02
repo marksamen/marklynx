@@ -10,7 +10,7 @@
   function random(min,max) { return min + Math.random()*(max-min); }
   function allowed() {
     var video = document.getElementById('videoModalOverlay');
-    return root.getAttribute('data-seasonal-theme') === 'christmas' &&
+    return (!window.mlChristmasEffectEnabled||window.mlChristmasEffectEnabled('elf')) && root.getAttribute('data-seasonal-theme') === 'christmas' &&
       !['new_year','pending'].includes(root.getAttribute('data-ml-celebration-mode')) &&
       !motion.matches && !document.hidden && !printing && !suspended &&
       !(video && video.classList.contains('open'));
@@ -76,7 +76,7 @@
     reconcile();
   }
   if(mount)new MutationObserver(bindModal).observe(mount,{childList:true});
-  new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-seasonal-theme','data-ml-celebration-mode']});
+  new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-ml-effects-off','data-seasonal-theme','data-ml-celebration-mode']});
   if(motion.addEventListener)motion.addEventListener('change',reconcile);
   else if(motion.addListener)motion.addListener(reconcile);
   document.addEventListener('visibilitychange',reconcile);

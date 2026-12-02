@@ -5,7 +5,7 @@
  var finish=null,node=null,release=null,modal=null,printing=false,hiddenPage=false,lastDirection=null,completed=0,launches=0,cancelled=0,postponed=0,last=null;
  var ns='http://www.w3.org/2000/svg';
  function random(min,max){return min+Math.random()*(max-min);}
- function blocked(){var v=document.getElementById('videoModalOverlay');return root.getAttribute('data-seasonal-theme')!=='christmas'||['new_year','pending'].includes(root.getAttribute('data-ml-celebration-mode'))||motion.matches||document.hidden||printing||hiddenPage||!!(v&&v.classList.contains('open'));}
+ function blocked(){var v=document.getElementById('videoModalOverlay');return (window.mlChristmasEffectEnabled&&!window.mlChristmasEffectEnabled('footprints'))||root.getAttribute('data-seasonal-theme')!=='christmas'||['new_year','pending'].includes(root.getAttribute('data-ml-celebration-mode'))||motion.matches||document.hidden||printing||hiddenPage||!!(v&&v.classList.contains('open'));}
  function clearTimer(){if(window.mlChristmasCoordinator)window.mlChristmasCoordinator.cancel('footprints');}
  function clearNode(){if(release){release();release=null;}if(finish!==null){clearTimeout(finish);finish=null;}if(node){node.remove();node=null;if(window.mlChristmasCoordinator)window.mlChristmasCoordinator.done('footprints');}}
  function schedule(){if(blocked()||node)return;if(window.mlChristmasCoordinator)window.mlChristmasCoordinator.request('footprints','ml-christmas-footprints',launch,reconcile);}
@@ -41,7 +41,7 @@
  var observer=new MutationObserver(reconcile);
  function bindModal(){var n=document.getElementById('videoModalOverlay');if(n!==modal){observer.disconnect();modal=n;if(n)observer.observe(n,{attributes:true,attributeFilter:['class']});}reconcile();}
  if(mount)new MutationObserver(bindModal).observe(mount,{childList:true,subtree:true});
- new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-seasonal-theme','data-ml-celebration-mode']});
+ new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-ml-effects-off','data-seasonal-theme','data-ml-celebration-mode']});
  if(motion.addEventListener)motion.addEventListener('change',reconcile);else if(motion.addListener)motion.addListener(reconcile);
  document.addEventListener('visibilitychange',reconcile);window.addEventListener('beforeprint',function(){printing=true;reconcile();});window.addEventListener('afterprint',function(){printing=false;reconcile();});window.addEventListener('pagehide',function(){hiddenPage=true;reconcile();});window.addEventListener('pageshow',function(){hiddenPage=false;reconcile();});
  window.addEventListener('resize',function(){if(node){cancelled++;clearNode();}reconcile();});

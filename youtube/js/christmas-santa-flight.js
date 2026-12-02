@@ -15,9 +15,11 @@
   var counts = {requests:0,loads:0,errors:0,flights:0,completed:0,cancelled:0,geometrySkips:0,deliveries:0,deliveriesCompleted:0,deliveryErrors:0};
   var lastFlight = null;
   function random(min,max) { return min + Math.random()*(max-min); }
+  function effectOn(key){return !window.mlChristmasEffectEnabled||window.mlChristmasEffectEnabled(key);}
   function blocked() {
     var video = document.getElementById('videoModalOverlay');
     if (root.getAttribute('data-seasonal-theme') !== 'christmas') return 'not Christmas';
+    if (!effectOn('santa')&&!effectOn('delivery')) return 'disabled in settings';
     if (['new_year','pending'].includes(root.getAttribute('data-ml-celebration-mode'))) return 'celebration lineup';
     if (motion.matches) return 'reduced motion';
     if (document.hidden) return 'hidden tab';
@@ -44,10 +46,10 @@
   function later(delay,fn,state) {
     if(pending!==null)return;
     status=state;nextAt=Date.now()+delay;
-    pending=window.setTimeout(function(){pending=null;nextAt=null;fn();},delay);
+    pending=window.setTimeout(function(){pending=null;nextAt=null;fn();if(!effectOn('santa'))reconcile();},delay);
   }
   function loadArtwork() {
-    if(!allowed() || assetState==='loading' || assetState==='ready')return;
+    if(!allowed() || !effectOn('santa') || assetState==='loading' || assetState==='ready')return;
     var attempt=++loadAttempt, img=new Image();
     artwork=img;assetState='loading';status='loading artwork';counts.requests++;
     img.alt='';img.draggable=false;
@@ -68,7 +70,7 @@
     img.src=assetURL;
   }
   function loadDelivery(){
-    if(!allowed()||deliveryState==='ready'||deliveryState==='loading'||Date.now()<deliveryNextAttempt)return;
+    if(!allowed()||!effectOn('delivery')||deliveryState==='ready'||deliveryState==='loading'||Date.now()<deliveryNextAttempt)return;
     deliveryState='loading';var controller=new AbortController();
     var timeout=window.setTimeout(function(){controller.abort();},12000);
     fetch(deliveryURL,{signal:controller.signal,credentials:'same-origin'}).then(function(response){
@@ -76,11 +78,11 @@
     }).then(function(text){
       var doc=new DOMParser().parseFromString(text,'image/svg+xml'),el=doc.documentElement;
       if(el.namespaceURI!=='http://www.w3.org/2000/svg'||el.localName!=='svg'||!el.classList.contains('mlr-stage')||doc.querySelector('parsererror,script,foreignObject')||!el.querySelector('.mlr-walker'))throw new Error('invalid delivery artwork');
-      deliveryDoc=el;deliveryState='ready';deliveryError='';
-    }).catch(function(error){deliveryState='error';deliveryError=String(error.message||error);counts.deliveryErrors++;deliveryNextAttempt=Date.now()+5000;}).finally(function(){window.clearTimeout(timeout);});
+      deliveryDoc=el;deliveryState='ready';deliveryError='';reconcile();
+    }).catch(function(error){deliveryState='error';deliveryError=String(error.message||error);counts.deliveryErrors++;deliveryNextAttempt=Date.now()+5000;reconcile();}).finally(function(){window.clearTimeout(timeout);});
   }
   function delivery(vw,vh,minY,pad){
-    if(deliveryState!=='ready'||!deliveryDoc)return false;
+    if(!effectOn('delivery')||deliveryState!=='ready'||!deliveryDoc)return false;
     var available=vh-minY-pad,w=Math.floor(Math.min(vw*.96,940,available*940/520)),h=w*520/940;
     if(w<180||h<90)return false;
     var node=document.createElement('div');node.id='ml-christmas-santa';node.dataset.santaMode='delivery';node.dataset.santaDirection='right';node.setAttribute('aria-hidden','true');node.style.display='none';
@@ -97,6 +99,11 @@
   }
   function schedule() {
     if (!allowed() || pending !== null || santa) return;
+    if(!effectOn('santa')){
+      loadDelivery();
+      if(deliveryState!=='ready'){if(deliveryState==='error')later(5000,schedule,'delivery retry scheduled');return;}
+      status='waiting for coordinator';if(window.mlChristmasCoordinator)window.mlChristmasCoordinator.request('santa','ml-christmas-santa',fly,reconcile);return;
+    }
     if(assetState==='loading'){status='loading artwork';return;}
     if(assetState==='error'){later(5000,loadArtwork,'artwork retry scheduled');return;}
     if(assetState!=='ready'){loadArtwork();return;}
@@ -106,7 +113,7 @@
   }
   function fly() {
     if (!allowed() || santa) {reconcile();return;}
-    if(assetState!=='ready'||!artwork||!artwork.complete||!artwork.naturalWidth){
+    if(effectOn('santa')&&(assetState!=='ready'||!artwork||!artwork.complete||!artwork.naturalWidth)){
       assetState='error';artwork=null;lastError='artwork not ready at launch';counts.errors++;reconcile();return;
     }
     var boundary=window.mlChristmasSafeArea,area=boundary&&boundary.measure();
@@ -117,6 +124,7 @@
     var minY=Math.ceil(Math.max(vh*.10,area.top+rise));
     var maxHeight=Math.min(vh*.72,area.bottom-minY);
     if(maxHeight<24){counts.geometrySkips++;schedule();return;}
+    if(!effectOn('santa')){if(!delivery(vw,vh,minY,pad)){counts.geometrySkips++;schedule();}return;}
     // First event is an ordinary flyby. Ensure a delivery after at most two ordinary flights when artwork and geometry permit it.
     if(started && ordinarySinceDelivery>0 && (ordinarySinceDelivery>=2 || Math.random()<.5) && delivery(vw,vh,minY,pad))return;
     var w=Math.floor(Math.min(vw*.90,940,maxHeight*940/260));
@@ -148,7 +156,7 @@
   }
   function reconcile(){
     if(!allowed()){clearPending();clearSanta(false);status='paused: '+blocked();return;}
-    if(santa&&!santa.isConnected)clearSanta(false);
+    if(santa&&(!santa.isConnected||!effectOn(santa.dataset.santaMode==='delivery'?'delivery':'santa')))clearSanta(false);
     schedule();
   }
   var modalObserver=new MutationObserver(reconcile);
@@ -158,7 +166,7 @@
     reconcile();
   }
   if(mount)new MutationObserver(bindModal).observe(mount,{childList:true,subtree:true});
-  new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-seasonal-theme','data-ml-celebration-mode']});
+  new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-ml-effects-off','data-seasonal-theme','data-ml-celebration-mode']});
   if(motion.addEventListener)motion.addEventListener('change',reconcile);
   else if(motion.addListener)motion.addListener(reconcile);
   document.addEventListener('visibilitychange',reconcile);

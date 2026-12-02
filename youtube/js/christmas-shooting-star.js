@@ -10,7 +10,7 @@
   function random(min, max) { return min + Math.random() * (max - min); }
   function allowed() {
     var video = document.getElementById('videoModalOverlay');
-    return root.getAttribute('data-seasonal-theme') === 'christmas' &&
+    return (!window.mlChristmasEffectEnabled||window.mlChristmasEffectEnabled('star')) && root.getAttribute('data-seasonal-theme') === 'christmas' &&
       !motion.matches && !document.hidden && !printing && !suspended &&
       !(video && video.classList.contains('open'));
   }
@@ -87,7 +87,7 @@
   // Loader inserts the main module asynchronously. Only watch its direct children;
   // the existing modal is inserted with the main module, not with guide rows.
   if (mount) new MutationObserver(bindModal).observe(mount,{childList:true});
-  new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-seasonal-theme']});
+  new MutationObserver(reconcile).observe(root,{attributes:true,attributeFilter:['data-ml-effects-off','data-seasonal-theme']});
   if (motion.addEventListener) motion.addEventListener('change',reconcile);
   else if (motion.addListener) motion.addListener(reconcile);
   document.addEventListener('visibilitychange',reconcile);
