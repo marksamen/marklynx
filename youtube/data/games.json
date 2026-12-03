@@ -9938,5 +9938,33 @@
     "publisher_1": "Sweet Bread Games",
     "publisher_2": null,
     "publisher_3": null
+  },
+  {
+    "id": 356,
+    "n": "The iDOLM@STER: Gravure For You! Vol. 4",
+    "p": "PlayStation 3",
+    "g": null,
+    "tp": 315,
+    "t": "9 Minutes",
+    "completion_type": null,
+    "ty": "Visual Novel",
+    "tx": "No",
+    "q": "720p",
+    "df": "Quick & Easy",
+    "u": "https://www.youtube.com/watch?v=lRFz2AMv_8s",
+    "v": "lRFz2AMv_8s",
+    "pl": null,
+    "kinect": null,
+    "adult": null,
+    "testContent": "false",
+    "always_show_recent": false,
+    "developer_1": "Bandai Namco Entertainment",
+    "developer_2": null,
+    "developer_3": null,
+    "developer_4": null,
+    "developer_5": null,
+    "publisher_1": "Bandai Namco Entertainment",
+    "publisher_2": null,
+    "publisher_3": null
   }
 ]
