@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-02T05:49:29.713148+00:00",
+  "updated": "2026-12-03T10:17:33.729617+00:00",
   "channelId": "UCGY3Rz3lQ_r9gnWvP-NIDHQ",
   "videos": [
+    {
+      "id": "ne_AGx9k-eg",
+      "title": "Super Mario World | Donut Plains 4 | Normal Exit | Exit 15/96 | Nintendo Switch 2 | 4K | 60 FPS",
+      "published": "2026-12-02T18:22:47+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/ne_AGx9k-eg/hqdefault.jpg"
+    },
     {
       "id": "WDO0bJc7a2g",
       "title": "BoBobby 3D: Stranded Rush | Easy 100% Completion | 3000 Gamerscore | 8 Minute Completion | 4K",
@@ -43,12 +49,6 @@
       "title": "Super Mario World | Green Switch Palace | Normal Exit | Exit 11/96 | Nintendo Switch 2 | 4K | 60 FPS",
       "published": "2026-11-29T00:07:18+00:00",
       "thumbnail": "https://i.ytimg.com/vi/XLpPCF5F-oU/hqdefault.jpg"
-    },
-    {
-      "id": "t0xHQ5L1yT0",
-      "title": "Caveman Trials | Easy 100% Completion | 2000 Gamerscore | 10 Minute Completion | 4K",
-      "published": "2026-11-28T15:39:07+00:00",
-      "thumbnail": "https://i.ytimg.com/vi/t0xHQ5L1yT0/hqdefault.jpg"
     }
   ]
 }
