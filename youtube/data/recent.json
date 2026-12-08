@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-08T14:52:14.230043+00:00",
+  "updated": "2026-12-08T17:56:56.636764+00:00",
   "channelId": "UCGY3Rz3lQ_r9gnWvP-NIDHQ",
   "videos": [
+    {
+      "id": "RqWd_6TXHhk",
+      "title": "Super Mario World | Morton's Castle | Normal Exit | Exit 21/96 | Nintendo Switch 2 | 4K",
+      "published": "2026-12-08T17:37:22+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/RqWd_6TXHhk/hqdefault.jpg"
+    },
     {
       "id": "Fonb7LFG6JU",
       "title": "The iDOLM@STER | Gravure For You! | Vol 6 | PS3 | 315 TP | 9 Minute Completion | HD",
@@ -43,12 +49,6 @@
       "title": "The iDOLM@STER | Gravure For You! | Vol 4 | PS3 | 315 TP | 9 Minute Completion | HD",
       "published": "2026-12-03T20:09:40+00:00",
       "thumbnail": "https://i.ytimg.com/vi/lRFz2AMv_8s/hqdefault.jpg"
-    },
-    {
-      "id": "Jq1eGo_ENOM",
-      "title": "Super Mario World | Donut Secret 1 | Normal Exit | Exit 16/96 | Nintendo Switch 2 | 4K",
-      "published": "2026-12-03T17:44:41+00:00",
-      "thumbnail": "https://i.ytimg.com/vi/Jq1eGo_ENOM/hqdefault.jpg"
     }
   ]
 }
