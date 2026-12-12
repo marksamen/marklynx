@@ -1,7 +1,19 @@
 {
-  "updated": "2026-12-11T01:36:01.065371+00:00",
+  "updated": "2026-12-12T01:33:33.334531+00:00",
   "channelId": "UCGY3Rz3lQ_r9gnWvP-NIDHQ",
   "videos": [
+    {
+      "id": "tdfr5HMLNlI",
+      "title": "Super Mario World | Vanilla Dome 2 | Secret Exit | Exit 24/96 | Nintendo Switch 2 | 4K",
+      "published": "2026-12-11T22:09:00+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/tdfr5HMLNlI/hqdefault.jpg"
+    },
+    {
+      "id": "0uVytPwC5bk",
+      "title": "The Grinch 2: Saving Christmas | Levels 04-08 | Grinch's Cave | 100% Achievements | Video 2/5",
+      "published": "2026-12-11T22:07:45+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/0uVytPwC5bk/hqdefault.jpg"
+    },
     {
       "id": "57zE7aTxfDg",
       "title": "The Grinch 2: Saving Christmas | Levels 01-03 | Tutorials | 100% Achievement Walkthrough | Video 1/5",
@@ -37,18 +49,6 @@
       "title": "The iDOLM@STER | Gravure For You! | Vol 6 | PS3 | 315 TP | 9 Minute Completion | HD",
       "published": "2026-12-08T14:50:26+00:00",
       "thumbnail": "https://i.ytimg.com/vi/Fonb7LFG6JU/hqdefault.jpg"
-    },
-    {
-      "id": "2lyQrF3UzNI",
-      "title": "Super Mario World | Donut Secret 2 | Normal Exit | Exit 20/96 | Nintendo Switch 2 | 4K",
-      "published": "2026-12-07T17:43:39+00:00",
-      "thumbnail": "https://i.ytimg.com/vi/2lyQrF3UzNI/hqdefault.jpg"
-    },
-    {
-      "id": "RtqEVFAE8hM",
-      "title": "Super Mario World | Donut Secret House | Secret Exit | Exit 19/96 | Nintendo Switch 2 | 4K",
-      "published": "2026-12-06T17:42:24+00:00",
-      "thumbnail": "https://i.ytimg.com/vi/RtqEVFAE8hM/hqdefault.jpg"
     }
   ]
 }
