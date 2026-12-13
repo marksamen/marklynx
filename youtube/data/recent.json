@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-12T22:19:07.938276+00:00",
+  "updated": "2026-12-13T00:11:08.324715+00:00",
   "channelId": "UCGY3Rz3lQ_r9gnWvP-NIDHQ",
   "videos": [
+    {
+      "id": "SFZJ7X0Ui58",
+      "title": "Super Mario World | Red Switch Palace | Normal Exit | Exit 25/96 | Nintendo Switch 2 | 4K",
+      "published": "2026-12-12T22:18:39+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/SFZJ7X0Ui58/hqdefault.jpg"
+    },
     {
       "id": "s_9OVoFd3_Y",
       "title": "The iDOLM@STER | Gravure For You! | Vol 8 | PS3 | 315 TP | 9 Minute Completion | HD",
@@ -43,12 +49,6 @@
       "title": "The iDOLM@STER | Gravure For You! | Vol 7 | PS3 | 315 TP | 9 Minute Completion | HD",
       "published": "2026-12-10T16:19:32+00:00",
       "thumbnail": "https://i.ytimg.com/vi/6TIK9GOakeE/hqdefault.jpg"
-    },
-    {
-      "id": "olXoCAPta28",
-      "title": "Super Mario World | Vanilla Dome 1 | Normal Exit | Exit 22/96 | Nintendo Switch 2 | 4K",
-      "published": "2026-12-09T21:48:20+00:00",
-      "thumbnail": "https://i.ytimg.com/vi/olXoCAPta28/hqdefault.jpg"
     }
   ]
 }
