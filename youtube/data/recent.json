@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-18T15:02:48.336399+00:00",
+  "updated": "2026-12-19T14:14:44.561159+00:00",
   "channelId": "UCGY3Rz3lQ_r9gnWvP-NIDHQ",
   "videos": [
+    {
+      "id": "O1_hK9piiDQ",
+      "title": "Super Mario World | Vanilla Secret 1 | Secret Exit | Exit 31/96 | Nintendo Switch 2 | 4K",
+      "published": "2026-12-18T23:38:48+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/O1_hK9piiDQ/hqdefault.jpg"
+    },
     {
       "id": "kp2CDIxWu3A",
       "title": "Super Mario World | Vanilla Secret 1 | Normal Exit | Exit 30/96 | Nintendo Switch 2 | 4K",
@@ -43,12 +49,6 @@
       "title": "The Grinch 2: Saving Christmas | Levels 19-23 | Who-Wood | 100% Achievements | Video 5/5",
       "published": "2026-12-14T17:28:15+00:00",
       "thumbnail": "https://i.ytimg.com/vi/W6UCEP8V5iU/hqdefault.jpg"
-    },
-    {
-      "id": "Vlq8Bx5z5GQ",
-      "title": "The Grinch 2: Saving Christmas | Levels 14-18 | Who-Wood | 100% Achievements | Video 4/5",
-      "published": "2026-12-13T23:27:54+00:00",
-      "thumbnail": "https://i.ytimg.com/vi/Vlq8Bx5z5GQ/hqdefault.jpg"
     }
   ]
 }
