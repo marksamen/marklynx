@@ -4,7 +4,7 @@
   const notice=["N/A","Advance notice","Late notice","No notice","Unknown"];
   const assist=["Not requested","No entries available","Helped","Unavailable / excused","Declined","No response","Unknown"];
   const permissionLabels={allocation:"Game allocation",archiveView:"View JPG history",archiveUpload:"Upload JPG history",resultsView:"View weekly results / member history",resultsRecord:"Enter results and finalize drafts",resultsEdit:"Correct finalized results"};
-  let access=null, events=[], current=null, draft=[], admins=[], changed=false, busy=false, sortKey="name", sortDir=1, epoch=0, openMember=null;
+  let access=null, events=[], current=null, draft=[], admins=[], changed=false, busy=false, sortKey="name", sortDir=1, epoch=0, openMember=null, availableDates=[], datesBusy=false, datesRequest=0;
   const has=p=>!!access?.permissions.includes(p);
   const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;Object.assign(n,attrs);return n;};
   const status=(id,msg)=>$(id).textContent=msg;
@@ -17,18 +17,21 @@
     return data;
   }
   window.cvcRequest=request;
+  window.cvcSessionEpoch=()=>epoch;
+  window.cvcCanDelete=()=>!!access?.owner;
   const input=(type,value,fn)=>{const n=el("input",null,{type,value:value??""});n.addEventListener("input",()=>{fn(n.value);changed=true;});return n;};
   const select=(values,value,fn)=>{const n=el("select",null);values.forEach(v=>n.add(el("option",v,{value:v})));n.value=value;n.onchange=()=>{fn(n.value);changed=true;};return n;};
   const td=(tr,value,cls)=>{const c=el("td",null);if(value instanceof Node)c.append(value);else c.textContent=String(value??"—");if(cls)c.className=cls;tr.append(c);return c;};
   function clearPrivate(){
-    epoch++;access=null;events=[];current=null;draft=[];admins=[];changed=false;busy=false;openMember=null;
+    epoch++;access=null;events=[];current=null;draft=[];admins=[];changed=false;busy=false;openMember=null;availableDates=[];datesBusy=false;datesRequest++;
+    $("resultsDate").replaceChildren(el("option","Select archived event date",{value:""}));
     ["allocationSection","archiveSection","weeklySection","memberSection","adminSection","accountSection"].forEach(id=>show(id,false));
     ["weeklyRows","memberRows","memberHead","memberDetail","versionOutput","cvcHistoryList"].forEach(id=>$(id).replaceChildren());
     $("adminSelect").replaceChildren(el("option","New administrator",{value:""}));
     $("adminForm").reset();$("passwordForm").reset();$("gatePasswordForm").reset();
     // Do not retain the previous user's allocation or private information on sign-out.
     players=[];renderTable();$("bulkInput").value="";$("username").value="";$("bonus").value="";
-    ["weeklyStatus","memberStatus","adminStatus","cvcArchiveStatus","accountIdentity"].forEach(id=>status(id,""));
+    ["weeklyStatus","memberStatus","adminStatus","cvcArchiveStatus","historyActionStatus","accountIdentity"].forEach(id=>status(id,""));
   }
   window.cvcReset=clearPrivate;
   window.cvcActivate=a=>{
@@ -42,6 +45,7 @@
     show("accountSection",true);
     status("accountIdentity",a.email+(a.owner?" — Owner":" — Administrator"));
     renderWeekly();
+    if(has("resultsView"))refreshDates();
   };
   // The date input for the existing export is retained; the archive upload button
   // is the only control that needs its own permission.
@@ -59,11 +63,13 @@
   function renderWeekly(){
     const body=$("weeklyRows");body.replaceChildren();
     const edit=mayEdit();
+    show("importAllocation",!!current?.legacy&&edit&&has("allocation"));
     $("importAllocation").disabled=!edit||!has("allocation");
     $("addResult").disabled=!edit;
     $("saveDraft").disabled=!edit||!!current?.finalized;
     $("finalizeResults").disabled=!edit;
-    $("loadResults").disabled=busy;
+    $("resultsDate").disabled=busy||datesBusy;
+    $("refreshResultsDates").disabled=busy||datesBusy;
     show("versions",!!(access?.owner&&current?.version));
     for(const row of draft){
       const tr=el("tr",null);body.append(tr);
@@ -89,23 +95,63 @@
     const g=epoch;const result=await request("resultsList");if(g!==epoch)throw new Error("Session changed.");
     events=result.events;return events;
   }
-  $("loadResults").onclick=async()=>{
-    const date=$("resultsDate").value||$("cvcEventDate").value;
-    if(!date){status("weeklyStatus","Choose an event date.");return;}
-    if(changed&&!confirm("Discard unsaved changes?"))return;
+  async function refreshDates(){
+    if(!has("resultsView"))return;
+    const g=epoch, ticket=++datesRequest;datesBusy=true;
+    $("resultsDate").disabled=true;$("refreshResultsDates").disabled=true;
+    if(!current)status("weeklyStatus","Loading archived event dates...");
+    try{
+      const result=await request("resultsDates");
+      if(g!==epoch||ticket!==datesRequest)return;
+      availableDates=result.dates;
+      const dropdown=$("resultsDate"),selected=current?.date||"";
+      dropdown.replaceChildren(el("option","Select archived event date",{value:""}));
+      for(const d of availableDates){
+        const label=d.date+(d.results?" — saved results":d.allocation?"":" — JPG only");
+        dropdown.append(el("option",label,{value:d.date}));
+      }
+      // A refresh is not a navigation action; never replace a user's unsaved rows.
+      if(selected&&!availableDates.some(d=>d.date===selected))dropdown.append(el("option",selected+" — no longer archived",{value:selected}));
+      dropdown.value=selected;
+      if(!current)status("weeklyStatus",availableDates.length?"Choose an archived event date.":"No archived events yet. Save an allocation first.");
+    }catch(e){if(g===epoch&&ticket===datesRequest)status("weeklyStatus","Could not load archived dates: "+e.message);}
+    finally{if(g===epoch&&ticket===datesRequest){datesBusy=false;$("resultsDate").disabled=busy;$("refreshResultsDates").disabled=busy;}}
+  }
+  window.cvcArchiveChanged=refreshDates;
+  $("refreshResultsDates").onclick=refreshDates;
+  $("resultsDate").onchange=async()=>{
+    const date=$("resultsDate").value,old=current?.date||"";
+    if(changed&&!confirm("Discard unsaved changes?")){$("resultsDate").value=old;return;}
+    if(!date){
+      current=null;draft=[];changed=false;$("versionOutput").replaceChildren();renderWeekly();
+      status("weeklyStatus","Choose an archived event date.");return;
+    }
     const g=epoch;busy=true;renderWeekly();status("weeklyStatus","Loading...");
     try{
       await loadEvents();if(g!==epoch)return;
       const found=events.find(e=>e.date===date);
-      current=found||{date,version:0,finalized:false,rows:[]};
-      draft=JSON.parse(JSON.stringify(current.rows));changed=false;$("resultsDate").value=date;
-      $("versionOutput").replaceChildren();
-      status("weeklyStatus",found?date+" — "+(found.finalized?"Finalized":"Draft")+" — saved "+new Date(found.savedAt).toLocaleString()+" by "+found.savedBy:date+" — New event. Import your allocation or add accounts.");
-    }catch(e){if(g===epoch)status("weeklyStatus",e.message);}
+      let next=found;
+      if(!next){
+        const result=await request("resultsAllocation",{date});if(g!==epoch)return;
+        const allocation=result.allocation;
+        const rows=(allocation?.rows||[]).map(r=>{
+          const row=blank(r.name,r.assigned);
+          const prior=events.flatMap(e=>e.rows).find(x=>x.name.toLowerCase()===r.name.toLowerCase());
+          if(prior)row.group=prior.group;
+          return row;
+        });
+        next={date,version:0,finalized:false,rows,legacy:!allocation};
+      }
+      current=next;draft=JSON.parse(JSON.stringify(next.rows));changed=false;
+      $("resultsDate").value=date;$("versionOutput").replaceChildren();
+      status("weeklyStatus",found?date+" — "+(found.finalized?"Finalized":"Draft")+" — saved "+new Date(found.savedAt).toLocaleString()+" by "+found.savedBy:
+        date+(next.legacy?" — JPG-only archive; add accounts or import the matching allocation.":" — Allocation loaded. Enter actual games after the event."));
+    }catch(e){if(g===epoch){$("resultsDate").value=old;status("weeklyStatus",e.message);}}
     finally{if(g===epoch){busy=false;renderWeekly();}}
   };
   $("importAllocation").onclick=()=>{
-    if(!mayEdit()||!has("allocation"))return;
+    if(!mayEdit()||!has("allocation")||!current.legacy)return;
+    if($("cvcEventDate").value!==current.date){status("weeklyStatus","Set Game Allocation to the matching historical date before importing.");return;}
     const source=getExportRows();
     if(!source.length){status("weeklyStatus","No allocation rows to import.");return;}
     if(source.some(r=>!Number.isInteger(Number(r.games))||Number(r.games)<0)){status("weeklyStatus","Enter valid assigned games in the allocation first.");return;}
@@ -139,7 +185,7 @@
       if(g!==epoch)return;
       current=result.event;draft=JSON.parse(JSON.stringify(current.rows));changed=false;
       events=[current,...events.filter(e=>e.date!==current.date)];
-      status("weeklyStatus",current.date+" — "+(current.finalized?"Finalized":"Draft")+" saved successfully.");renderMembers();
+      status("weeklyStatus",current.date+" — "+(current.finalized?"Finalized":"Draft")+" saved successfully.");renderMembers();await refreshDates();
     }catch(e){if(g===epoch)status("weeklyStatus",e.message);}
     finally{if(g===epoch){busy=false;renderWeekly();}}
   }

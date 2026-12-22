@@ -346,6 +346,8 @@
         }
         #loginForm { display: flex; flex-direction: column; gap: 12px; }
         #loginForm input { width: 100%; }
+        #resetPassword { margin-top: 14px; }
+        .cvc-history-actions .cvc-delete { background: var(--danger); color: #fff; }
         #error { min-height: 1.2em; margin-top: .8rem; color: #ff8b8b; }
         #cvcApp { display: none; }
         .cvc-section { margin: 18px 0; }
@@ -505,7 +507,7 @@
                     <label for="cvcEventDate">CVC Event Date</label>
                     <input type="date" id="cvcEventDate">
                 </div>
-                <button type="button" onclick="uploadCvcHistory()">Upload JPG to History</button>
+                <button type="button" onclick="uploadCvcHistory()">Save Allocation to History</button>
             </div>
             <div class="sort-info"><strong>Archive filename:</strong> <span id="cvcArchiveFilename">YYYY-MM-DD CVC List.jpg</span></div>
             <div id="cvcArchiveStatus" class="sort-info"></div>
@@ -540,14 +542,15 @@
         <summary>CVC Weekly History</summary>
         <div class="sort-info">Private weekly JPG archive. Select View or Download when you need an old event.</div>
         <button type="button" onclick="loadCvcHistory()" style="margin-top: 12px;">Refresh History</button>
+        <div id="historyActionStatus" class="cvc-status" role="status"></div>
         <div id="cvcHistoryList" class="cvc-history-list"></div>
     </details>
     <details class="player-manager cvc-section" id="weeklySection" hidden>
       <summary>CVC Weekly Results</summary>
       <div class="cvc-toolbar">
-        <label for="resultsDate">Event date</label><input type="date" id="resultsDate">
-        <button type="button" id="loadResults">Load / New</button>
-        <button type="button" id="importAllocation">Import Current Allocation</button>
+        <label for="resultsDate">Event date</label><select id="resultsDate"><option value="">Select archived event date</option></select>
+        <button type="button" id="refreshResultsDates">Refresh Dates</button>
+        <button type="button" id="importAllocation" hidden>Import Current Allocation (legacy JPG)</button>
         <button type="button" id="addResult">Add Account</button>
       </div>
       <div id="weeklyStatus" class="cvc-status" role="status">Choose an event date.</div>
@@ -1271,10 +1274,8 @@
         return date;
     }
 
-    function createCvcJpgBlob() {
+    function createCvcJpgBlob(rows = getExportRows(), eventDate = requireCvcEventDate()) {
         return new Promise(resolve => {
-            const rows = getExportRows();
-            const eventDate = requireCvcEventDate();
             if (!rows.length) {
                 alert('No CVC data available to export.');
                 resolve(null);
@@ -1431,45 +1432,51 @@
     }
 
     async function uploadCvcHistory() {
-        const filename = getCvcArchiveFilename();
-        if (!filename) {
-            alert('Select the CVC Event Date first.');
+        const date = requireCvcEventDate();
+        if (!date) return;
+        const filename = date + ' CVC List.jpg';
+        const rows = getExportRows();
+        const allocation = {date, rows: rows.map(r => ({name:r.name, bonus:r.bonus, assigned:Number(r.games), where:r.where}))};
+        const status = document.getElementById('cvcArchiveStatus');
+        const button = document.getElementById('archiveUploadControls');
+        if (button.disabled) return;
+        if (!rows.length || allocation.rows.some(r => !r.name || !Number.isInteger(r.assigned) || r.assigned < 0 || r.assigned > 100)
+            || new Set(rows.map(r => r.name.toLowerCase())).size !== rows.length) {
+            status.textContent = 'Enter valid, unique allocation accounts and whole-number game counts first.';
             return;
         }
-
-        const status = document.getElementById('cvcArchiveStatus');
-        status.textContent = 'Creating JPG...';
-
+        const session = window.cvcSessionEpoch();
+        button.disabled = true;
+        status.textContent = 'Creating JPG and allocation record...';
         try {
-            const blob = await createCvcJpgBlob();
-            if (!blob) {
-                status.textContent = '';
-                return;
-            }
-            const token = await getCvcAuthToken();
+            const blob = await createCvcJpgBlob(rows, date);
+            if (!blob || session !== window.cvcSessionEpoch()) return;
             const image = await blobToBase64(blob);
-            const body = new URLSearchParams({ action: 'upload', filename, image, token });
-            status.textContent = 'Uploading to CVC Weekly History...';
-
-            const response = await fetch(CVC_HISTORY_ENDPOINT, { method: 'POST', body });
-            const result = await response.json();
-            if (!result.success) throw new Error(result.error || 'Upload failed.');
-
-            status.textContent = `${result.name} uploaded successfully.`;
+            if (session !== window.cvcSessionEpoch()) return;
+            status.textContent = 'Saving JPG and JSON to history...';
+            const result = await window.cvcRequest('upload', {filename, image, allocation:JSON.stringify(allocation)});
+            if (session !== window.cvcSessionEpoch()) return;
+            if (!result.allocationName) throw new Error('Backend did not confirm both files. Verify history before retrying.');
+            status.textContent = result.name + ' and ' + result.allocationName + ' saved successfully.';
             await loadCvcHistory();
+            await window.cvcArchiveChanged();
         } catch (error) {
-            status.textContent = `Upload failed: ${error.message}`;
+            if (session === window.cvcSessionEpoch()) status.textContent = 'Upload failed or could not be confirmed: ' + error.message;
+        } finally {
+            button.disabled = false;
         }
     }
 
     async function loadCvcHistory() {
         const list = document.getElementById('cvcHistoryList');
+        const session = window.cvcSessionEpoch();
         list.innerHTML = '<div class="sort-info">Loading history...</div>';
         try {
             const token = await getCvcAuthToken();
             const body = new URLSearchParams({ action: 'list', token });
             const response = await fetch(CVC_HISTORY_ENDPOINT, { method: 'POST', body });
             const result = await response.json();
+            if (session !== window.cvcSessionEpoch()) return;
             if (!result.success) throw new Error(result.error || 'Could not load history.');
             if (!result.files.length) {
                 list.innerHTML = '<div class="sort-info">No archived CVC JPGs yet.</div>';
@@ -1495,10 +1502,33 @@
                 download.onclick = () => openCvcHistoryFile(file.id, file.name, true);
 
                 actions.append(view, download);
+                if (window.cvcCanDelete()) {
+                    const del = document.createElement('button');
+                    del.type = 'button';
+                    del.className = 'cvc-delete';
+                    del.textContent = 'Delete';
+                    del.onclick = async () => {
+                        if (!confirm('Move ' + file.name + ' to Google Drive Trash? Saved allocation data and participation records will be kept.')) return;
+                        const message = document.getElementById('historyActionStatus');
+                        del.disabled = true;
+                        message.textContent = 'Deleting...';
+                        try {
+                            const result = await window.cvcRequest('deleteJpg', {id:file.id, filename:file.name});
+                            if (session !== window.cvcSessionEpoch()) return;
+                            message.textContent = result.name + ' moved to Trash.';
+                            await loadCvcHistory();
+                            await window.cvcArchiveChanged();
+                        } catch (error) {
+                            if (session === window.cvcSessionEpoch()) message.textContent = 'Delete failed or could not be confirmed: ' + error.message;
+                        } finally { del.disabled = false; }
+                    };
+                    actions.append(del);
+                }
                 row.append(name, actions);
                 list.appendChild(row);
             });
         } catch (error) {
+            if (session !== window.cvcSessionEpoch()) return;
             list.innerHTML = `<div class="sort-info">History unavailable: ${escapeHtml(error.message)}</div>`;
         }
     }
@@ -1511,7 +1541,8 @@
     }
 
     async function openCvcHistoryFile(id, name, download) {
-        const status = document.getElementById('cvcArchiveStatus');
+        const status = document.getElementById('historyActionStatus');
+        const session = window.cvcSessionEpoch();
         let viewWindow = null;
 
         // Open the View tab immediately from the user's click so modern
@@ -1530,6 +1561,7 @@
             const body = new URLSearchParams({ action: 'file', id, token });
             const response = await fetch(CVC_HISTORY_ENDPOINT, { method: 'POST', body });
             const result = await response.json();
+            if (session !== window.cvcSessionEpoch()) { if (viewWindow && !viewWindow.closed) viewWindow.close(); return; }
             if (!result.success) throw new Error(result.error || 'Could not retrieve file.');
 
             // Current Apps Script returns the JPG as "image". Keep "data"
@@ -1573,7 +1605,7 @@
 </script>
 
 </main>
-<script src="participation.js"></script>
+<script src="participation.js?v=archive"></script>
 <script type="module" src="auth.js"></script>
 </body>
 </html>
