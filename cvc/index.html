@@ -348,6 +348,27 @@
         #loginForm input { width: 100%; }
         #error { min-height: 1.2em; margin-top: .8rem; color: #ff8b8b; }
         #cvcApp { display: none; }
+        .cvc-section { margin: 18px 0; }
+        .cvc-section > summary { font-size: 18px; font-weight: 700; }
+        .cvc-section > summary::marker { color: var(--accent-color); }
+        .cvc-toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:12px 0; }
+        .cvc-section select { background:#081421; color:var(--text-color); padding:8px; border:1px solid #35536f; border-radius:5px; max-width:100%; }
+        .cvc-section table { min-width: 100%; }
+        .cvc-section td input, .cvc-section td textarea { width:100%; min-width:65px; }
+        .cvc-section td textarea { min-width:150px; min-height:42px; padding:6px; }
+        .cvc-section td input[type=number] { width:65px; padding:7px; }
+        #weeklyRows td:first-child input { min-width:125px; }
+        .cvc-scroll { overflow-x:auto; margin:12px 0; }
+        .cvc-collapse { margin-top:14px; }
+        .cvc-status { min-height:1.2em; color:var(--muted-color); white-space:pre-wrap; }
+        .cvc-perms { display:flex; gap:14px; flex-wrap:wrap; margin:12px 0; }
+        .cvc-perms label { display:flex; gap:5px; align-items:center; }
+        #passwordGate { max-width:440px; margin:40px auto; }
+        #passwordGate form, #passwordForm { display:grid; gap:8px; max-width:440px; }
+        [hidden] { display:none !important; }
+        .cvc-sort { background:transparent; color:inherit; padding:0; border:none; cursor:pointer; text-decoration:underline; }
+        .cvc-positive { color:#80e3a9; }
+        .cvc-negative { color:#ff9696; }
     </style>
 </head>
 
@@ -361,9 +382,17 @@
         <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
         <button type="submit">Sign In</button>
     </form>
+    <button id="resetPassword" type="button">Forgot Password</button>
     <div id="error" role="alert" aria-live="polite"></div>
 </main>
 
+<main id="passwordGate" class="container" style="display:none">
+<h2>Change your temporary password</h2>
+<form id="gatePasswordForm"><input type="password" name="current" placeholder="Current password" autocomplete="current-password" required>
+<input type="password" name="next" placeholder="New password (minimum 8 characters)" autocomplete="new-password" minlength="8" required>
+<input type="password" name="confirm" placeholder="Confirm new password" autocomplete="new-password" minlength="8" required>
+<button type="submit">Change Password</button><div class="cvc-status" role="status"></div></form><button id="gateLogout" type="button">Sign Out</button>
+</main>
 <main id="cvcApp">
 <div class="container">
 
@@ -372,6 +401,7 @@
         <button id="logout" type="button">Sign Out</button>
     </div>
 
+    <details class="player-manager cvc-section" id="allocationSection" open hidden><summary>Game Allocation</summary>
     <div class="input-section">
 
         <h3>Add Single Entry</h3>
@@ -431,7 +461,7 @@
 
     </div>
 
-    <details class="player-manager">
+    <details class="player-manager cvc-section">
         <summary><strong>Manage Saved Players</strong> <span id="savedPlayersSummaryCount"></span></summary>
         <div class="player-manager-actions" style="margin-top: 16px;">
             <input type="text" id="savedPlayerName" name="cvc-saved-player-name" placeholder="Player name" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -470,7 +500,7 @@
                 Clear All
             </button>
 
-            <div class="cvc-archive-controls">
+            <div class="cvc-archive-controls" id="archiveUploadControls">
                 <div class="input-group">
                     <label for="cvcEventDate">CVC Event Date</label>
                     <input type="date" id="cvcEventDate">
@@ -505,12 +535,58 @@
 
     </div>
 
-    <section class="cvc-history">
-        <h3>CVC Weekly History</h3>
+    </details>
+    <details class="player-manager cvc-section" id="archiveSection" hidden>
+        <summary>CVC Weekly History</summary>
         <div class="sort-info">Private weekly JPG archive. Select View or Download when you need an old event.</div>
         <button type="button" onclick="loadCvcHistory()" style="margin-top: 12px;">Refresh History</button>
         <div id="cvcHistoryList" class="cvc-history-list"></div>
-    </section>
+    </details>
+    <details class="player-manager cvc-section" id="weeklySection" hidden>
+      <summary>CVC Weekly Results</summary>
+      <div class="cvc-toolbar">
+        <label for="resultsDate">Event date</label><input type="date" id="resultsDate">
+        <button type="button" id="loadResults">Load / New</button>
+        <button type="button" id="importAllocation">Import Current Allocation</button>
+        <button type="button" id="addResult">Add Account</button>
+      </div>
+      <div id="weeklyStatus" class="cvc-status" role="status">Choose an event date.</div>
+      <div class="cvc-scroll"><table>
+        <thead><tr><th>Account</th><th>Player / group (optional)</th><th>Assigned</th><th>Played</th><th>Extra</th><th>Missed</th><th>Notification</th><th>Entries available when asked</th><th>Assistance</th><th>Notes</th><th></th></tr></thead>
+        <tbody id="weeklyRows"></tbody>
+      </table></div>
+      <div class="cvc-toolbar"><button id="saveDraft" type="button">Save Draft</button><button id="finalizeResults" type="button">Finalize / Save Correction</button><button id="versions" type="button" hidden>View Saved Versions</button></div>
+      <div id="versionOutput"></div>
+    </details>
+    <details class="player-manager cvc-section" id="memberSection" hidden>
+      <summary>CVC Member History</summary>
+      <div class="cvc-toolbar"><button type="button" id="refreshMembers">Refresh History</button>
+        <input id="memberSearch" placeholder="Search account or group">
+        <label><input id="groupHistory" type="checkbox"> Combine accounts by player / group</label>
+      </div>
+      <div id="memberStatus" class="cvc-status" role="status"></div>
+      <div class="cvc-scroll"><table><thead id="memberHead"></thead><tbody id="memberRows"></tbody></table></div>
+      <div id="memberDetail"></div>
+    </details>
+    <details class="player-manager cvc-section" id="adminSection" hidden>
+      <summary>Administrator Management</summary>
+      <div class="cvc-toolbar"><button type="button" id="loadAdmins">Refresh Accounts</button><select id="adminSelect"><option value="">New administrator</option></select></div>
+      <form id="adminForm">
+        <div class="cvc-toolbar"><input id="adminUid" placeholder="Firebase User UID" required><input id="adminLabel" placeholder="Name or email" required></div>
+        <div class="cvc-perms"><label><input type="checkbox" id="adminEnabled" checked> Enabled</label><label><input type="checkbox" id="adminForce" checked> Require password change after saving</label></div>
+        <div class="cvc-perms" id="adminPermissions"></div>
+        <button type="submit">Save Administrator</button>
+        <div class="cvc-status" role="status" id="adminStatus"></div>
+      </form>
+    </details>
+    <details class="player-manager cvc-section" id="accountSection" hidden>
+      <summary>Account Settings</summary>
+      <div id="accountIdentity" class="sort-info"></div>
+      <form id="passwordForm"><input type="password" name="current" placeholder="Current password" autocomplete="current-password" required>
+<input type="password" name="next" placeholder="New password (minimum 8 characters)" autocomplete="new-password" minlength="8" required>
+<input type="password" name="confirm" placeholder="Confirm new password" autocomplete="new-password" minlength="8" required>
+<button type="submit">Change Password</button><div class="cvc-status" role="status"></div></form>
+    </details>
 
 </div>
 
@@ -1497,6 +1573,7 @@
 </script>
 
 </main>
-<script type="module" src="auth.js?v=7d64ab83"></script>
+<script src="participation.js"></script>
+<script type="module" src="auth.js"></script>
 </body>
 </html>
