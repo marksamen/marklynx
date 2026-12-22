@@ -2,13 +2,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebas
 import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential, updatePassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 
 const app = initializeApp({
-  apiKey: "AIzaSyC_knWS5iN8x4qXsAiR_kbYsDgkR1Gpz4o",
-  authDomain: "mark-lynx-cvc.firebaseapp.com",
-  projectId: "mark-lynx-cvc",
-  storageBucket: "mark-lynx-cvc.firebasestorage.app",
-  messagingSenderId: "689256897423",
-  appId: "1:689256897423:web:f12d56b0aafd0190a509fa"
-}, "mark-lynx-cvc");
+  apiKey: "AIzaSyAyaoxwg1-Ru821Y6ohRxwT_DL3bsO8zfQ",
+  authDomain: "mark-lynx-admin.firebaseapp.com",
+  projectId: "mark-lynx-admin",
+  storageBucket: "mark-lynx-admin.firebasestorage.app",
+  messagingSenderId: "749999035332",
+  appId: "1:749999035332:web:52c78e6e358c1fef794a91"
+});
 const auth = getAuth(app);
 const $ = id => document.getElementById(id);
 window.getCvcIdToken = async () => {
