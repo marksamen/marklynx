@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-22T15:54:39.332630+00:00",
+  "updated": "2026-12-23T15:49:14.023665+00:00",
   "channelId": "UCGY3Rz3lQ_r9gnWvP-NIDHQ",
   "videos": [
+    {
+      "id": "FQPCqwCP10s",
+      "title": "Super Mario World | Lemmy's Castle | Normal Exit | Exit 35/96 | Nintendo Switch 2 | 4K",
+      "published": "2026-12-23T00:45:29+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/FQPCqwCP10s/hqdefault.jpg"
+    },
     {
       "id": "8OgBiZrLIp4",
       "title": "Super Mario World | Vanilla Fortress | Normal Exit | Exit 34/96 | Nintendo Switch 2 | 4K",
@@ -43,12 +49,6 @@
       "title": "The iDOLM@STER Cinderella Girls | Gravure For You! | Vol 1 | PS3 | 315 TP | 4 Minute Completion | HD",
       "published": "2026-12-18T00:27:17+00:00",
       "thumbnail": "https://i.ytimg.com/vi/1t_0UZsWNe0/hqdefault.jpg"
-    },
-    {
-      "id": "mLG13VkRsbI",
-      "title": "Super Mario World | Vanilla Dome 4 | Normal Exit | Exit 29/96 | Nintendo Switch 2 | 4K",
-      "published": "2026-12-16T23:30:52+00:00",
-      "thumbnail": "https://i.ytimg.com/vi/mLG13VkRsbI/hqdefault.jpg"
     }
   ]
 }
