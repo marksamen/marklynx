@@ -197,6 +197,8 @@
             font-size: 12px;
         }
 
+        .action-btn.cvc-clear-all { padding: 10px; font-size: 15px; }
+
         .btn-copy-all {
             background: linear-gradient(180deg, #2d936a, #1d684a);
             margin-bottom: 15px;
@@ -498,7 +500,7 @@
                 Export JPG
             </button>
 
-            <button class="action-btn" onclick="clearAll()">
+            <button class="action-btn cvc-clear-all" type="button" onclick="clearAll()">
                 Clear All
             </button>
 
@@ -551,21 +553,20 @@
         <label for="resultsDate">Event date</label><select id="resultsDate"><option value="">Select archived event date</option></select>
         <button type="button" id="refreshResultsDates">Refresh Dates</button>
         <button type="button" id="importAllocation" hidden>Import Current Allocation (legacy JPG)</button>
-        <button type="button" id="addResult">Add Account</button>
+        <button type="button" id="addResult" hidden>Add Account</button>
       </div>
       <div id="weeklyStatus" class="cvc-status" role="status">Choose an event date.</div>
       <div class="cvc-scroll"><table>
-        <thead><tr><th>Account</th><th>Player / group (optional)</th><th>Assigned</th><th>Played</th><th>Extra</th><th>Missed</th><th>Notification</th><th>Entries available when asked</th><th>Assistance</th><th>Notes</th><th></th></tr></thead>
+        <thead><tr><th>Account</th><th>Assigned</th><th>Played</th><th>Extra</th><th>Missed</th><th>Notification</th><th>Entries available when asked</th><th>Assistance</th><th>Notes</th><th id="weeklyActions" hidden></th></tr></thead>
         <tbody id="weeklyRows"></tbody>
       </table></div>
-      <div class="cvc-toolbar"><button id="saveDraft" type="button">Save Draft</button><button id="finalizeResults" type="button">Finalize / Save Correction</button><button id="versions" type="button" hidden>View Saved Versions</button></div>
+      <div class="cvc-toolbar"><button id="saveDraft" type="button" hidden>Save Draft</button><button id="finalizeResults" type="button" hidden>Finalize / Save Correction</button><button id="versions" type="button" hidden>View Saved Versions</button></div>
       <div id="versionOutput"></div>
     </details>
     <details class="player-manager cvc-section" id="memberSection" hidden>
       <summary>CVC Member History</summary>
       <div class="cvc-toolbar"><button type="button" id="refreshMembers">Refresh History</button>
-        <input id="memberSearch" placeholder="Search account or group">
-        <label><input id="groupHistory" type="checkbox"> Combine accounts by player / group</label>
+        <input id="memberSearch" placeholder="Search account">
       </div>
       <div id="memberStatus" class="cvc-status" role="status"></div>
       <div class="cvc-scroll"><table><thead id="memberHead"></thead><tbody id="memberRows"></tbody></table></div>
@@ -1069,7 +1070,7 @@
 
             const confirmed =
                 confirm(
-                    'Are you sure you want to clear all players?'
+                    'Clear the current allocation table? Saved players, JPG history and weekly results will not be deleted.'
                 );
 
             if (!confirmed) {
@@ -1605,7 +1606,7 @@
 </script>
 
 </main>
-<script src="participation.js?v=archive"></script>
+<script src="/cvc/participation.js?v=permissions"></script>
 <script type="module" src="/cvc/auth.js?v=2"></script>
 </body>
 </html>
